@@ -1,0 +1,8 @@
+dist/
+*.tar.gz
+.sites-runtime/
+
+.env
+.env.*
+!.env.example
+.openai/

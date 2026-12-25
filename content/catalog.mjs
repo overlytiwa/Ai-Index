@@ -1,0 +1,79 @@
+export const verified = '2026-12-24';
+
+export const categories = [
+  ['text', 'Text and reasoning', 'Language models for drafting, extracting, analyzing, and reasoning over information.', 'Evaluate claims against source material and track performance by task.'],
+  ['code', 'Code', 'Models and products for code completion, repository assistance, and software maintenance.', 'Review diffs and run repository tests before accepting a change.'],
+  ['image', 'Image', 'Models for creating or editing still images from descriptions and reference images.', 'Compare outputs at final resolution. Verify details such as text, edges, and preserved features.'],
+  ['video', 'Video', 'Models that synthesize moving images from text, stills, or other visual inputs.', 'Evaluate short shots for continuity, motion, and artifacts before assembling a sequence.'],
+  ['audio', 'Audio', 'Speech synthesis and recognition, music systems, and non-musical sound generation.', 'Define the output type first. Review intelligibility or timing and verify usage terms for the chosen product.'],
+  ['3d', '3D', 'Models for geometry, texture, and other assets used in three-dimensional scenes.', 'Inspect topology, normals, scale, and materials in the destination tool.'],
+  ['retrieval', 'Embeddings and retrieval', 'Models for creating vector representations and ranking candidate search results.', 'Measure retrieval and reranking separately on representative queries.'],
+  ['forecasting', 'Time-series forecasting', 'Models for predicting future observations from ordered historical data.', 'Backtest at the intended horizon against a seasonal or last-value baseline.'],
+  ['tabular', 'Structured and tabular prediction', 'Models for predicting numeric outcomes or class labels from row-and-column data.', 'Use a split that matches deployment and check for target leakage.'],
+  ['documents', 'Document understanding', 'Models for extracting text, layout, and structure from documents.', 'Evaluate on scans, tables, and layouts representative of the collection.'],
+  ['moderation', 'Moderation and safety classification', 'Models for labeling content against a taxonomy or policy.', 'Check both missed cases and false positives against a reviewed policy set.'],
+  ['scientific', 'Scientific modeling and simulation', 'Models for scientific prediction, physical simulation, and research tasks.', 'Record the conditions of the evaluation and compare with a domain baseline.'],
+  ['robotics', 'Robotics and action control', 'Models that map observations and instructions to robot actions.', 'Start with recorded data and simulation. Validate setup-specific boundaries before hardware evaluation.'],
+].map(([id, title, description, guidance]) => ({id, title, description, guidance}));
+
+export const terms = [
+  ['API', 'An interface software uses to call a service. Products from one provider can have different APIs and capabilities.'],
+  ['Checkpoint', 'A saved set of model parameters. A family may contain multiple checkpoints with different sizes, training, and license terms.'],
+  ['Context window', 'The amount of tokenized material a model can consider in a request. Provider accounting for input and output can differ.'],
+  ['Covariate', 'An additional variable used to forecast a target series, such as a known holiday indicator.'],
+  ['Embedding', 'A numerical representation of an input that can be compared with other representations for tasks such as retrieval.'],
+  ['Fill-in-the-middle', 'Code completion conditioned on the text before and after the missing span.'],
+  ['Foundation model', 'A model trained broadly and adapted or reused for multiple downstream tasks.'],
+  ['Inference', 'Running a trained model on an input to produce a prediction, representation, action, or other output.'],
+  ['Model alias', 'An API identifier that may point to a different underlying model version over time.'],
+  ['Model card', 'Documentation describing a model, including its intended use, evaluation, limitations, or license.'],
+  ['Open weights', 'Model parameters made available to download under specified terms. Check the terms for the particular checkpoint.'],
+  ['PBR', 'Physically based rendering. In an asset workflow this commonly involves separate material maps such as base color, roughness, and metallic.'],
+  ['Quantile forecast', 'An estimate of a particular percentile of the future outcome distribution.'],
+  ['RAG', 'Retrieval-augmented generation. A pipeline retrieves source material and passes it to a generator for use in an answer.'],
+  ['Reranking', 'Reordering candidates from an initial search, usually by scoring them against the query.'],
+  ['Structured output', 'An output constrained to a machine-readable shape, such as a supported JSON Schema. Application-level validation may still be needed.'],
+  ['VLA', 'Vision-language-action model. It produces actions conditioned on inputs such as images and language.'],
+];
+
+export const revisions = [
+  {date: verified, title: 'First editorial edition', detail: 'Established the task taxonomy, provider profiles, model catalog, tutorials and source policy.'},
+  {
+    date: verified,
+    title: 'Coverage expanded to 30 providers',
+    detail: 'Added 17 researched profiles across language and code, image, video, audio, 3D, retrieval, forecasting, tabular prediction, and robotics. The catalog now distinguishes a trainable estimator from a model release.',
+    links: [['/providers/', 'Provider directory'], ['/models/', 'Model catalog']],
+  },
+  {
+    date: verified,
+    title: 'OpenAI image catalog update',
+    detail: 'Added GPT Image 2 and its documented dated snapshot to the OpenAI profile and model catalog.',
+    links: [['/providers/openai/', 'OpenAI'], ['/models/gpt-image-2/', 'GPT Image 2']],
+  },
+  {
+    date: verified,
+    title: 'Model lifecycle and coverage audit',
+    detail: 'Added dated API shutdowns, historical releases, alternate identifiers, and source-by-source audit notes. Coverage is tracked separately from availability.',
+    links: [['/coverage/', 'Coverage audit'], ['/models/lifecycle/retired/', 'Retired models']],
+  },
+  {
+    date: verified,
+    title: 'Public model and checkpoint inventory expanded',
+    detail: 'Expanded the catalog with publisher-listed checkpoint repositories, regional service caveats, retirement dates and six additional provider profiles.',
+    links: [['/models/', 'Model catalog'], ['/coverage/', 'Coverage audit']],
+  },
+  {
+    date: verified,
+    title: 'Current and historical model walkthroughs',
+    detail: 'Added model usage sections, endpoint and checkpoint procedures, archived examples, and a per-model audit of documentation gaps.',
+    links: [['/coverage/', 'Coverage audit'], ['/models/', 'Model directory']],
+  },
+];
+
+export const glossarySources = [
+  ['Stanford CRFM', 'On the opportunities and risks of foundation models', 'https://crfm.stanford.edu/report.html'],
+  ['Hugging Face', 'Model cards', 'https://huggingface.co/docs/hub/model-cards'],
+  ['OpenAI', 'Structured outputs', 'https://developers.openai.com/api/docs/guides/structured-outputs'],
+  ['Cohere', 'Rerank', 'https://docs.cohere.com/docs/rerank'],
+  ['Hyndman and Athanasopoulos', 'Forecasting: Principles and Practice', 'https://otexts.com/fpp3/'],
+];

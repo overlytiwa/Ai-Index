@@ -1,0 +1,478 @@
+import { copyFile, mkdir, rm, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { categories, glossarySources, revisions, terms, verified } from '../content/catalog.mjs';
+import { providers } from '../content/providers.mjs';
+import { audits } from '../content/inventory/audit.mjs';
+import { evaluation, gradeCounts, grades, usageFor } from '../content/usage/index.mjs';
+import { tutorials } from '../content/tutorials.mjs';
+import { newsCategories, newsItems } from '../content/news.mjs';
+
+const site = 'AI Index';
+const root = fileURLToPath(new URL('../', import.meta.url));
+const dist = join(root, 'dist');
+const directory = Object.fromEntries(providers.map(p => [p.id,p]));
+const groups = Object.fromEntries(categories.map(c => [c.id,c]));
+const models = providers.flatMap(p => p.models.map(([id,title,family,identifier,categoryIds,access,description,refs,kind = 'Model release', lifecycle = {status:'unknown', identifiers:[]}]) =>
+  ({id,title,family,identifier,categoryIds,access,description,refs,kind,lifecycle,provider:p}))).map(model=>({...model,usage:usageFor(model)}));
+const lifecycleLabels = {
+  available:'Available', deprecated:'Deprecated', retired:'Retired',
+  research:'Research release', unknown:'Status unverified',
+};
+const nav = [['/','Overview'],['/categories/','Categories'],['/providers/','Providers'],['/models/','Models'],['/coverage/','Coverage'],
+  ['/tutorials/','Tutorials'],['/news/','AI News'],['/glossary/','Glossary'],['/changes/','Changes'],['/editorial/','Editorial policy']];
+const searchIndex = [];
+const sortTitle = (a,b) => a.title.localeCompare(b.title, 'en');
+const escape = value => String(value).replace(/[&<>"']/g, c => ({
+  '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;',
+}[c]));
+const slug = value => value.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const link = (path,label) => `<a href="${escape(path)}">${escape(label)}</a>`;
+const section = (id,title,markup) => `<section><h2 id="${id}">${escape(title)}</h2>${markup}</section>`;
+const para = text => `<p>${escape(text)}</p>`;
+const categoryLink = id => link('/categories/' + id + '/', groups[id].title);
+const providerLink = id => link('/providers/' + id + '/', directory[id].title);
+const modelLink = model => link('/models/' + model.id + '/', model.title);
+const date = value => `<time datetime="${value}">${new Intl.DateTimeFormat('en', {
+  day:'numeric',month:'long',year:'numeric',timeZone:'UTC',
+}).format(new Date(value))}</time>`;
+const comma = items => items.join(', ');
+const timeNote = value => `<p class="meta">Last verified ${date(value ?? verified)}</p>`;
+const articleSources = record => record.sources.map(([publisher,title,url,published,checked]) =>
+  [publisher,title,url,published,checked ?? record.verified ?? verified]);
+const list = rows => `<ul class="entry-list">${rows.map(row =>
+  `<li>${link(row.path,row.title)}${row.kind ? `<small>${escape(row.kind)}</small>` : ''}${row.description ? para(row.description) : ''}</li>`
+).join('')}</ul>`;
+
+function table(headers, rows, label) {
+  return `<div class="table-scroll" role="region" aria-label="${escape(label)}" tabindex="0"><table>
+    <thead><tr>${headers.map(h => `<th scope="col">${escape(h)}</th>`).join('')}</tr></thead>
+    <tbody>${rows.map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody>
+  </table></div>`;
+}
+
+function renderUsage(model, cite) {
+  const {usage:u} = model;
+  const {status,retired} = model.lifecycle;
+  const archiveLabel = status === 'retired'
+    ? '<p class="guidance"><strong>This model is retired on the documented surface.</strong> ' + (retired ? 'The recorded shutdown date is ' + date(retired) + '. ' : '') + 'Examples of former requests are for reference.</p>'
+    : status === 'deprecated' ? '<p class="guidance">The provider has deprecated this version. Review the source for the retirement date and successor before starting a new integration.</p>' : '';
+  const io = u.input && u.output ? `<dl class="usage-io"><dt>Input</dt><dd>${escape(u.input)}</dd><dt>Expected output</dt><dd>${escape(u.output)}</dd></dl>` : '';
+  const steps = `<ol class="steps">${u.steps.map(([title,detail]) =>
+    `<li><strong>${escape(title)}</strong>${para(detail)}</li>`).join('')}</ol>`;
+  const example = u.example ? `<h3>${escape(u.example.label)}</h3>${u.example.code
+    ? `<pre><code>${escape(u.example.text)}</code></pre>`
+    : `<blockquote>${escape(u.example.text)}</blockquote>`}` : '';
+  const extra = u.actionUrl ? `<p>${link(u.actionUrl,status==='retired' ? 'Official deprecations and replacements' : 'Open the exact publisher model card')}</p>` : '';
+  return `${archiveLabel}<p class="meta">${escape(grades[u.grade])} · ${escape(u.reason)}</p><h3>${escape(u.title)}</h3>
+    <p><strong>Prerequisites.</strong> ${escape(u.prerequisites)}${cite}</p>${extra}${io}${steps}${example}
+    <p><strong>What to check.</strong> ${escape(u.check)}</p><p><strong>Limits.</strong> ${escape(u.limits)}</p>`;
+}
+
+function citations(sources) {
+  const used = new Map();
+  const cite = ids => ids.map(id => {
+    if(!sources[id - 1]) throw new Error('Unknown source ' + id);
+    const occurrences = used.get(id) ?? [];
+    const anchor = `cite-${id}-${occurrences.length + 1}`;
+    used.set(id,[...occurrences,anchor]);
+    return `<sup class="cite"><a id="${anchor}" href="#ref-${id}" aria-label="Reference ${id}">[${id}]</a></sup>`;
+  }).join('');
+  function references() {
+    return section('references','References',`<ol class="refs">${sources.map(([publisher,title,url,published,checked],i) => {
+      const id = i + 1;
+      const backlinks = (used.get(id) ?? []).map((anchor,j) =>
+        `<a href="#${anchor}" aria-label="Back to citation ${id}, use ${j + 1}">${j === 0 ? 'Back' : j + 1}</a>`).join(' ');
+      return `<li id="ref-${id}">${backlinks ? `<span class="backrefs">${backlinks}</span>` : ''}${escape(publisher)}. ${link(url,title)}.${published ? ' Published ' + date(published) + '.' : ''} Checked ${date(checked ?? verified)}.</li>`;
+    }).join('')}</ol>`);
+  }
+  return {cite,references,claim:([text,ids]) => `<p>${escape(text)}${cite(ids)}</p>`};
+}
+
+function layout({ title, description, rootPath, body, crumb, sections = [], side = '', path }) {
+  const search = path === '/search/';
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="${escape(description)}">
+  <meta name="robots" content="noindex, nofollow">
+  <title>${escape(title === site ? site : title + ' | ' + site)}</title>
+  <link rel="stylesheet" href="/style.css">
+  ${search ? '<script src="/search.js" defer></script>' : ''}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="mastrow wrap"><a class="wordmark" href="/">${site}</a>
+      <form class="search-form" action="/search/" method="get" role="search">
+        <label class="sr-only" for="search-input">Search the encyclopedia</label>
+        <input id="search-input" name="q" type="search" maxlength="180" placeholder="Search AI Index" required>
+        <button type="submit">Search</button>
+      </form>
+    </div>
+    <nav class="primary" aria-label="Encyclopedia"><ul class="wrap">${nav.map(([href,label]) =>
+      `<li><a href="${href}"${rootPath === href ? ' aria-current="' + (path === href ? 'page' : 'true') + '"' : ''}>${label}</a></li>`).join('')}</ul></nav>
+  </header>
+  <div class="frame wrap">
+    <main id="main" tabindex="-1">${crumb ? `<nav class="breadcrumb" aria-label="Breadcrumb">${crumb}</nav>` : ''}
+      <h1>${escape(title)}</h1>${body}
+    </main>
+    <aside class="side">${sections.length ? `<nav aria-label="On this page"><h2>On this page</h2>
+      <ul>${sections.map(([id,label]) => `<li>${link('#' + id,label)}</li>`).join('')}</ul></nav>` : ''}${side}
+      <h2>About this edition</h2><p>${link('/changes/','Revision history')}<br>${link('/editorial/','How we verify sources')}</p>
+    </aside>
+  </div>
+  <footer class="footer"><div class="wrap"><span>${site}</span><span>${link('/editorial/','Editorial policy')} · ${link('/changes/','Changes')}</span></div></footer>
+</body>
+</html>
+`;
+}
+
+async function page(path, args, entry) {
+  const directory = join(dist, path);
+  await mkdir(directory,{recursive:true});
+  await writeFile(join(directory,'index.html'),layout({...args,path}));
+  if(entry) searchIndex.push({path,title:args.title,description:args.description,keywords:'',body:'',...entry});
+}
+
+function validate() {
+  const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  function unique(records) {
+    if(records.some(r => !idPattern.test(r.id)) || new Set(records.map(r => r.id)).size !== records.length) {
+      throw new Error('Invalid or duplicate content IDs');
+    }
+  }
+  unique(categories); unique(providers); unique(models); unique(tutorials); unique(newsCategories); unique(newsItems);
+  const newsCategoryIds = new Set(newsCategories.map(item => item.id));
+  const knownRoutes = new Set([
+    '/', '/categories/', '/providers/', '/models/', '/coverage/', '/tutorials/', '/news/', '/glossary/', '/changes/', '/editorial/',
+    ...categories.map(item => '/categories/' + item.id + '/'),
+    ...providers.map(item => '/providers/' + item.id + '/'),
+    ...models.map(item => '/models/' + item.id + '/'),
+    ...tutorials.map(item => '/tutorials/' + item.id + '/'),
+  ]);
+  for(const item of newsItems) {
+    if(!newsCategoryIds.has(item.category) || !/^\d{4}-\d{2}-\d{2}$/.test(item.publishedDate) ||
+      !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(item.checkedAt) || !item.summary.length || !item.sources.length ||
+      item.summary.some(([,refs]) => refs.some(ref => !item.sources[ref-1]))) throw new Error('Invalid news record: ' + item.id);
+    for(const [path] of item.related) if(!knownRoutes.has(path)) throw new Error('Unknown news relation ' + item.id + ': ' + path);
+    for(const source of item.sources) if(new URL(source[2]).protocol !== 'https:') throw new Error('Invalid news source: ' + item.id);
+  }
+  for(const record of [...providers,...tutorials]) {
+    if(!record.lead[1].length || record.sources.length < 2 || record.related.some(id => !directory[id]) ||
+      record.categories.some(id => !groups[id])) throw new Error('Incomplete content: ' + record.id);
+    for(const source of record.sources) {
+      if(!source[0] || !source[1] || new URL(source[2]).protocol !== 'https:') throw new Error('Invalid citation: ' + record.id);
+    }
+    for(const field of [record.lead, record.background, record.technology, record.access].filter(Boolean)) {
+      if(!field[0] || !field[1].length) throw new Error('Missing claim citation: ' + record.id);
+    }
+    if(!record.prompt || !record.check) throw new Error('Missing workflow: ' + record.id);
+  }
+  for(const model of models) {
+    if(!Object.hasOwn(lifecycleLabels,model.lifecycle.status)) throw new Error('Invalid lifecycle: ' + model.id);
+    if(model.lifecycle.retired && !/^\d{4}-\d{2}-\d{2}$/.test(model.lifecycle.retired)) throw new Error('Invalid shutdown date: ' + model.id);
+    if(!model.refs.length || !model.identifier || model.categoryIds.some(id => !model.provider.categories.includes(id))) {
+      throw new Error('Incomplete model: ' + model.id);
+    }
+  }
+}
+validate();
+await rm(dist,{recursive:true,force:true});
+await mkdir(dist,{recursive:true});
+await copyFile(join(root,'src/style.css'),join(dist,'style.css'));
+await copyFile(join(root,'src/search.js'),join(dist,'search.js'));
+
+const categoryGrid = `<ul class="category-grid">${categories.map(c =>
+  `<li>${categoryLink(c.id)}${para(c.description)}</li>`).join('')}</ul>`;
+const modelTable = subset => table(['Model','Provider','Family','Status'],subset.map(model =>
+  [modelLink(model),providerLink(model.provider.id),escape(model.family),escape(lifecycleLabels[model.lifecycle.status])]),'Model catalog');
+const browseModels = subset => {
+  const byProvider = new Map();
+  for (const model of subset) {
+    const set = byProvider.get(model.provider) ?? [];
+    set.push(model);
+    byProvider.set(model.provider, set);
+  }
+  return [...byProvider.entries()].sort(([a],[b])=>sortTitle(a,b)).map(([provider,set]) =>
+    `<details class="catalog-group"><summary>${escape(provider.title)} <span class="meta">(${set.length})</span></summary>
+      ${modelTable([...set].sort(sortTitle))}</details>`).join('');
+};
+const statusCounts = subset => Object.fromEntries(Object.keys(lifecycleLabels).map(key =>
+  [key, subset.filter(m=>m.lifecycle.status===key).length]));
+const coverageRows = [...providers].sort(sortTitle).map(p=>{
+  const subset = models.filter(m=>m.provider.id===p.id);
+  const entry = audits[p.id];
+  return {
+    provider:p.id, title:p.title, entryCount:subset.length, kindCounts:countByKind(subset),
+    listedAdditionalIdentifiers:subset.reduce((total,m)=>total+m.lifecycle.identifiers.length,0),
+    statuses:statusCounts(subset), tutorialCoverage:gradeCounts(subset), auditedScope:entry?.scope, sourceUrls:entry?.urls,
+    outstanding:entry?.gap ?? 'Provider lifecycle audit pending.',
+  };
+});
+function countByKind(subset) {
+  return Object.fromEntries([...new Set(subset.map(m=>m.kind))].sort().map(kind =>
+    [kind,subset.filter(m=>m.kind===kind).length]));
+}
+const lifecycleLinks = () => comma(Object.entries(lifecycleLabels).map(([key,label]) =>
+  link('/models/lifecycle/' + key + '/', label + ' (' + models.filter(m=>m.lifecycle.status===key).length + ')')));
+const auditLinks = urls => '<ul>' + urls.map(url => '<li>' + link(url,new URL(url).hostname + new URL(url).pathname) + '</li>').join('') + '</ul>';
+const providerRows = (subset, full = false) => [...subset].sort(sortTitle).map(p =>
+  [providerLink(p.id), comma(p.categories.map(categoryLink)), ...(full ? [date(p.verified ?? verified)] : [])]);
+const tutorialRows = subset => subset.map(t => ({
+  path:'/tutorials/' + t.id + '/',title:t.title,description:t.description,kind:t.level,
+}));
+const newsDate = value => date(value + 'T00:00:00Z');
+const newsChecked = value => new Intl.DateTimeFormat('en-NG', {
+  day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Africa/Lagos',
+}).format(new Date(value)) + ' WAT';
+const newsCategory = id => newsCategories.find(category => category.id === id);
+const newsCategoryLinks = active => comma(newsCategories.map(category =>
+  link('/news/category/' + category.id + '/', (category.id === active ? '● ' : '') + category.title)));
+const newsRows = subset => `<ol class="news-list">${[...subset].sort((a,b) =>
+  b.publishedDate.localeCompare(a.publishedDate) || b.id.localeCompare(a.id)).map(item => `<li>
+    <p class="meta">${escape(newsCategory(item.category).title)} · Published ${newsDate(item.publishedDate)}${item.publishedTime ? ' · ' + escape(item.publishedTime) + ' ' + escape(item.timezone ?? '') : ' · source gives no time'} · Checked ${escape(newsChecked(item.checkedAt))}</p>
+    <h2>${link('/news/' + item.id + '/',item.title)}</h2><p>${escape(item.summary[0][0])}</p>
+    <p class="meta">${comma(item.related.map(([path,title]) => link(path,title)))}</p>
+  </li>`).join('')}</ol>`;
+
+await page('/',{
+  title:site,rootPath:'/',description:'A cited encyclopedia of AI providers, models, and practical workflows.',
+  sections:[['browse','Browse by category'],['providers','Provider articles'],['start','Practical tutorials'],['news','AI News']],
+  side:`<h2>Current coverage</h2><p>${providers.length} provider articles<br>${models.length} model entries<br>${categories.length} categories<br>${tutorials.length} tutorials</p>`,
+  body:`<p class="lead">An encyclopedia of artificial intelligence providers, models, and practical workflows. Articles document what each system does, where it can be used, and the sources behind each entry.</p>
+  <p class="meta">Latest revision · ${date(revisions.at(-1).date)}</p>
+  ${section('browse','Browse by category',categoryGrid)}
+  ${section('providers','Provider articles',table(['Provider','Categories'],providerRows(providers),'Provider articles'))}
+  ${section('start','Practical tutorials',list(tutorialRows(tutorials)))}
+  ${section('news','AI News',`<p>${link('/news/','Open the dated news archive')}</p>${newsRows(newsItems)}`)}`,
+});
+await page('/categories/',{
+  title:'Task categories',rootPath:'/categories/',description:'Browse AI systems by the task they perform.',
+  body:`<p class="lead">Browse by task. A provider can appear in several categories, with one article that brings its work together.</p>${categoryGrid}`,
+});
+await page('/providers/',{
+  title:'Provider directory',rootPath:'/providers/',description:'Cited profiles of AI model developers and providers.',
+  body:`<p class="lead">Profiles cover each provider’s relevant model families, documented access, and ways to evaluate a practical workflow.</p>
+  ${table(['Provider','Categories','Last verified'],providerRows(providers,true),'Provider directory')}`,
+});
+await page('/models/',{
+  title:'Model catalog',rootPath:'/models/',description:'Browse selected AI model releases and checkpoints.',
+  body:`<p class="lead">This catalog records selected releases, checkpoints and trainable estimators. The lifecycle status applies to the source surface noted on each record. For example, retirement from a hosted API does not imply removal of downloadable weights.</p>
+  <p><strong>Browse by lifecycle.</strong> ${lifecycleLinks()}</p>
+  <p>${link('/coverage/','See the provider coverage audit')} for checked sources and remaining gaps.</p>
+  ${browseModels(models)}`,
+});
+for(const [key,label] of Object.entries(lifecycleLabels)) {
+  const subset = models.filter(m=>m.lifecycle.status===key).sort(sortTitle);
+  await page('/models/lifecycle/' + key + '/',{
+    title:label + ' models',rootPath:'/models/',description:'Browse catalog entries by documented lifecycle status.',
+    crumb:link('/models/','Models') + '<span>/</span>' + escape(label),
+    body:`<p class="lead">${subset.length} catalog entries. See each model for the surface to which its status applies.</p>
+      <p> ${lifecycleLinks()}</p>${browseModels(subset)}`,
+  },{kind:'Model index'});
+}
+
+await page('/coverage/',{
+  title:'Coverage audit',rootPath:'/coverage/',description:'Provider source coverage and remaining model catalog gaps.',
+  sections:providers.map(p=>[p.id,p.title]),
+  body:`<p class="lead">The audit tracks public sources, published entries and open catalog gaps. Undisclosed models, private checkpoints and inaccessible records cannot be independently verified.</p>
+    <p>Counts include named releases, checkpoint repositories and other labeled entry types. Alternate names and snapshots attached to an entry are searchable and counted separately from entries.</p>
+    <p>${link('/coverage-data.json','Download the coverage audit as JSON')}</p>
+    ${[...providers].sort(sortTitle).map(p=>{
+      const scope = audits[p.id];
+      const subset = models.filter(m=>m.provider.id===p.id);
+      const usageSummary = comma(Object.entries(gradeCounts(subset)).filter(([,count])=>count).map(([key,count])=>grades[key] + ' ' + count));
+      const statuses = comma(Object.entries(lifecycleLabels).map(([key,label])=>label + ' ' + subset.filter(m=>m.lifecycle.status===key).length));
+      return section(p.id,p.title,`<p>${providerLink(p.id)} · ${subset.length} entries · ${escape(statuses)}</p><p><strong>Usage coverage.</strong> ${escape(usageSummary)}</p>
+        ${scope ? `<p><strong>Source scope.</strong> ${escape(scope.scope)}</p>${auditLinks(scope.urls)}
+          <p><strong>Remaining audit.</strong> ${escape(scope.gap)}</p>` : '<p>Provider lifecycle audit pending.</p>'}`);
+    }).join('')}`,
+},{kind:'Editorial'});
+await page('/tutorials/',{
+  title:'Tutorials',rootPath:'/tutorials/',description:'Practical AI workflows from first prompts to evaluation.',
+  sections:[['beginner','Beginner'],['advanced','Advanced']],
+  body:`<p class="lead">Each tutorial defines a task, provides a worked prompt or evaluation specification, and explains how to check the result.</p>
+    ${section('beginner','Beginner',list(tutorialRows(tutorials.filter(t => t.level === 'Beginner'))))}
+    ${section('advanced','Advanced',list(tutorialRows(tutorials.filter(t => t.level === 'Advanced'))))}`,
+});
+await page('/news/',{
+  title:'AI News',rootPath:'/news/',description:'Source-linked news on model releases, AI research, and industry developments.',
+  sections:[['archive','Chronological archive'],['method','Update method']],
+  body:`<p class="lead">A dated record of selected developments in AI models, research, and the industry. Summaries link to their sources and related encyclopedia articles. The archive is selective, not exhaustive.</p>
+    <p><strong>Filter by topic.</strong> ${newsCategoryLinks()}</p>
+    ${section('archive','Chronological archive',newsRows(newsItems))}
+    ${section('method','Update method',`<p>Scheduled checks run four times per day. For each candidate item, compare the source’s stated publication date with the event date, prefer a primary source or established reporting, and record a stable canonical ID, category, exact publication time only when the source supplies one, and an exact UTC check timestamp. Search existing IDs and source URLs before adding a record. Summarize only claims supported by the linked source, state uncertainty, and link to relevant encyclopedia pages. Add a revised source record and run the standard versioned build and link validation before publishing. News entries are independent of encyclopedia revision history.</p><p>Publication frequency depends on material, verifiable developments; a scheduled check with no qualifying item does not create filler.</p>`)}`,
+});
+for(const category of newsCategories) {
+  const subset = newsItems.filter(item => item.category === category.id);
+  await page('/news/category/' + category.id + '/',{
+    title:category.title,rootPath:'/news/',description:'AI News archive filtered by ' + category.title.toLowerCase() + '.',
+    crumb:link('/news/','AI News') + '<span>/</span>' + escape(category.title),
+    body:`<p class="lead">${subset.length} archived ${subset.length === 1 ? 'item' : 'items'} in this category.</p><p><strong>Filter by topic.</strong> ${newsCategoryLinks(category.id)}</p>${newsRows(subset)}`,
+  },{kind:'News category'});
+}
+for(const item of newsItems) {
+  const f = citations(articleSources(item));
+  await page('/news/' + item.id + '/',{
+    title:item.title,rootPath:'/news/',description:item.summary[0][0],
+    crumb:link('/news/','AI News') + '<span>/</span>' + escape(newsCategory(item.category).title),
+    sections:[['report','Report'],['related','Related entries'],['references','References']],
+    body:`<p class="lead">${escape(newsCategory(item.category).title)} · Published ${newsDate(item.publishedDate)}${item.publishedTime ? ' at ' + escape(item.publishedTime) + ' ' + escape(item.timezone ?? '') : ' · time not specified by source'}</p>
+      <p class="meta">Checked ${escape(newsChecked(item.checkedAt))}</p>
+      ${section('report','Report',item.summary.map(claim => f.claim(claim)).join(''))}
+      ${section('related','Related encyclopedia entries',`<p>${comma(item.related.map(([path,title])=>link(path,title)))}</p><p>${link('/news/','Return to the chronological archive')}</p>`)}${f.references()}`,
+  },{kind:'AI News',keywords:[item.category,...item.related.map(([,title])=>title)].join(' '),body:item.summary.map(([text])=>text).join(' ')});
+}
+for(const c of categories) {
+  const ps = providers.filter(p => p.categories.includes(c.id));
+  const ms = models.filter(m => m.categoryIds.includes(c.id));
+  const ts = tutorials.filter(t => t.categories.includes(c.id));
+  await page('/categories/' + c.id + '/',{
+    title:c.title,rootPath:'/categories/',description:c.description,
+    crumb:link('/categories/','Categories') + '<span>/</span>' + escape(c.title),
+    sections:[['providers','Providers'],['models','Catalog entries'],...(ts.length ? [['tutorials','Tutorials']] : [])],
+
+    body:`<p class="lead">${escape(c.description)}</p>
+      <p><strong>How to start.</strong> ${escape(evaluation[c.id][0])}</p>
+      <p>Choose a catalog entry for the documented interface, example and source links. Each entry distinguishes a detailed, historical or partial workflow.</p>
+      <p class="guidance"><strong>Evaluation guidance.</strong> ${escape(c.guidance)}</p>
+      ${section('providers','Providers',table(['Provider','Categories'],providerRows(ps),'Category providers'))}
+      ${section('models','Catalog entries',ms.length ? modelTable(ms) : para('See the linked provider articles for documented products and access.'))}
+      ${ts.length ? section('tutorials','Tutorials',list(tutorialRows(ts))) : ''}`,
+  },{kind:'Category', keywords:ps.map(p => p.title).join(' ') + ' ' + ms.map(m => m.title).join(' ')});
+}
+for(const p of providers) {
+  const ps = models.filter(m => m.provider === p);
+  const f = citations(articleSources(p));
+  const lead = `<p class="lead">${escape(p.lead[0])}${f.cite(p.lead[1])}</p>`;
+  const background = f.claim(p.background);
+  const technology = f.claim(p.technology);
+  const access = f.claim(p.access);
+  const modelRows = ps.map(m => [modelLink(m),escape(m.family),escape(lifecycleLabels[m.lifecycle.status]) + f.cite(m.refs),
+    link('/models/' + m.id + '/#how-to-use',grades[m.usage.grade])]);
+  const guides = ps.filter(m=>m.usage.grade==='detailed').slice(0,6).map(m=>link('/models/' + m.id + '/#how-to-use',m.title));
+  const attachedTutorials = tutorials.filter(t => t.related.includes(p.id));
+  await page('/providers/' + p.id + '/',{
+    title:p.title,rootPath:'/providers/',description:p.lead[0],
+    crumb:link('/providers/','Providers') + '<span>/</span>' + escape(p.title),
+    sections:[['background','Background'],['technology','Technology and families'],['access','Access and tradeoffs'],
+      ['models','Model catalog'],['workflow','Practical workflow'],['related','See also'],['references','References']],
+    body:`${lead}${timeNote(p.verified)}${guides.length ? `<p><strong>Model walkthroughs.</strong> ${comma(guides)}</p>` : ''}
+      <div class="factbox" aria-label="Provider facts"><dl><dt>Organization</dt><dd>${escape(p.organization)}${f.cite([1])}</dd>
+      <dt>Categories</dt><dd>${comma(p.categories.map(categoryLink))}</dd><dt>Model entries</dt><dd>${comma(ps.map(modelLink))}</dd></dl></div>
+      ${section('background','Background',background)}
+      ${section('technology','Technology and families',technology)}
+      ${section('access','Access and tradeoffs',access)}
+      ${section('models','Model catalog',`<p>${link('/coverage/#' + p.id,'Coverage and source gaps')}</p>` + table(['Model','Family','Status','Usage'],modelRows,'Models from ' + p.title))}
+      ${section('workflow','Practical workflow',`<div class="guidance"><p><strong>Editorial guidance.</strong> ${escape(p.workflow.join(' '))}</p>
+        <h3>Example task</h3><blockquote>${escape(p.prompt)}</blockquote><p><strong>Check the result.</strong> ${escape(p.check)}</p></div>`)}
+      ${section('related','See also',`<p>${comma(p.related.map(providerLink))}</p>${attachedTutorials.length ? list(tutorialRows(attachedTutorials)) : ''}`)}
+      ${f.references()}`,
+  },{kind:'Provider',keywords:[p.organization,...p.categories.map(id => groups[id].title),...ps.map(m=>m.title)].join(' '),
+    body:[p.background[0],p.technology[0],p.access[0],p.prompt].join(' ')});
+}
+for(const m of models) {
+  const modelSources = m.refs.map(id => articleSources(m.provider)[id-1]);
+  const sources = [...modelSources];
+  const usageRefs = m.usage.sources.map(source=>{
+    const index = sources.findIndex(item=>item[2]===source[2]);
+    return index >= 0 ? index + 1 : sources.push(source);
+  });
+  const f = citations(sources);
+  const siblings = models.filter(item=>item.provider === m.provider && item !== m && item.family === m.family).slice(0,8);
+  const {status,surface,retired,identifiers,recordUrl,registryDate,publisherTask,publisherLibrary} = m.lifecycle;
+  const code = value => `<code>${escape(value)}</code>`;
+  await page('/models/' + m.id + '/',{
+    title:m.title,rootPath:'/models/',description:m.description,
+    crumb:link('/models/','Models') + '<span>/</span>' + escape(m.title),
+    sections:[['details','Model details'],['how-to-use','How to use'],['related','See also'],['references','References']],
+    body:`<p class="lead">${escape(m.description)}${f.cite(modelSources.map((_,i)=>i+1))}</p>${timeNote(m.provider.verified)}
+      ${section('details','Model details',`<div class="factbox"><dl><dt>Provider</dt><dd>${providerLink(m.provider.id)}</dd>
+        <dt>Entry type</dt><dd>${escape(m.kind)}</dd><dt>Model family</dt><dd>${escape(m.family)}</dd><dt>Identifier</dt><dd><code>${escape(m.identifier)}</code></dd>
+        <dt>Access</dt><dd>${escape(m.access)}</dd><dt>Status applies to</dt><dd>${escape(surface ?? m.access)}</dd>
+        <dt>Lifecycle</dt><dd>${escape(lifecycleLabels[status])}</dd>
+        ${retired ? `<dt>Shutdown date</dt><dd>${date(retired)}</dd>` : ''}
+        ${identifiers.length ? `<dt>Other identifiers</dt><dd>${comma(identifiers.map(code))}</dd>` : ''}${recordUrl ? `<dt>Repository</dt><dd>${link(recordUrl,'Publisher model card')}</dd>` : ''}
+        ${registryDate ? `<dt>Repository created</dt><dd>${date(registryDate)}</dd>` : ''}
+        ${publisherTask ? `<dt>Publisher task label</dt><dd>${code(publisherTask)}</dd>` : ''}
+        ${publisherLibrary ? `<dt>Publisher library label</dt><dd>${code(publisherLibrary)}</dd>` : ''}
+        <dt>Categories</dt><dd>${comma(m.categoryIds.map(categoryLink))}</dd></dl></div>`)}
+      ${section('how-to-use','How to use',renderUsage(m,f.cite(usageRefs)))}
+      ${section('related','See also',`<p>${link('/providers/' + m.provider.id + '/#workflow','Provider workflow and example')}${siblings.length ? ' · ' + comma(siblings.map(modelLink)) : ''}</p>`)}
+      ${f.references()}`,
+  },{kind:m.kind, identifiers:[m.identifier,...identifiers], keywords:[m.family,m.identifier,...identifiers,lifecycleLabels[status],grades[m.usage.grade],m.provider.title,...m.categoryIds.map(id=>groups[id].title)].join(' ')});
+}
+for(const t of tutorials) {
+  const f = citations(articleSources(t));
+  const guides = models.filter(m=>m.usage.grade==='detailed' && t.related.includes(m.provider.id) &&
+    m.categoryIds.some(id=>t.categories.includes(id))).slice(0,6);
+  await page('/tutorials/' + t.id + '/', {
+    title:t.title,rootPath:'/tutorials/',description:t.description,
+    crumb:link('/tutorials/','Tutorials') + '<span>/</span>' + escape(t.level),
+    sections:[['steps','Steps'],['example','Worked example'],['related','See also'],['references','References']],
+    body:`<p class="lead">${escape(t.description)}</p>${timeNote(t.verified)}${f.claim(t.lead)}
+      ${section('steps','Steps',`<ol class="steps">${t.steps.map(([title,detail])=>`<li><strong>${escape(title)}</strong>${para(detail)}</li>`).join('')}</ol>`)}
+      ${section('example','Worked example',`<div class="guidance"><p><strong>Editorial guidance.</strong></p>
+        <blockquote>${escape(t.prompt)}</blockquote><p><strong>Check the result.</strong> ${escape(t.check)}</p></div>`)}
+      ${section('related','See also',`<p>${comma([...t.related.map(providerLink),...t.categories.map(categoryLink)])}</p>
+        ${guides.length ? `<p><strong>Model walkthroughs.</strong> ${comma(guides.map(m=>link('/models/' + m.id + '/#how-to-use',m.title)))}</p>` : ''}`)}
+      ${f.references()}`,
+  },{kind:'Tutorial',keywords:[t.level,...t.categories.map(id=>groups[id].title)].join(' '),body:t.steps.flat().join(' ')});
+}
+const glossary = citations(glossarySources);
+const glossaryRefs = [[],[2],[],[5],[4],[],[1],[],[2],[2],[2],[],[5],[4],[4],[3],[1]];
+await page('/glossary/',{
+  title:'Glossary',rootPath:'/glossary/',description:'Common terms in AI model documentation and evaluation.',
+  body:`<p class="lead">Definitions used across the encyclopedia.</p><dl class="glossary">${terms.map(([term,def],i)=>
+    `<dt id="${slug(term)}">${escape(term)}</dt><dd>${escape(def)}${glossary.cite(glossaryRefs[i] ?? [])}</dd>`).join('')}</dl>${glossary.references()}`,
+});
+for(const [title,description] of terms) searchIndex.push({title,description,path:'/glossary/#' + slug(title),kind:'Glossary',keywords:'',body:''});
+await page('/changes/',{
+  title:'Revision history',rootPath:'/changes/',description:'Dated changes to the AI Index encyclopedia.',
+  body:`<p class="lead">Material changes to the encyclopedia are recorded here.</p>${[...revisions].reverse().map(r =>
+    `<section><h2>${escape(r.title)}</h2><p class="meta">${date(r.date)}</p>${para(r.detail)}${r.links?.length ? `<p>${comma(r.links.map(([path,title])=>link(path,title)))}</p>` : ''}</section>`).join('')}`,
+},{kind:'Editorial'});
+await page('/editorial/',{
+  title:'Editorial policy',rootPath:'/editorial/',description:'How AI Index scopes, cites and updates its coverage.',
+  sections:[['scope','Scope'],['evidence','Evidence'],['updates','Revisions']],
+  body:`<p class="lead">AI Index is a reference work for readers who need to identify an AI system, see how it is accessed, and follow the evidence for factual claims.</p>
+    ${section('scope','Scope',para('Provider pages describe organizations and their products. Models and checkpoints are tracked in the catalog. A task category can include multiple providers, and a provider can appear in multiple categories. This edition covers the providers in the initial editorial scope.'))}
+    ${section('evidence','Evidence',`<ul class="steps"><li>Use technical documentation, model cards and release records for availability, identifiers and capabilities.</li>
+    <li>Use published research and independent evidence when interpreting performance or comparative claims. Identify the evaluation setup with any score.</li>
+    <li>Attach numbered references to factual claims. Record the checked date and a publication date when the source provides one.</li>
+    <li>Distinguish hands-on editorial guidance and example inputs from documented claims about a system.</li>
+    <li>Check the license and access surface for the exact checkpoint. Terms, support and capabilities may vary across releases.</li></ul>`)}
+    ${section('updates','Revisions',para('Check a provider’s primary documentation and changelog for changes. Verify the affected statement, amend the smallest relevant entry, and record the change in the revision history. An article’s verification date tracks the last meaningful review of that article.'))}`,
+},{kind:'Editorial'});
+await page('/search/',{
+  title:'Search',description:'Search AI Index by provider, model, capability, or term.',
+  body:'<p id="search-status" role="status">Enter a provider, model, capability, or term in the search box.</p><ul id="search-results" class="entry-list"></ul><noscript><p>Search requires JavaScript. The navigation above opens the full directories.</p></noscript>',
+});
+await writeFile(join(dist,'404.html'),layout({
+  title:'Page not found',description:'The requested page could not be found.',path:'/404.html',
+  body:`<p>Browse the ${link('/categories/','categories')} or return to the ${link('/','overview')}.</p>`,
+}));
+await writeFile(join(dist,'search-index.json'),JSON.stringify(searchIndex));
+await writeFile(join(dist,'coverage-data.json'),JSON.stringify({
+  checked:verified, providers:providers.length, entries:models.length, categories:categories.length,
+  statuses:statusCounts(models), kindCounts:countByKind(models), audits:coverageRows,
+  tutorialCoverage:gradeCounts(models),
+  articleAudit:{
+    providers:providers.map(p=>({id:p.id, scope:'Cited profile and worked editorial example',
+      workflowCoverage:gradeCounts(models.filter(model=>model.provider===p))})),
+    categories:categories.map(c=>({id:c.id,scope:'Task definition and evaluation method',
+      tutorials:tutorials.filter(t=>t.categories.includes(c.id)).map(t=>t.id)})),
+    tutorials:tutorials.map(t=>({id:t.id,sources:t.sources.map(r=>r[2]),steps:t.steps.length})),
+  },
+  nextTutorialBatches:coverageRows.map(row=>({
+    provider:row.provider, outstanding:row.tutorialCoverage.partial+row.tutorialCoverage.incomplete,
+  })).filter(row=>row.outstanding).sort((a,b)=>b.outstanding-a.outstanding),
+  tutorialGaps:models.filter(model=>['partial','incomplete'].includes(model.usage.grade)).map(model=>({
+    provider:model.provider.id, model:model.id, grade:model.usage.grade, reason:model.usage.reason,
+  })),
+},null,2));
+
+console.log(`Built ${providers.length} providers, ${models.length} models, ${categories.length} categories, ${tutorials.length} tutorials, ${newsItems.length} news items, and ${searchIndex.length} searchable entries.`);

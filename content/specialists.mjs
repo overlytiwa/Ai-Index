@@ -1,0 +1,77 @@
+export const specialists = [
+{
+  id:'cohere', title:'Cohere', organization:'Cohere', categories:['retrieval','text'], related:['openai','alibaba'],
+  lead:['Cohere develops language models and retrieval tools. Embed creates vector representations, Rerank reorders candidate documents against a query, and Command is Cohere’s language model line.',[1,2,3,4]],
+  sources:[
+    ['Cohere','Company overview','https://cohere.com/about'],
+    ['Cohere','Model overview','https://docs.cohere.com/docs/models'],
+    ['Cohere','Embed Multimodal v4 release','https://docs.cohere.com/v2/changelog/embed-multimodal-v4'],
+    ['Cohere','Rerank guide','https://docs.cohere.com/docs/rerank'],
+  ],
+  background:['Cohere describes its products for enterprise language and retrieval workloads. Its model overview separates generation, embeddings, and reranking as distinct model interfaces.',[1,2]],
+  technology:['Embed v4 supports multimodal embeddings. Its release note describes representing text and images. Rerank instead takes a query and a candidate list and returns relevance scores for the candidates.',[3,4]],
+  access:['The Cohere catalog lists model identifiers for hosted use. The Rerank guide gives API examples. Keep the selected embedding and reranking versions in configuration so changes can be evaluated independently.',[2,4]],
+  workflow:['Build a small judged dataset of queries and expected documents. Measure how many expected documents appear in the first-stage candidates. Apply reranking to the same candidates and compare their positions after scoring.'],
+  prompt:'Retrieval query: Which terminal accepts returns after 6 p.m.? Include candidate opening-hours documents and distinguish local counter hours from courier pickup times.',
+  check:'Check whether the first stage retrieved the correct location document. If it did, compare that document’s position before and after reranking.',
+  models:[
+    ['embed-v4','Embed v4','Cohere Embed','embed-v4.0',['retrieval'],'Hosted API','Produces embeddings for text and images and is documented with multimodal input workflows.',[2,3]],
+  ],
+},
+{
+  id:'amazon', title:'Amazon and Chronos', organization:'Amazon', categories:['forecasting'], related:['prior-labs','cohere'],
+  lead:['Chronos is a family of time-series forecasting models introduced by Amazon researchers. Chronos-2 extends the project to univariate, multivariate, and covariate-informed forecasting.',[1,2,3]],
+  sources:[
+    ['Amazon Science','Chronos: adapting language model architectures for time-series forecasting','https://www.amazon.science/blog/adapting-language-model-architectures-for-time-series-forecasting'],
+    ['Amazon Science','Chronos forecasting repository','https://github.com/amazon-science/chronos-forecasting'],
+    ['Ansari et al.','Chronos-2: From univariate to universal forecasting','https://arxiv.org/abs/2510.15821'],
+    ['AutoGluon','Chronos-2 model card','https://huggingface.co/autogluon/chronos-2'],
+  ],
+  background:['Amazon Science introduced Chronos as an adaptation of language model techniques to ordered numeric observations. The authors of Chronos-2 published a separate paper, and the project repository documents implementation and inference.',[1,2,3]],
+  technology:['Chronos-2 accepts groups of related time series and supports using available covariates. Its paper and model card describe probabilistic forecasts. This interface uses timestamped observations and a forecast horizon.',[3,4]],
+  access:['The repository documents Python inference and links checkpoint resources. The Chronos-2 card provides usage examples and license information for that checkpoint.',[2,4]],
+  workflow:['Choose a horizon based on the actual decision. Compare against a seasonal baseline at multiple historical cutoffs. Give the model future covariate values only when those values would have been known at the cutoff.'],
+  prompt:'Forecast specification: predict the next 14 days of daily unit sales for each store. Use dated sales and published holiday flags. Evaluate median forecasts and the central 80% interval over four historical cutoffs.',
+  check:'Inspect both error and interval coverage. Report results by store and horizon, and check whether one high-volume store dominates aggregate performance.',
+  models:[
+    ['chronos-2','Chronos-2','Chronos','autogluon/chronos-2',['forecasting'],'Downloadable weights · Apache 2.0','A forecasting checkpoint for single or multiple time series, with optional covariates.',[2,3,4]],
+  ],
+},
+{
+  id:'prior-labs', title:'Prior Labs', organization:'Prior Labs', categories:['tabular'], related:['amazon'],
+  lead:['Prior Labs develops TabPFN, a model family for supervised prediction on tabular datasets. The project provides classification and regression interfaces for training examples and new rows.',[1,2,3]],
+  sources:[
+    ['Prior Labs','Prior Labs','https://priorlabs.ai/'],
+    ['Prior Labs','TabPFN repository','https://github.com/PriorLabs/TabPFN'],
+    ['Prior Labs','TabPFN 2.5 model card','https://huggingface.co/Prior-Labs/tabpfn_2_5'],
+    ['scikit-learn contributors','Common pitfalls and recommended practices','https://scikit-learn.org/stable/common_pitfalls.html'],
+  ],
+  background:['Prior Labs presents its work as foundation models for tables. Its TabPFN repository distributes integration examples and identifies supported models and version-specific terms.',[1,2]],
+  technology:['TabPFN takes labeled examples as context and predicts a class or numeric value for new rows. The model card for 2.5 describes the classification and regression variants. Data leakage remains a risk when preprocessing or features use information unavailable at prediction time.',[2,3,4]],
+  access:['The Python repository includes scikit-learn-style examples and identifies the terms for model versions. Check the particular checkpoint card and access requirements before using it in a deployment.',[2,3]],
+  workflow:['Define the label and the prediction timestamp in writing. Drop any feature recorded after that timestamp. Use a chronological or grouped split if row order or repeated entities would otherwise inflate your results.'],
+  prompt:'Prediction specification: estimate whether a service ticket will miss its 48-hour deadline using only fields present at ticket creation. Hold out the most recent four weeks. Compare against logistic regression.',
+  check:'Verify that no feature incorporates later assignments or resolution status. Compare calibration and errors across ticket categories.',
+  models:[
+    ['tabpfn-2-5','TabPFN 2.5','TabPFN','Prior-Labs/tabpfn_2_5',['tabular'],'Documented downloadable checkpoints','TabPFN release with classification and regression variants in its model card.',[2,3]],
+  ],
+},
+{
+  id:'physical-intelligence', title:'Physical Intelligence', organization:'Physical Intelligence', categories:['robotics'], related:['google'],
+  lead:['Physical Intelligence develops foundation models for robot control. Its π0.5 research release is a vision-language-action policy described in a research article and made available through the openpi project.',[1,2,3]],
+  sources:[
+    ['Physical Intelligence','Research organization','https://www.pi.website/'],
+    ['Physical Intelligence','π0.5: A VLA with open-world generalization','https://www.pi.website/blog/pi05'],
+    ['Physical Intelligence','openpi source, checkpoints and robot setups','https://github.com/Physical-Intelligence/openpi'],
+  ],
+  background:['Physical Intelligence publishes research about robot foundation models. Its openpi repository separates policy checkpoints, inference code, and configuration examples for supported setups.',[1,3]],
+  technology:['The π0.5 release describes a policy conditioned on multimodal observations and instructions. The openpi repository distinguishes checkpoints and fine-tuning recipes across robot or benchmark configurations.',[2,3]],
+  access:['openpi provides setup instructions, checkpoint references, and sample configurations. Treat the robot embodiment, observation format, and action normalization settings as part of a model integration.',[3]],
+  workflow:['Start with a task in a supported simulation or recorded-data fixture. Keep action output disconnected from hardware while checking observation keys and action ranges. Log task completion and boundary violations separately.'],
+  prompt:'Simulation instruction: place the blue foam block into the empty tray. Use a scene with one block and one tray and keep the camera arrangement fixed across trials.',
+  check:'Record whether the block finishes inside the tray, whether the policy contacts any other object, and whether the actions stay inside the configured limits.',
+  models:[
+    ['pi0-5','π0.5','π robot policies','pi0.5 · openpi checkpoints',['robotics'],'Research checkpoints and code','Vision-language-action research policy documented with openpi checkpoints and configuration examples.',[2,3]],
+  ],
+},
+];

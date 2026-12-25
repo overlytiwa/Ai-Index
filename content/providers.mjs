@@ -1,0 +1,11 @@
+import { newProviders } from './inventory/new-providers.mjs';
+import { addInventory } from './inventory/index.mjs';
+import { core } from './core.mjs';
+import { media } from './media.mjs';
+import { specialists } from './specialists.mjs';
+import { expandedModels } from './expanded-models.mjs';
+import { expandedMedia } from './expanded-media.mjs';
+
+import { expandedSpecialists } from './expanded-specialists.mjs';
+
+export const providers = [...core, ...media, ...specialists, ...expandedModels, ...expandedMedia, ...expandedSpecialists, ...newProviders].map(addInventory);

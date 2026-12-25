@@ -1,0 +1,109 @@
+import assert from 'node:assert/strict';
+import { readFile, readdir } from 'node:fs/promises';
+import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { runInNewContext } from 'node:vm';
+import { providers } from '../content/providers.mjs';
+import { categories, terms } from '../content/catalog.mjs';
+import { tutorials } from '../content/tutorials.mjs';
+import { newsCategories, newsItems } from '../content/news.mjs';
+
+const dist = fileURLToPath(new URL('../dist/', import.meta.url));
+async function walk(path) {
+  const entries = await readdir(path,{withFileTypes:true});
+  const files = await Promise.all(entries.map(entry => {
+    const next = join(path,entry.name);
+    return entry.isDirectory() ? walk(next) : next;
+  }));
+  return files.flat();
+}
+const all = await walk(dist);
+const html = new Map(await Promise.all(all.filter(file=>file.endsWith('.html')).map(async file =>
+  ['/' + relative(dist,file),await readFile(file,'utf8')])));
+for(const [page,markup] of html) {
+  assert.equal((markup.match(/<h1>/g) ?? []).length,1,page + ' should have one h1');
+  const ids = [...markup.matchAll(/\sid="([^"]+)"/g)].map(match=>match[1]);
+  assert.equal(ids.length,new Set(ids).size,page + ' contains duplicate IDs');
+  assert.match(markup,/<html lang="en">/);
+  assert.match(markup,/name="viewport"/);
+  for(const [,href] of markup.matchAll(/\shref="([^"]+)"/g)) {
+    if(!href.startsWith('/') && !href.startsWith('#')) continue;
+    const [pathname, fragment] = href.split('#');
+    const file = pathname.endsWith('/') ? pathname + 'index.html' : pathname || page;
+    if(fragment) assert.ok(html.get(file)?.includes(`id="${fragment}"`),`${page}: missing anchor ${href}`);
+    else assert.ok(all.includes(join(dist,file)),`${page}: missing target ${href}`);
+  }
+}
+const countModels = providers.reduce((sum,p)=>sum+p.models.length,0);
+assert.ok(html.get('/index.html').includes(`${providers.length} provider articles`));
+assert.match(html.get('/categories/video/index.html'),/Runway/);
+const article = html.get('/providers/openai/index.html');
+assert.match(article,/Example task/);
+assert.match(article,/href="#ref-1"/);
+assert.match(article,/https:\/\/openai\.com\/about\//);
+assert.match(html.get('/models/gpt-5-4/index.html'),/Hosted API/);
+assert.match(html.get('/models/gpt-image-2/index.html'),/Published|April 21, 2026/);
+assert.match(html.get('/models/h2o-gbm/index.html'),/Trainable estimator/);
+assert.match(html.get('/tutorials/backtest-a-forecast/index.html'),/Worked example/);
+assert.match(html.get('/editorial/index.html'),/independent evidence/);
+assert.equal(newsItems.length,4);
+assert.match(html.get('/news/index.html'),/Chronological archive/);
+assert.match(html.get('/news/category/models/index.html'),/GPT-Ada/);
+assert.match(html.get('/news/openai-voyager-gpt-ada-2026-12-22/index.html'),/Introducing OpenAI Voyager/);
+assert.match(html.get('/news/ai-firms-us-rules-reuters-2026-12-22/index.html'),/Reuters/);
+assert.match(html.get('/index.html'),/AI News/);
+
+const audit = JSON.parse(await readFile(join(dist,'coverage-data.json'),'utf8'));
+assert.equal(audit.providers,providers.length);
+assert.equal(audit.entries,countModels);
+assert.equal(Object.values(audit.tutorialCoverage).reduce((sum,count)=>sum+count,0),countModels);
+assert.equal(audit.tutorialGaps.length,audit.tutorialCoverage.partial+audit.tutorialCoverage.incomplete);
+for(const [path,markup] of html) {
+  if (/^\/models\/(?!lifecycle\/)[^/]+\/index\.html$/.test(path)) {
+    assert.ok(markup.includes('id="how-to-use"') && markup.includes('Prerequisites.'),path);
+  }
+}
+assert.match(html.get('/models/gpt-5/index.html'),/Archived|Historical request body/);
+assert.match(html.get('/models/claude-opus-4-6/index.html'),/client.messages.create/);
+
+assert.equal(audit.audits.reduce((sum,row)=>sum+row.entryCount,0),countModels);
+assert.ok(audit.audits.every(row=>row.sourceUrls?.length && row.outstanding));
+const entries = JSON.parse(await readFile(join(dist,'search-index.json'),'utf8'));
+assert.equal(entries.length,providers.length+countModels+categories.length+tutorials.length+terms.length+8+newsCategories.length+newsItems.length);
+for(const entry of entries) {
+  const [path,fragment] = entry.path.split('#');
+  const target = html.get(path+'index.html');
+  assert.ok(target,entry.path);
+  if(fragment) assert.ok(target.includes(`id="${fragment}"`),entry.path);
+}
+const search = await readFile(join(dist,'search.js'),'utf8');
+
+async function searchFor(query) {
+  const node = () => ({
+    children:[], append(...parts) { this.children.push(...parts); },
+    replaceChildren() { this.children = []; },
+  });
+  const results = node();
+  const status = node();
+  const input = node();
+  const elements = {'#search-results':results,'#search-status':status,'#search-input':input};
+  await runInNewContext(search,{
+    URLSearchParams,
+    document:{querySelector:selector=>elements[selector], createElement:node},
+    location:{search:'?q='+encodeURIComponent(query)},
+    fetch:async () => ({ok:true,json:async () => entries}),
+  });
+  return {status:status.textContent, hits:results.children.map(row=>row.children[0].href)};
+}
+assert.equal((await searchFor('Claude Opus 4.6')).hits[0],'/models/claude-opus-4-6/');
+assert.equal((await searchFor('qwen/qwen3-8b')).hits[0],'/models/qwen3-8b/');
+assert.ok((await searchFor('retrieval')).hits.includes('/categories/retrieval/'));
+assert.equal((await searchFor('GPT Image 2')).hits[0],'/models/gpt-image-2/');
+assert.equal((await searchFor('Kling 4.0')).hits[0],'/models/kling-4-0/');
+assert.equal((await searchFor('GPT-Ada')).hits[0],'/news/openai-voyager-gpt-ada-2026-12-22/');
+assert.equal((await searchFor('gpt-5-2025-08-07')).hits[0],'/models/gpt-5/');
+assert.match(html.get('/models/gpt-5/index.html'),/Retired/);
+assert.match(html.get('/coverage/index.html'),/Remaining audit/);
+assert.match(html.get('/models/lifecycle/retired/index.html'),/GPT-5/);
+assert.match((await searchFor('<not a real term>')).status,/No entries match/);
+console.log(`Verified ${html.size} HTML pages, links and citation anchors, and search behavior for ${entries.length} indexed entries.`);
