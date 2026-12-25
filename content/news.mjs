@@ -9,6 +9,175 @@ export const newsCategories = [
 
 export const newsItems = [
   {
+    "id": "inclusionai-ling33-flash-2026-12-24",
+    "title": "inclusionAI publishes Ling-3.3-flash weights",
+    "category": "models",
+    "publishedDate": "2026-12-24",
+    "publishedTime": null,
+    "timezone": null,
+    "checkedAt": "2026-12-25T21:03:04Z",
+    "summary": [
+      [
+        "The public Hugging Face repository for Ling-3.3-flash was created December 24 and updated December 25. The model card describes a mixture-of-experts architecture with 560 billion total parameters and 25 billion active per token, accepting text, images and video with a context window of up to one million tokens.",
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        "The publisher reports improvements over Ling-3.2-flash on reasoning, document analysis and agent evaluations. The repository lists an MIT license and provides SGLang serving instructions for multi-GPU systems. These instructions document downloadable model deployment rather than confirming a hosted commercial API.",
+        [
+          1,
+          2
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "inclusionAI",
+        "Ling-3.3-flash model card",
+        "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+        null,
+        "2026-12-25"
+      ],
+      [
+        "Hugging Face",
+        "Ling-3.3-flash model registry metadata",
+        "https://huggingface.co/api/models/inclusionAI/Ling-3.3-flash",
+        null,
+        "2026-12-25"
+      ]
+    ],
+    "related": [
+      [
+        "/categories/text/",
+        "Text and reasoning"
+      ],
+      [
+        "/categories/documents/",
+        "Document understanding"
+      ]
+    ]
+  },
+  {
+    "id": "internlm-sage-ncp-preview-2026-12-24",
+    "title": "InternLM publishes Sage-NCP-Preview-9B research checkpoints",
+    "category": "models",
+    "publishedDate": "2026-12-24",
+    "publishedTime": null,
+    "timezone": null,
+    "checkedAt": "2026-12-25T21:03:04Z",
+    "summary": [
+      [
+        "InternLM's Sage-NCP-Preview-9B collection includes base, instruction-tuned, agent-oriented and Blender-specific variants, alongside intermediate training checkpoints. Registry records place creation of the base repository on December 22 and the agent repository on December 23, with both updated December 24.",
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      [
+        "The agent model card documents local inference using LMDeploy, including long-context and tool-call examples. The base and agent repositories list Apache 2.0 licensing. The collection is a research preview, and its listed performance and hardware claims should be understood as publisher-reported results.",
+        [
+          2,
+          3,
+          4
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "InternLM",
+        "Sage-NCP-Preview-9B collection",
+        "https://huggingface.co/collections/internlm/sage-ncp-preview-9b",
+        null,
+        "2026-12-25"
+      ],
+      [
+        "Hugging Face",
+        "Base model registry metadata",
+        "https://huggingface.co/api/models/internlm/Sage-NCP-Preview-9B-Base",
+        null,
+        "2026-12-25"
+      ],
+      [
+        "Hugging Face",
+        "Agent model registry metadata",
+        "https://huggingface.co/api/models/internlm/Sage-NCP-Preview-9B-Agent",
+        null,
+        "2026-12-25"
+      ],
+      [
+        "InternLM",
+        "Sage-NCP-Preview-9B-Agent model card",
+        "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Agent",
+        null,
+        "2026-12-25"
+      ]
+    ],
+    "related": [
+      [
+        "/categories/text/",
+        "Text and reasoning"
+      ],
+      [
+        "/categories/code/",
+        "Code and software engineering"
+      ]
+    ]
+  },
+  {
+    "id": "openai-sound-generation-2026-12-23",
+    "title": "OpenAI rolls out sound generation in ChatGPT and Codex",
+    "category": "models",
+    "publishedDate": "2026-12-23",
+    "publishedTime": null,
+    "timezone": null,
+    "checkedAt": "2026-12-25T21:03:04Z",
+    "summary": [
+      [
+        "OpenAI published the Sound system card on December 23, describing an audio model that produces sound from text descriptions. The new capability can create ambient audio, sound effects, instrumental music and scripted speech for media projects.",
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        "OpenAI's release notes describe rollout on paid ChatGPT plans through its web and desktop products, with higher reasoning required in ChatGPT. At the time of the announcement, this capability was not available via the API. The system card distinguishes new audio generation from editing an existing recording.",
+        [
+          1,
+          2
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "OpenAI",
+        "Sound System Card",
+        "https://deploymentsafety.openai.com/sound",
+        "2026-12-23",
+        "2026-12-25"
+      ],
+      [
+        "OpenAI",
+        "ChatGPT release notes (December 23, 2026)",
+        "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+        "2026-12-23",
+        "2026-12-25"
+      ]
+    ],
+    "related": [
+      [
+        "/providers/openai/",
+        "OpenAI"
+      ],
+      [
+        "/categories/audio/",
+        "Audio"
+      ]
+    ]
+  },
+  {
     "id": "meta-glasses-netherlands-injunction-2026-12-24",
     "title": "Amsterdam court issues interim ban on Meta AI glasses",
     "category": "industry",
