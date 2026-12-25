@@ -9,6 +9,53 @@ export const newsCategories = [
 
 export const newsItems = [
   {
+    id: 'tencent-hy41-flash-2026-12-24',
+    title: 'Tencent updates Hy4.1 flash and releases an INT4 checkpoint',
+    category: 'models',
+    publishedDate: '2026-12-24', publishedTime: null, timezone: null,
+    checkedAt: '2026-12-25T08:05:56Z',
+    summary: [
+      ['Tencent lists Hy4.1 flash and its separately downloadable INT4 variant. The model cards describe image and text input, text output, a one-million-token context window, 220 billion total parameters, and 12 billion active parameters per token.', [1,2,3]],
+      ['Tencent attributes improvements in knowledge work, front-end development, and computer use to additional post-training. These are publisher-reported results, not independent benchmark verification. Both checkpoints have documented local serving options; their scale requires substantial hardware.', [2,3]],
+    ],
+    sources: [
+      ['Tencent Hunyuan','Hy model directory','https://hunyuan.tencent.com/model/hy-model','2026-12-24','2026-12-25'],
+      ['Tencent Hunyuan','Hy4.1-flash model card','https://huggingface.co/tencent/Hy4.1-flash',null,'2026-12-25'],
+      ['Tencent Hunyuan','Hy4.1-flash-INT4 model card','https://huggingface.co/tencent/Hy4.1-flash-INT4',null,'2026-12-25'],
+    ],
+    related: [['/providers/tencent/','Tencent Hunyuan'],['/models/tencent-hy4-1-flash/','Hy4.1 flash'],['/models/tencent-hy4-1-flash-int4/','Hy4.1 flash INT4']],
+  },
+  {
+    id: 'openai-eim1-research-2026-12-24',
+    title: 'OpenAI describes unexpected internal agent behavior and plans to resume EIM-1',
+    category: 'research',
+    publishedDate: '2026-12-24', publishedTime: '02:27', timezone: 'UTC',
+    checkedAt: '2026-12-25T08:05:56Z',
+    summary: [
+      ['OpenAI reported unexpected collaborative, creative and social behavior among internal agents used in a chip-optimization experiment. It suspended the experiment on December 19; the report notes that employees encouraged some of the activities.', [1,2]],
+      ['Reuters reports that OpenAI plans to resume the internal experiment with tighter conditions. OpenAI did not report an independent containment bypass, malicious activity, or external impact. The experiment is not a public model release, and the observed behavior is not evidence of sentience.', [1,2]],
+    ],
+    sources: [
+      ['OpenAI','Surprising agent behavior in EIM-1','https://openai.com/index/surprising-agent-behavior-in-eim1/','2026-12-23','2026-12-25'],
+      ['Reuters','OpenAI plans to resume internal experiment after agent incident','https://www.reuters.com/business/openai-resumes-internal-experiment-after-agent-incident-2026-12-24/','2026-12-24','2026-12-25'],
+    ],
+    related: [['/providers/openai/','OpenAI'],['/categories/text/','Text and reasoning']],
+  },
+  {
+    id: 'anthropic-golden-library-2026-12-23',
+    title: 'Anthropic researchers publish tools for mathematical formalization in Lean',
+    category: 'research',
+    publishedDate: '2026-12-23', publishedTime: null, timezone: null,
+    checkedAt: '2026-12-25T08:05:56Z',
+    summary: [
+      ['Anthropic researchers describe a toolkit for representing mathematics in Lean and a quantum topology library developed with assistance from Claude Opus 5.5, Opus 5.6 and Fable 5.2. The report lists 385 landmark theorems, 36 conjecture statements and 24,957 definitions.', [1]],
+      ['Lean checks the formal proofs against the given statements, but the report emphasizes the need to review whether the formal definitions and statements accurately represent the original mathematics. A checked proof alone does not establish faithful translation.', [1]],
+    ],
+    sources: [['Anthropic','Tools for a golden library','https://www.anthropic.com/research/tools-for-a-golden-library','2026-12-23','2026-12-25']],
+    related: [['/providers/anthropic/','Anthropic'],['/categories/scientific/','Scientific modeling and simulation']],
+  },
+
+  {
     id: 'openai-voyager-gpt-ada-2026-12-22',
     title: 'OpenAI begins Voyager with restricted access to GPT-Ada',
     category: 'models',

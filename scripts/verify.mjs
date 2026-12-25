@@ -46,7 +46,9 @@ assert.match(html.get('/models/gpt-image-2/index.html'),/Published|April 21, 202
 assert.match(html.get('/models/h2o-gbm/index.html'),/Trainable estimator/);
 assert.match(html.get('/tutorials/backtest-a-forecast/index.html'),/Worked example/);
 assert.match(html.get('/editorial/index.html'),/independent evidence/);
-assert.equal(newsItems.length,4);
+assert.ok(newsItems.length >= 4);
+assert.equal(new Set(newsItems.map(n=>n.id)).size,newsItems.length);
+for (const item of newsItems) assert.ok(html.get("/news/"+item.id+"/index.html"),item.id);
 assert.match(html.get('/news/index.html'),/Chronological archive/);
 assert.match(html.get('/news/category/models/index.html'),/GPT-Ada/);
 assert.match(html.get('/news/openai-voyager-gpt-ada-2026-12-22/index.html'),/Introducing OpenAI Voyager/);
@@ -65,6 +67,10 @@ for(const [path,markup] of html) {
 }
 assert.match(html.get('/models/gpt-5/index.html'),/Archived|Historical request body/);
 assert.match(html.get('/models/claude-opus-4-6/index.html'),/client.messages.create/);
+for (const id of ['tencent-hy4-1-flash','tencent-hy4-1-flash-int4','hunyuan3d-dit-v2-1','hunyuan3d-paint-v2-1']) {
+  assert.ok(html.get('/models/'+id+'/index.html'),id);
+  assert.ok(!audit.tutorialGaps.some(g=>g.id===id),id+' still has a tutorial gap');
+}
 
 assert.equal(audit.audits.reduce((sum,row)=>sum+row.entryCount,0),countModels);
 assert.ok(audit.audits.every(row=>row.sourceUrls?.length && row.outstanding));

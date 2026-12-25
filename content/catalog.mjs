@@ -37,6 +37,10 @@ export const terms = [
 ];
 
 export const revisions = [
+  {date:'2026-12-25', title:'Tencent Hy4.1 checkpoint documentation and Hunyuan3D tutorials',
+   detail:'Separated the Hy4.1 flash INT4 checkpoint, added source-backed model usage guides for both variants and both Hunyuan3D 2.1 components, and published three sourced AI News stories.',
+   links:[['/providers/tencent/','Tencent Hunyuan'],['/news/','AI News'],['/coverage/','Coverage audit']]},
+
   {date: verified, title: 'First editorial edition', detail: 'Established the task taxonomy, provider profiles, model catalog, tutorials and source policy.'},
   {
     date: verified,

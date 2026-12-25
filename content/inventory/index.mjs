@@ -37,5 +37,12 @@ export function addInventory(provider) {
         [index + 1], kind, lifecycle]);
     }
   }
+  // A separately documented checkpoint is an entry, not an alternate identifier.
+  if (provider.id === 'tencent') {
+    const flash = models.find(model=>model[3]==='tencent/Hy4.1-flash');
+    if (flash?.[9]?.identifiers && models.some(model=>model[3]==='tencent/Hy4.1-flash-INT4')) {
+      flash[9] = {...flash[9], identifiers:flash[9].identifiers.filter(id=>id!=='tencent/Hy4.1-flash-INT4')};
+    }
+  }
   return {...provider, sources, models, categories: [...new Set([...provider.categories,...models.flatMap(m=>m[4])])]};
 }

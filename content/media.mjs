@@ -59,12 +59,15 @@ export const media = [
   ],
 },
 {
-  id:'tencent', title:'Tencent Hunyuan', organization:'Tencent', categories:['3d'], related:['black-forest-labs','alibaba'],
+  id:'tencent', title:'Tencent Hunyuan', organization:'Tencent', categories:['3d','text','code'], related:['black-forest-labs','alibaba'],
   lead:['Hunyuan3D is a Tencent project for generating 3D assets. Its 2.1 release documents an image-to-geometry stage and a material-generation stage for physically based rendering.',[1,2]],
   sources:[
     ['Tencent','Company overview','https://www.tencent.com/en-us/about.html'],
     ['Tencent Hunyuan','Hunyuan3D-2.1 repository','https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1'],
     ['Tencent Hunyuan','Hunyuan3D-2.1 checkpoint files','https://huggingface.co/tencent/Hunyuan3D-2.1/tree/main'],
+    ['Tencent Hunyuan','Hy model directory','https://hunyuan.tencent.com/model/hy-model','2026-12-24','2026-12-25'],
+    ['Tencent Hunyuan','Hy4.1-flash model card','https://huggingface.co/tencent/Hy4.1-flash',null,'2026-12-25'],
+    ['Tencent Hunyuan','Hy4.1-flash-INT4 model card','https://huggingface.co/tencent/Hy4.1-flash-INT4',null,'2026-12-25'],
   ],
   background:['Tencent lists a portfolio of technology services and publishes Hunyuan research under the Tencent Hunyuan organization. Hunyuan3D-2.1 names the project release, while the repository and checkpoint files identify its separate shape and paint components.',[1,2,3]],
   technology:['The repository describes mesh generation and physically based material generation as separate stages. It documents preprocessing, example inference scripts, and higher memory requirements for running the combined workflow than for shape alone.',[2]],
@@ -73,6 +76,8 @@ export const media = [
   prompt:'Reference specification: one ceramic pitcher, entire handle and spout visible, centered against a plain background. Generate the shape from this image and inspect the mesh before running the material stage.',
   check:'Look for a closed handle gap, stray faces, inconsistent normals, and scale mismatch after import.',
   models:[
+    ['tencent-hy4-1-flash','Hy4.1 flash','Hunyuan','tencent/Hy4.1-flash',['text','code'],'Downloadable checkpoint · Tencent Hy license','A text-and-image input model with text output. Tencent reports a 1M-token context window, 220B total parameters and 12B active per token; actual serving requirements depend on the selected runtime.',[4,5],'Checkpoint repository',{status:'available',surface:'Downloadable weights; hosted availability not assessed',identifiers:[],recordUrl:'https://huggingface.co/tencent/Hy4.1-flash'}],
+    ['tencent-hy4-1-flash-int4','Hy4.1 flash INT4','Hunyuan','tencent/Hy4.1-flash-INT4',['text','code'],'Downloadable quantized checkpoint · Tencent Hy license','A separate INT4 checkpoint of Hy4.1 flash. Quantized weights reduce memory requirements relative to the unquantized checkpoint; use the runtime named in its card and evaluate accuracy separately.',[4,6],'Checkpoint repository',{status:'available',surface:'Downloadable weights; hosted availability not assessed',identifiers:[],recordUrl:'https://huggingface.co/tencent/Hy4.1-flash-INT4'}],
     ['hunyuan3d-dit-v2-1','Hunyuan3D-DiT-v2-1','Hunyuan3D','hunyuan3d-dit-v2-1',['3d'],'Downloadable weights · Tencent community terms','Shape-generation component in Tencent’s Hunyuan3D-2.1 release.',[2,3]],
     ['hunyuan3d-paint-v2-1','Hunyuan3D-Paint-v2-1','Hunyuan3D','hunyuan3d-paint-v2-1',['3d'],'Downloadable weights · Tencent community terms','Material-generation component in the Hunyuan3D-2.1 release.',[2,3]],
   ],
