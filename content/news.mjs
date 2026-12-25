@@ -9,6 +9,41 @@ export const newsCategories = [
 
 export const newsItems = [
   {
+    id: 'us-ai-chip-export-bill-2026-12-25',
+    title: 'Trump says he intends to sign tighter AI chip export restrictions',
+    category: 'industry',
+    publishedDate: '2026-12-25', publishedTime: '05:04', timezone: 'UTC',
+    checkedAt: '2026-12-25T12:05:01Z',
+    summary: [
+      ['On December 24, US President Donald Trump said he intended to sign legislation restricting advanced AI chip exports to China. Reuters reports that both chambers of Congress approved the measure unanimously and that it adds congressional oversight and requirements to trace chips.', [1,2]],
+      ['China warned of possible countermeasures. The legislation could affect access to computing hardware used for AI training and inference. As of this update, the cited reporting established an intention to sign, not enactment.', [2,3]],
+    ],
+    sources: [
+      ['Reuters','What has Trump said on bill passed by Congress to restrict China’s access to AI chips?','https://www.reuters.com/legal/government/what-has-trump-said-bill-passed-by-congress-restrict-chinas-access-ai-chips-2026-12-25/','2026-12-25','2026-12-25'],
+      ['Reuters','Trump to sign bill restricting China’s access to AI chips; Beijing threatens retaliation','https://www.reuters.com/world/trump-sign-chip-export-controls-into-law-soon-nbc-news-reports-2026-12-24/','2026-12-25','2026-12-25'],
+      ['Associated Press','Trump says he will sign a bill curbing China’s access to advanced US computing chips','https://abcnews.com/Technology/wireStory/trump-sign-bill-curbing-chinas-access-advanced-us-139173770','2026-12-24','2026-12-25'],
+    ],
+    related: [['/providers/nvidia/','NVIDIA'],['/categories/text/','Text and reasoning']],
+  },
+  {
+    id: 'z-ai-glm54-weights-2026-12-23',
+    title: 'Z.ai publishes GLM-5.4 model weights',
+    category: 'models',
+    publishedDate: '2026-12-23', publishedTime: null, timezone: null,
+    checkedAt: '2026-12-25T12:05:01Z',
+    summary: [
+      ['Z.ai’s GLM-5.4 repository records its initial commit on December 23. The company describes GLM-5.4 as its first flagship based on a Loop Transformer. Its model card provides local serving documentation, separate from the hosted API.', [1,2]],
+      ['By December 25, the publisher listed three downloadable checkpoints: GLM-5.4 (MXFP8), GLM-5.4-BF16 and GLM-5.4-FP8. These are precision variants of the model, not three independent training runs. The model cards and repository license terms should be reviewed before deploying the weights.', [1,3,4]],
+    ],
+    sources: [
+      ['Z.ai','GLM-5.4 model card','https://huggingface.co/zai-org/GLM-5.4',null,'2026-12-25'],
+      ['Z.ai','GLM-5.4 repository commit history','https://huggingface.co/zai-org/GLM-5.4/commits/main','2026-12-23','2026-12-25'],
+      ['Z.ai','GLM-5.4-BF16 model card','https://huggingface.co/zai-org/GLM-5.4-BF16',null,'2026-12-25'],
+      ['Z.ai','GLM-5.4-FP8 model card','https://huggingface.co/zai-org/GLM-5.4-FP8',null,'2026-12-25'],
+    ],
+    related: [['/providers/z-ai/','Z.ai'],['/categories/code/','Code and software engineering']],
+  },
+  {
     id: 'tencent-hy41-flash-2026-12-24',
     title: 'Tencent updates Hy4.1 flash and releases an INT4 checkpoint',
     category: 'models',
