@@ -9,22 +9,134 @@ export const newsCategories = [
 
 export const newsItems = [
   {
-    "id": "llm-jp-42-8b-thinking-2026-12-25",
-    "title": "LLM-jp publishes updated 4.2 Thinking model repositories",
+    "id": "llm-jp-live-2026-12-25",
+    "title": "Japan's NII releases LLM-jp-Live, a simultaneous speech dialogue model",
     "category": "models",
     "publishedDate": "2026-12-25",
     "publishedTime": null,
     "timezone": null,
-    "checkedAt": "2026-12-26T07:58:29Z",
+    "checkedAt": "2026-12-26T12:04:07Z",
     "summary": [
       [
-        "Japan's National Institute of Informatics LLM-jp project lists an 8B Thinking model in its 4.2 family, alongside FP8, GGUF and an EAGLE3 checkpoint. Registry metadata dates the original Thinking repository to December 22 and records updates to the three main variants on December 25.",
+        "Japan’s National Institute of Informatics announced LLM-jp-Live on December 25 under Apache 2.0. Based on LLM-jp-4 8B Instruct, it is designed to listen and generate spoken replies concurrently, including handling interruptions and conversational timing.",
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        "The researchers describe staged training using Japanese speech, recorded dialogue and about 50,000 hours of synthetic spoken dialogue. NII’s human evaluation found that participants tended to prefer Live over several earlier Japanese dialogue models; these are the institute’s reported results, not an independent comparison.",
+        [
+          1
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "National Institute of Informatics",
+        "LLM-jp-Live simultaneous bidirectional speech dialogue model announcement (Japanese)",
+        "https://www.nii.ac.jp/news/release/2026/1225-2.html",
+        "2026-12-25",
+        "2026-12-26"
+      ],
+      [
+        "LLM-jp",
+        "Publisher's Hugging Face model registry",
+        "https://huggingface.co/llm-jp/models",
+        null,
+        "2026-12-26"
+      ]
+    ],
+    "related": [
+      [
+        "/providers/llm-jp/",
+        "LLM-jp"
+      ],
+      [
+        "/categories/audio/",
+        "Audio"
+      ]
+    ]
+  },
+  {
+    "id": "sakana-nedo-nii-research-2026-12-25",
+    "title": "Sakana AI selected for Japanese physical AI research; signs NII agreement",
+    "category": "research",
+    "publishedDate": "2026-12-25",
+    "publishedTime": null,
+    "timezone": null,
+    "checkedAt": "2026-12-26T12:04:07Z",
+    "summary": [
+      [
+        "Japan's NEDO selected Sakana AI for a physical-AI research project scheduled for fiscal years 2026–2028. The company plans to develop agent-oriented language and world models from pretraining, using AI-assisted experimentation and progressively larger models. This is a research program, not a released model.",
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        "In a separate announcement on December 25, the National Institute of Informatics and Sakana AI confirmed an agreement to integrate LLM-jp models with Sakana Fugu, evaluate task allocation and privacy-sensitive systems, and trial the resulting system with academic researchers in 2027. This describes planned joint work, not current public access.",
+        [
+          3
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "NEDO",
+        "Selection for research and development to accelerate physical AI model development (Japanese)",
+        "https://www.nedo.go.jp/koubo/CD3_100447.html",
+        "2026-12-25",
+        "2026-12-26"
+      ],
+      [
+        "Sakana AI",
+        "Sakana selected for METI and NEDO research and development (Japanese)",
+        "https://sakana.ai/nedo-sawara/",
+        "2026-12-25",
+        "2026-12-26"
+      ],
+      [
+        "National Institute of Informatics",
+        "NII and Sakana AI sign AI development agreement (Japanese)",
+        "https://www.nii.ac.jp/news/release/2026/1225-1.html",
+        "2026-12-25",
+        "2026-12-26"
+      ]
+    ],
+    "related": [
+      [
+        "/providers/llm-jp/",
+        "LLM-jp"
+      ],
+      [
+        "/categories/robotics/",
+        "Robotics and action control"
+      ],
+      [
+        "/categories/scientific/",
+        "Scientific modeling and simulation"
+      ]
+    ]
+  },
+  {
+    "id": "llm-jp-42-8b-thinking-2026-12-25",
+    "title": "LLM-jp announces 4.2 8B Thinking model release",
+    "category": "models",
+    "publishedDate": "2026-12-25",
+    "publishedTime": null,
+    "timezone": null,
+    "checkedAt": "2026-12-26T12:04:07Z",
+    "summary": [
+      [
+        "Japan's National Institute of Informatics announced the LLM-jp-4.2 8B release on December 25, with FP8, GGUF and an EAGLE3 repository listed separately. Registry metadata dates the original Thinking repository to December 22 and records updates to the three main variants on December 25.",
         [
           1,
           2,
           3,
           4,
-          5
+          5,
+          6
         ]
       ],
       [
@@ -69,6 +181,13 @@ export const newsItems = [
         "GGUF checkpoint registry metadata",
         "https://huggingface.co/api/models/llm-jp/llm-jp-4.2-8b-thinking-GGUF",
         null,
+        "2026-12-26"
+      ],
+      [
+        "NII LLMC",
+        "LLM-jp-4.2 8B model release (Japanese)",
+        "https://llmc.nii.ac.jp/topics/llm-jp-4-2-8b/",
+        "2026-12-25",
         "2026-12-26"
       ]
     ],
