@@ -9,6 +9,158 @@ export const newsCategories = [
 
 export const newsItems = [
   {
+    "id": "alibaba-happyshrimp20-2026-12-25",
+    "title": "Alibaba Cloud releases HappyShrimp 2.0 music model",
+    "category": "models",
+    "publishedDate": "2026-12-25",
+    "publishedTime": null,
+    "timezone": null,
+    "checkedAt": "2026-12-26T21:02:45Z",
+    "summary": [
+      [
+        "Alibaba Cloud listed HappyShrimp 2.0 on December 25. The model can create original songs and instrumental tracks from text, work with authorized audio references, and edit selected parts of existing audio. Its documented output range is 10 seconds to 10 minutes, with MP3 and WAV files at 44.1 kHz.",
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      [
+        "The documented API is restricted to the Beijing region and returns results through an asynchronous task. The listed standard charge is CNY 0.20 per track without reference audio and CNY 0.40 with reference audio; the two output formats do not incur separate charges.",
+        [
+          2,
+          3
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Alibaba Cloud",
+        "Model releases and updates",
+        "https://help.aliyun.com/en/model-studio/newly-released-models",
+        "2026-12-25",
+        "2026-12-26"
+      ],
+      [
+        "Alibaba Cloud",
+        "HappyShrimp 2.0 model specification and Beijing pricing (Chinese)",
+        "https://help.aliyun.com/zh/model-studio/happyshrimp-2-0",
+        "2026-12-25",
+        "2026-12-26"
+      ],
+      [
+        "Alibaba Cloud",
+        "HappyShrimp Music Generation API reference",
+        "https://help.aliyun.cn/en/model-studio/happyshrimp-music-generation-api-reference",
+        "2026-12-26",
+        "2026-12-26"
+      ]
+    ],
+    "related": [
+      [
+        "/providers/alibaba/",
+        "Alibaba Cloud and Qwen"
+      ],
+      [
+        "/categories/audio/",
+        "Audio"
+      ]
+    ]
+  },
+  {
+    "id": "deepseek-image-search-api-2026-12-25",
+    "title": "DeepSeek expands its Search API to include images",
+    "category": "models",
+    "publishedDate": "2026-12-25",
+    "publishedTime": null,
+    "timezone": null,
+    "checkedAt": "2026-12-26T21:02:45Z",
+    "summary": [
+      [
+        "On December 25, DeepSeek added image retrieval to its Search API. Developers can look for images using a written query or an existing image, with optional text and a selected image region to narrow visual searches.",
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        "The service returns image and text results and charges image searches at the existing text-search rate. This is a retrieval capability, not a new image-generation model.",
+        [
+          1,
+          2
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "DeepSeek",
+        "December 25 API changelog",
+        "https://api-docs.deepseek.com/updates/",
+        "2026-12-25",
+        "2026-12-26"
+      ],
+      [
+        "DeepSeek",
+        "Web Search guide",
+        "https://api-docs.deepseek.com/guides/search/",
+        null,
+        "2026-12-26"
+      ]
+    ],
+    "related": [
+      [
+        "/providers/deepseek/",
+        "DeepSeek"
+      ]
+    ]
+  },
+  {
+    "id": "deepgram-nova3-english-2026-12-25",
+    "title": "Deepgram updates Nova-3 English batch transcription",
+    "category": "models",
+    "publishedDate": "2026-12-25",
+    "publishedTime": null,
+    "timezone": null,
+    "checkedAt": "2026-12-26T21:02:45Z",
+    "summary": [
+      [
+        "Deepgram announced an update to the English-only Nova-3 batch speech-recognition model on December 25. It covers the language codes en, en-US, en-GB and en-IN; existing API requests automatically use the revised model. Self-hosted deployments can request the updated files from Deepgram.",
+        [
+          1
+        ]
+      ],
+      [
+        "Earlier changelog entries on December 23 and 24 also document updates for French, Georgian, German and Estonian. The December 25 notice does not announce a separate model identifier or publish a measured improvement for the English update.",
+        [
+          1,
+          2
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Deepgram",
+        "December 25, 2026 release note",
+        "https://developers.deepgram.com/changelog/2026/12/25",
+        "2026-12-25",
+        "2026-12-26"
+      ],
+      [
+        "Deepgram",
+        "Speech and voice model changelog",
+        "https://developers.deepgram.com/changelog",
+        null,
+        "2026-12-26"
+      ]
+    ],
+    "related": [
+      [
+        "/categories/audio/",
+        "Audio"
+      ]
+    ]
+  },
+  {
     "id": "yougov-ai-public-trust-2026-12-26",
     "title": "YouGov survey finds support for slower AI development in six countries",
     "category": "industry",
