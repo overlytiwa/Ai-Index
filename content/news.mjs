@@ -9,6 +9,109 @@ export const newsCategories = [
 
 export const newsItems = [
   {
+    "id": "yougov-ai-public-trust-2026-12-26",
+    "title": "YouGov survey finds support for slower AI development in six countries",
+    "category": "industry",
+    "publishedDate": "2026-12-26",
+    "publishedTime": null,
+    "timezone": null,
+    "checkedAt": "2026-12-26T17:03:08Z",
+    "summary": [
+      [
+        "According to The Guardian’s report on December 26, a YouGov survey found that 54–61% of respondents across six countries supported slowing AI development without stopping it.",
+        [
+          1
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "The Guardian",
+        "Western public opinion towards AI defined by distrust, survey finds",
+        "https://www.theguardian.com/technology/2026/dec/26/western-public-opinion-towards-ai-defined-by-distrust-survey-finds",
+        "2026-12-26",
+        "2026-12-26"
+      ]
+    ],
+    "related": []
+  },
+  {
+    "id": "inclusionai-agent-venus-cua-2026-12-25",
+    "title": "inclusionAI adds computer-use tooling for Agent-Venus models",
+    "category": "models",
+    "publishedDate": "2026-12-25",
+    "publishedTime": null,
+    "timezone": null,
+    "checkedAt": "2026-12-26T17:03:08Z",
+    "summary": [
+      [
+        "The Agent-Venus team announced a computer-use skill on December 25, including checks for desktop tools and a macOS demonstration. The two downloadable multimodal mixture-of-experts checkpoints, Agent-Venus-125BA6B and Agent-Venus-35BA3B, were listed on December 22 and updated on December 25, according to publisher registry metadata.",
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      [
+        "A December 23 preprint describes training the models for tool use, file operations, browsing and computer control, with 6 billion and 3 billion active parameters respectively. Its authors report improved performance and efficiency on several matched-harness tests, but these results are developer evaluations rather than independent safety guarantees.",
+        [
+          5
+        ]
+      ],
+      [
+        "The 35BA3B repository lists Apache 2.0; the 125BA6B registry uses the 'other' license label, so its terms must be checked separately.",
+        [
+          3,
+          4
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "inclusionAI",
+        "Agent-Venus-35BA3B model card and December 25 update",
+        "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B",
+        "2026-12-25",
+        "2026-12-26"
+      ],
+      [
+        "inclusionAI",
+        "Agent-Venus-125BA6B model card",
+        "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B",
+        "2026-12-25",
+        "2026-12-26"
+      ],
+      [
+        "inclusionAI",
+        "Agent-Venus-35BA3B publisher registry metadata",
+        "https://huggingface.co/api/models/inclusionAI/Agent-Venus-35BA3B",
+        null,
+        "2026-12-26"
+      ],
+      [
+        "inclusionAI",
+        "Agent-Venus-125BA6B publisher registry metadata",
+        "https://huggingface.co/api/models/inclusionAI/Agent-Venus-125BA6B",
+        null,
+        "2026-12-26"
+      ],
+      [
+        "Venus Team",
+        "Agent-Venus research preprint",
+        "https://arxiv.org/abs/2612.39625",
+        "2026-12-23",
+        "2026-12-26"
+      ]
+    ],
+    "related": [
+      [
+        "/providers/inclusion-ai/",
+        "inclusionAI"
+      ]
+    ]
+  },
+  {
     "id": "llm-jp-live-2026-12-25",
     "title": "Japan's NII releases LLM-jp-Live, a simultaneous speech dialogue model",
     "category": "models",
