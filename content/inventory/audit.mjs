@@ -107,5 +107,34 @@ const rows = [
   ['allen-ai','OLMo research and initial publisher registry slice',
     ['https://allenai.org/olmo','https://huggingface.co/allenai/models'],
     'Continue the registry beyond the first 250 results and reconcile earlier research papers and derived model variants.'],
+
+  [
+    "inclusion-ai",
+    "Reviewed named recent checkpoint family and individual registry records",
+    [
+      "https://huggingface.co/collections/inclusionAI/ling-33",
+      "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+    ],
+    "Review older Ling model families, additional specialist collections, deployment-specific identifiers, and licenses."
+  ],
+  [
+    "internlm",
+    "Reviewed named recent checkpoint family and individual registry records",
+    [
+      "https://huggingface.co/collections/internlm/sage-ncp-preview-9b",
+      "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Agent"
+    ],
+    "Audit other InternLM and Sage generations; verify individual historical cards and runtime instructions for training-stage variants."
+  ],
+  [
+    "llm-jp",
+    "Reviewed named recent checkpoint family and individual registry records",
+    [
+      "https://huggingface.co/collections/llm-jp/llm-jp-42-models",
+      "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking"
+    ],
+    "Audit LLM-jp-4.1, 4, 3.1, 3, 2 and 1 model collections and earlier specialized releases."
+  ]
+,
 ];
 export const audits = Object.fromEntries(rows.map(([id,scope,urls,gap]) => [id,{scope,urls,gap}]));

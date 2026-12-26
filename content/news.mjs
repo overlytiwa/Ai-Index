@@ -9,6 +9,132 @@ export const newsCategories = [
 
 export const newsItems = [
   {
+    "id": "llm-jp-42-8b-thinking-2026-12-25",
+    "title": "LLM-jp publishes updated 4.2 Thinking model repositories",
+    "category": "models",
+    "publishedDate": "2026-12-25",
+    "publishedTime": null,
+    "timezone": null,
+    "checkedAt": "2026-12-26T07:58:29Z",
+    "summary": [
+      [
+        "Japan's National Institute of Informatics LLM-jp project lists an 8B Thinking model in its 4.2 family, alongside FP8, GGUF and an EAGLE3 checkpoint. Registry metadata dates the original Thinking repository to December 22 and records updates to the three main variants on December 25.",
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      ],
+      [
+        "The model card reports 11.7 trillion tokens over pretraining and mid-training, followed by additional stages for instruction following and reasoning. The standard checkpoint uses the Apache 2.0 license and has documented Transformers inference. The authors describe it as a research model rather than a production-ready service.",
+        [
+          1,
+          2
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "LLM-jp",
+        "LLM-jp-4.2-8b-thinking model card",
+        "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking",
+        null,
+        "2026-12-26"
+      ],
+      [
+        "Hugging Face",
+        "Standard checkpoint registry metadata",
+        "https://huggingface.co/api/models/llm-jp/llm-jp-4.2-8b-thinking",
+        null,
+        "2026-12-26"
+      ],
+      [
+        "LLM-jp",
+        "LLM-jp-4.2 models collection",
+        "https://huggingface.co/collections/llm-jp/llm-jp-42-models",
+        null,
+        "2026-12-26"
+      ],
+      [
+        "Hugging Face",
+        "FP8 checkpoint registry metadata",
+        "https://huggingface.co/api/models/llm-jp/llm-jp-4.2-8b-thinking-FP8",
+        null,
+        "2026-12-26"
+      ],
+      [
+        "Hugging Face",
+        "GGUF checkpoint registry metadata",
+        "https://huggingface.co/api/models/llm-jp/llm-jp-4.2-8b-thinking-GGUF",
+        null,
+        "2026-12-26"
+      ]
+    ],
+    "related": [
+      [
+        "/providers/llm-jp/",
+        "LLM-jp"
+      ],
+      [
+        "/models/llm-jp-llm-jp-4-2-8b-thinking/",
+        "LLM-jp 4.2 Thinking"
+      ]
+    ]
+  },
+  {
+    "id": "india-ai-regulatory-consultation-2026-12-24",
+    "title": "India opens consultation on possible AI regulatory framework",
+    "category": "industry",
+    "publishedDate": "2026-12-24",
+    "publishedTime": null,
+    "timezone": null,
+    "checkedAt": "2026-12-26T07:58:29Z",
+    "summary": [
+      [
+        "India's Ministry of Electronics and Information Technology has published a consultation document examining whether existing laws and institutions adequately address artificial intelligence. It seeks input on approaches ranging from targeted amendments to broader AI-specific legislation.",
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        "The paper raises questions about assigning responsibilities across model developers, providers, adapters and deployers. It also seeks views on risk assessments, evaluation, transparency and oversight. These are topics for stakeholder input, not enacted obligations.",
+        [
+          1,
+          2
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "MeitY",
+        "Consultation Paper: Regulatory Framework for Artificial Intelligence in India",
+        "https://www.meity.gov.in/static/uploads/2026/12/39be1989d4b9e7bbf5232c02ea4886ee.pdf",
+        "2026-12-24",
+        "2026-12-26"
+      ],
+      [
+        "Financial Express",
+        "AI rules may put Indian model adapters on the hook",
+        "https://www.financialexpress.com/life/technology-ai-rules-may-put-indian-model-adapters-on-the-hook-4419406/",
+        "2026-12-25",
+        "2026-12-26"
+      ]
+    ],
+    "related": [
+      [
+        "/categories/text/",
+        "Text and reasoning"
+      ],
+      [
+        "/editorial/",
+        "Editorial policy"
+      ]
+    ]
+  },
+  {
     "id": "inclusionai-ling33-flash-2026-12-24",
     "title": "inclusionAI publishes Ling-3.3-flash weights",
     "category": "models",
@@ -54,8 +180,8 @@ export const newsItems = [
         "Text and reasoning"
       ],
       [
-        "/categories/documents/",
-        "Document understanding"
+        "/providers/inclusion-ai/",
+        "inclusionAI"
       ]
     ]
   },

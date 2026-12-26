@@ -93,4 +93,993 @@ export const newProviders = [
     check:'Review whether the summary preserves qualified language and limits of the reported results.',
     models:[],
   },
+
+  {
+    "id": "inclusion-ai",
+    "title": "inclusionAI (Ling)",
+    "organization": "inclusionAI",
+    "categories": [
+      "text",
+      "code",
+      "documents"
+    ],
+    "related": [
+      "deepseek",
+      "mistral",
+      "meta"
+    ],
+    "verified": "2026-12-26",
+    "lead": [
+      "inclusionAI publishes the Ling language-model family. The Ling-3.3-flash model card identifies text, image and video inputs with textual results and a context window of up to one million tokens.",
+      [
+        1,
+        2
+      ]
+    ],
+    "sources": [
+      [
+        "inclusionAI",
+        "Ling 3.3 collection",
+        "https://huggingface.co/collections/inclusionAI/ling-33",
+        null,
+        "2026-12-26"
+      ],
+      [
+        "inclusionAI",
+        "Representative model card",
+        "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+        null,
+        "2026-12-26"
+      ],
+      [
+        "Hugging Face",
+        "Ling-3.3-flash registry metadata",
+        "https://huggingface.co/api/models/inclusionAI/Ling-3.3-flash",
+        null,
+        "2026-12-26"
+      ],
+      [
+        "Hugging Face",
+        "Ling-3.3-flash-dspark registry metadata",
+        "https://huggingface.co/api/models/inclusionAI/Ling-3.3-flash-dspark",
+        null,
+        "2026-12-26"
+      ]
+    ],
+    "background": [
+      "The public Ling 3.3 collection and corresponding checkpoint registry distinguish the main model from a speculative-decoding drafter. The registry documents a downloadable artifact, not by itself a hosted service.",
+      [
+        1,
+        2
+      ]
+    ],
+    "technology": [
+      "Ling-3.3-flash is documented as a hybrid-linear mixture-of-experts model with 560 billion total and 25 billion active parameters. The separately listed DSpark checkpoint is used for speculative decoding.",
+      [
+        2
+      ]
+    ],
+    "access": [
+      "Consult the model card for the exact SGLang image and hardware configuration, and the repository license before running the weights. The model card includes a local OpenAI-compatible request example.",
+      [
+        1,
+        2
+      ]
+    ],
+    "workflow": [
+      "Choose a single documented checkpoint. Record the revision and runtime, prepare fixed examples, and review all returned answers against known ground truth."
+    ],
+    "prompt": "Using only the supplied two sentences, identify the requested date; say unknown if the date is absent.",
+    "check": "Compare the result with the source sentences. Do not treat a registry listing as evidence a hosted endpoint exists.",
+    "models": [
+      [
+        "inclusionai-ling-3-3-flash",
+        "Ling-3.3-flash",
+        "Ling 3.3",
+        "inclusionAI/Ling-3.3-flash",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Main multimodal MoE checkpoint; publisher reports 560B total and 25B active parameters. Registry license: mit.",
+        [
+          1,
+          2,
+          3
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+          "registryDate": "2026-12-25",
+          "publisherTask": "image-text-to-text"
+        }
+      ],
+      [
+        "inclusionai-ling-3-3-flash-dspark",
+        "Ling-3.3-flash-dspark",
+        "Ling 3.3",
+        "inclusionAI/Ling-3.3-flash-dspark",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Companion drafter for the documented DSpark speculative-decoding workflow. Registry license: mit.",
+        [
+          1,
+          2,
+          4
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/inclusionAI/Ling-3.3-flash-dspark",
+          "registryDate": "2026-12-25",
+          "publisherTask": "image-text-to-text",
+          "publisherLibrary": "sglang"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "internlm",
+    "title": "InternLM",
+    "organization": "InternLM",
+    "categories": [
+      "text",
+      "code"
+    ],
+    "related": [
+      "deepseek",
+      "mistral",
+      "meta"
+    ],
+    "verified": "2026-12-26",
+    "lead": [
+      "InternLM publishes language-model checkpoints including the Sage-NCP-Preview-9B research family. Its collection separates base, instruction-following, agent and Blender variants from intermediate training checkpoints.",
+      [
+        1,
+        2
+      ]
+    ],
+    "sources": [
+      [
+        "InternLM",
+        "Sage-NCP-Preview-9B collection",
+        "https://huggingface.co/collections/internlm/sage-ncp-preview-9b",
+        null,
+        "2026-12-26"
+      ],
+      [
+        "InternLM",
+        "Representative model card",
+        "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Agent",
+        null,
+        "2026-12-26"
+      ],
+      [
+        "Hugging Face",
+        "Sage-NCP-Preview-9B-Base registry metadata",
+        "https://huggingface.co/api/models/internlm/Sage-NCP-Preview-9B-Base",
+        null,
+        "2026-12-26"
+      ],
+      [
+        "Hugging Face",
+        "Sage-NCP-Preview-9B-Instruct registry metadata",
+        "https://huggingface.co/api/models/internlm/Sage-NCP-Preview-9B-Instruct",
+        null,
+        "2026-12-26"
+      ],
+      [
+        "Hugging Face",
+        "Sage-NCP-Preview-9B-Agent registry metadata",
+        "https://huggingface.co/api/models/internlm/Sage-NCP-Preview-9B-Agent",
+        null,
+        "2026-12-26"
+      ],
+      [
+        "Hugging Face",
+        "Sage-NCP-Preview-9B-Blender registry metadata",
+        "https://huggingface.co/api/models/internlm/Sage-NCP-Preview-9B-Blender",
+        null,
+        "2026-12-26"
+      ],
+      [
+        "Hugging Face",
+        "Sage-NCP-Preview-9B-Base-Long registry metadata",
+        "https://huggingface.co/api/models/internlm/Sage-NCP-Preview-9B-Base-Long",
+        null,
+        "2026-12-26"
+      ],
+      [
+        "Hugging Face",
+        "Sage-NCP-Preview-9B-Base-Agentic registry metadata",
+        "https://huggingface.co/api/models/internlm/Sage-NCP-Preview-9B-Base-Agentic",
+        null,
+        "2026-12-26"
+      ],
+      [
+        "Hugging Face",
+        "Sage-NCP-Preview-9B-Midtrain registry metadata",
+        "https://huggingface.co/api/models/internlm/Sage-NCP-Preview-9B-Midtrain",
+        null,
+        "2026-12-26"
+      ],
+      [
+        "Hugging Face",
+        "Sage-NCP-Preview-9B-PretrainMerge registry metadata",
+        "https://huggingface.co/api/models/internlm/Sage-NCP-Preview-9B-PretrainMerge",
+        null,
+        "2026-12-26"
+      ],
+      [
+        "Hugging Face",
+        "Sage-NCP-Preview-9B-Pretrain-step060000 registry metadata",
+        "https://huggingface.co/api/models/internlm/Sage-NCP-Preview-9B-Pretrain-step060000",
+        null,
+        "2026-12-26"
+      ],
+      [
+        "Hugging Face",
+        "Sage-NCP-Preview-9B-Pretrain-step119000 registry metadata",
+        "https://huggingface.co/api/models/internlm/Sage-NCP-Preview-9B-Pretrain-step119000",
+        null,
+        "2026-12-26"
+      ],
+      [
+        "Hugging Face",
+        "Sage-NCP-Preview-9B-Pretrain-step179000 registry metadata",
+        "https://huggingface.co/api/models/internlm/Sage-NCP-Preview-9B-Pretrain-step179000",
+        null,
+        "2026-12-26"
+      ],
+      [
+        "Hugging Face",
+        "Sage-NCP-Preview-9B-Pretrain-step238000 registry metadata",
+        "https://huggingface.co/api/models/internlm/Sage-NCP-Preview-9B-Pretrain-step238000",
+        null,
+        "2026-12-26"
+      ],
+      [
+        "Hugging Face",
+        "Sage-NCP-Preview-9B-Pretrain-step298000 registry metadata",
+        "https://huggingface.co/api/models/internlm/Sage-NCP-Preview-9B-Pretrain-step298000",
+        null,
+        "2026-12-26"
+      ],
+      [
+        "Hugging Face",
+        "Sage-NCP-Preview-9B-Pretrain-step358000 registry metadata",
+        "https://huggingface.co/api/models/internlm/Sage-NCP-Preview-9B-Pretrain-step358000",
+        null,
+        "2026-12-26"
+      ],
+      [
+        "Hugging Face",
+        "Sage-NCP-Preview-9B-Pretrain-step417000 registry metadata",
+        "https://huggingface.co/api/models/internlm/Sage-NCP-Preview-9B-Pretrain-step417000",
+        null,
+        "2026-12-26"
+      ],
+      [
+        "Hugging Face",
+        "Sage-NCP-Preview-9B-Pretrain-step477000 registry metadata",
+        "https://huggingface.co/api/models/internlm/Sage-NCP-Preview-9B-Pretrain-step477000",
+        null,
+        "2026-12-26"
+      ],
+      [
+        "Hugging Face",
+        "Sage-NCP-Preview-9B-Pretrain-step536000 registry metadata",
+        "https://huggingface.co/api/models/internlm/Sage-NCP-Preview-9B-Pretrain-step536000",
+        null,
+        "2026-12-26"
+      ],
+      [
+        "Hugging Face",
+        "Sage-NCP-Preview-9B-Pretrain-step596047 registry metadata",
+        "https://huggingface.co/api/models/internlm/Sage-NCP-Preview-9B-Pretrain-step596047",
+        null,
+        "2026-12-26"
+      ]
+    ],
+    "background": [
+      "The publisher provides a collection of 18 repositories with public checkpoints for the Sage-NCP preview family; these document multiple training stages rather than separate commercial APIs.",
+      [
+        1,
+        2
+      ]
+    ],
+    "technology": [
+      "The agent card describes an 8.9-billion-parameter dense Next Concept Prediction architecture and a tool-use fine-tuning stage. The agent can request calls; execution is performed by an application that checks permissions.",
+      [
+        2
+      ]
+    ],
+    "access": [
+      "For the agent checkpoint, the publisher describes LMDeploy and a vLLM research integration. Use the exact card for other versions and check GPU, software and license requirements before downloading or executing code.",
+      [
+        1,
+        2
+      ]
+    ],
+    "workflow": [
+      "Choose a single documented checkpoint. Record the revision and runtime, prepare fixed examples, and review all returned answers against known ground truth."
+    ],
+    "prompt": "Using only the supplied two sentences, identify the requested date; say unknown if the date is absent.",
+    "check": "Compare the result with the source sentences. Do not treat a registry listing as evidence a hosted endpoint exists.",
+    "models": [
+      [
+        "internlm-sage-ncp-preview-9b-base",
+        "Sage-NCP-Preview-9B-Base",
+        "Sage-NCP-Preview-9B",
+        "internlm/Sage-NCP-Preview-9B-Base",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Named checkpoint in the publisher's official family collection. Registry license: apache-2.0.",
+        [
+          1,
+          2,
+          3
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Base",
+          "registryDate": "2026-12-24",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "internlm-sage-ncp-preview-9b-instruct",
+        "Sage-NCP-Preview-9B-Instruct",
+        "Sage-NCP-Preview-9B",
+        "internlm/Sage-NCP-Preview-9B-Instruct",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Named checkpoint in the publisher's official family collection. Registry license: apache-2.0.",
+        [
+          1,
+          2,
+          4
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Instruct",
+          "registryDate": "2026-12-24",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "internlm-sage-ncp-preview-9b-agent",
+        "Sage-NCP-Preview-9B-Agent",
+        "Sage-NCP-Preview-9B",
+        "internlm/Sage-NCP-Preview-9B-Agent",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Agent-oriented fine-tuned checkpoint for multi-step tool use. Registry license: apache-2.0.",
+        [
+          1,
+          2,
+          5
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Agent",
+          "registryDate": "2026-12-24",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "internlm-sage-ncp-preview-9b-blender",
+        "Sage-NCP-Preview-9B-Blender",
+        "Sage-NCP-Preview-9B",
+        "internlm/Sage-NCP-Preview-9B-Blender",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Blender-oriented variant listed in the publisher's model collection. Registry license: apache-2.0.",
+        [
+          1,
+          2,
+          6
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Blender",
+          "registryDate": "2026-12-24",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "internlm-sage-ncp-preview-9b-base-long",
+        "Sage-NCP-Preview-9B-Base-Long",
+        "Sage-NCP-Preview-9B",
+        "internlm/Sage-NCP-Preview-9B-Base-Long",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Named base-model variant in the publisher's research collection. Registry license: apache-2.0.",
+        [
+          1,
+          2,
+          7
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Base-Long",
+          "registryDate": "2026-12-24",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "internlm-sage-ncp-preview-9b-base-agentic",
+        "Sage-NCP-Preview-9B-Base-Agentic",
+        "Sage-NCP-Preview-9B",
+        "internlm/Sage-NCP-Preview-9B-Base-Agentic",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Named base-model variant in the publisher's research collection. Registry license: apache-2.0.",
+        [
+          1,
+          2,
+          8
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Base-Agentic",
+          "registryDate": "2026-12-24",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "internlm-sage-ncp-preview-9b-midtrain",
+        "Sage-NCP-Preview-9B-Midtrain",
+        "Sage-NCP-Preview-9B",
+        "internlm/Sage-NCP-Preview-9B-Midtrain",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Named checkpoint in the publisher's official family collection. Registry license: apache-2.0.",
+        [
+          1,
+          2,
+          9
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Midtrain",
+          "registryDate": "2026-12-24",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "internlm-sage-ncp-preview-9b-pretrainmerge",
+        "Sage-NCP-Preview-9B-PretrainMerge",
+        "Sage-NCP-Preview-9B",
+        "internlm/Sage-NCP-Preview-9B-PretrainMerge",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Named checkpoint in the publisher's official family collection. Registry license: apache-2.0.",
+        [
+          1,
+          2,
+          10
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-PretrainMerge",
+          "registryDate": "2026-12-24",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "internlm-sage-ncp-preview-9b-pretrain-step060000",
+        "Sage-NCP-Preview-9B-Pretrain-step060000",
+        "Sage-NCP-Preview-9B",
+        "internlm/Sage-NCP-Preview-9B-Pretrain-step060000",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Intermediate pretraining checkpoint identified by the step number in the repository name. Registry license: apache-2.0.",
+        [
+          1,
+          2,
+          11
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step060000",
+          "registryDate": "2026-12-24",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "internlm-sage-ncp-preview-9b-pretrain-step119000",
+        "Sage-NCP-Preview-9B-Pretrain-step119000",
+        "Sage-NCP-Preview-9B",
+        "internlm/Sage-NCP-Preview-9B-Pretrain-step119000",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Intermediate pretraining checkpoint identified by the step number in the repository name. Registry license: apache-2.0.",
+        [
+          1,
+          2,
+          12
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step119000",
+          "registryDate": "2026-12-24",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "internlm-sage-ncp-preview-9b-pretrain-step179000",
+        "Sage-NCP-Preview-9B-Pretrain-step179000",
+        "Sage-NCP-Preview-9B",
+        "internlm/Sage-NCP-Preview-9B-Pretrain-step179000",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Intermediate pretraining checkpoint identified by the step number in the repository name. Registry license: apache-2.0.",
+        [
+          1,
+          2,
+          13
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step179000",
+          "registryDate": "2026-12-24",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "internlm-sage-ncp-preview-9b-pretrain-step238000",
+        "Sage-NCP-Preview-9B-Pretrain-step238000",
+        "Sage-NCP-Preview-9B",
+        "internlm/Sage-NCP-Preview-9B-Pretrain-step238000",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Intermediate pretraining checkpoint identified by the step number in the repository name. Registry license: apache-2.0.",
+        [
+          1,
+          2,
+          14
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step238000",
+          "registryDate": "2026-12-24",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "internlm-sage-ncp-preview-9b-pretrain-step298000",
+        "Sage-NCP-Preview-9B-Pretrain-step298000",
+        "Sage-NCP-Preview-9B",
+        "internlm/Sage-NCP-Preview-9B-Pretrain-step298000",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Intermediate pretraining checkpoint identified by the step number in the repository name. Registry license: apache-2.0.",
+        [
+          1,
+          2,
+          15
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step298000",
+          "registryDate": "2026-12-24",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "internlm-sage-ncp-preview-9b-pretrain-step358000",
+        "Sage-NCP-Preview-9B-Pretrain-step358000",
+        "Sage-NCP-Preview-9B",
+        "internlm/Sage-NCP-Preview-9B-Pretrain-step358000",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Intermediate pretraining checkpoint identified by the step number in the repository name. Registry license: apache-2.0.",
+        [
+          1,
+          2,
+          16
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step358000",
+          "registryDate": "2026-12-24",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "internlm-sage-ncp-preview-9b-pretrain-step417000",
+        "Sage-NCP-Preview-9B-Pretrain-step417000",
+        "Sage-NCP-Preview-9B",
+        "internlm/Sage-NCP-Preview-9B-Pretrain-step417000",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Intermediate pretraining checkpoint identified by the step number in the repository name. Registry license: apache-2.0.",
+        [
+          1,
+          2,
+          17
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step417000",
+          "registryDate": "2026-12-24",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "internlm-sage-ncp-preview-9b-pretrain-step477000",
+        "Sage-NCP-Preview-9B-Pretrain-step477000",
+        "Sage-NCP-Preview-9B",
+        "internlm/Sage-NCP-Preview-9B-Pretrain-step477000",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Intermediate pretraining checkpoint identified by the step number in the repository name. Registry license: apache-2.0.",
+        [
+          1,
+          2,
+          18
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step477000",
+          "registryDate": "2026-12-24",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "internlm-sage-ncp-preview-9b-pretrain-step536000",
+        "Sage-NCP-Preview-9B-Pretrain-step536000",
+        "Sage-NCP-Preview-9B",
+        "internlm/Sage-NCP-Preview-9B-Pretrain-step536000",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Intermediate pretraining checkpoint identified by the step number in the repository name. Registry license: apache-2.0.",
+        [
+          1,
+          2,
+          19
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step536000",
+          "registryDate": "2026-12-24",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "internlm-sage-ncp-preview-9b-pretrain-step596047",
+        "Sage-NCP-Preview-9B-Pretrain-step596047",
+        "Sage-NCP-Preview-9B",
+        "internlm/Sage-NCP-Preview-9B-Pretrain-step596047",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Intermediate pretraining checkpoint identified by the step number in the repository name. Registry license: apache-2.0.",
+        [
+          1,
+          2,
+          20
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step596047",
+          "registryDate": "2026-12-24",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "llm-jp",
+    "title": "LLM-jp",
+    "organization": "National Institute of Informatics, LLM-jp",
+    "categories": [
+      "text",
+      "code"
+    ],
+    "related": [
+      "deepseek",
+      "mistral",
+      "meta"
+    ],
+    "verified": "2026-12-26",
+    "lead": [
+      "LLM-jp is a language-model research project at Japan’s National Institute of Informatics. Its LLM-jp-4.2 series targets Japanese and English language tasks.",
+      [
+        1,
+        2
+      ]
+    ],
+    "sources": [
+      [
+        "LLM-jp",
+        "LLM-jp-4.2 model collection",
+        "https://huggingface.co/collections/llm-jp/llm-jp-42-models",
+        null,
+        "2026-12-26"
+      ],
+      [
+        "National Institute of Informatics, LLM-jp",
+        "Representative model card",
+        "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking",
+        null,
+        "2026-12-26"
+      ],
+      [
+        "Hugging Face",
+        "llm-jp-4.2-8b-thinking registry metadata",
+        "https://huggingface.co/api/models/llm-jp/llm-jp-4.2-8b-thinking",
+        null,
+        "2026-12-26"
+      ],
+      [
+        "Hugging Face",
+        "llm-jp-4.2-8b-thinking-FP8 registry metadata",
+        "https://huggingface.co/api/models/llm-jp/llm-jp-4.2-8b-thinking-FP8",
+        null,
+        "2026-12-26"
+      ],
+      [
+        "Hugging Face",
+        "llm-jp-4.2-8b-thinking-GGUF registry metadata",
+        "https://huggingface.co/api/models/llm-jp/llm-jp-4.2-8b-thinking-GGUF",
+        null,
+        "2026-12-26"
+      ],
+      [
+        "Hugging Face",
+        "llm-jp-4.2-8b-thinking-eagle3 registry metadata",
+        "https://huggingface.co/api/models/llm-jp/llm-jp-4.2-8b-thinking-eagle3",
+        null,
+        "2026-12-26"
+      ]
+    ],
+    "background": [
+      "The model card identifies the National Institute of Informatics research center and describes the 4.2 series as research and development models. Its collection lists the Thinking model alongside FP8, GGUF and EAGLE3 repositories.",
+      [
+        1,
+        2
+      ]
+    ],
+    "technology": [
+      "The 8B Thinking model card describes pretraining and mid-training followed by supervised fine-tuning, preference optimization, reinforcement learning, model merging and distillation.",
+      [
+        2
+      ]
+    ],
+    "access": [
+      "The publisher lists local inference examples for the standard Thinking checkpoint, with separate repositories for other formats. Check the precise format and runtime before selecting a variant.",
+      [
+        1,
+        2
+      ]
+    ],
+    "workflow": [
+      "Choose a single documented checkpoint. Record the revision and runtime, prepare fixed examples, and review all returned answers against known ground truth."
+    ],
+    "prompt": "Using only the supplied two sentences, identify the requested date; say unknown if the date is absent.",
+    "check": "Compare the result with the source sentences. Do not treat a registry listing as evidence a hosted endpoint exists.",
+    "models": [
+      [
+        "llm-jp-llm-jp-4-2-8b-thinking",
+        "llm-jp-4.2-8b-thinking",
+        "LLM-jp-4.2",
+        "llm-jp/llm-jp-4.2-8b-thinking",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Research language-model checkpoint with post-training for reasoning and instruction following. Registry license: apache-2.0.",
+        [
+          1,
+          2,
+          3
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking",
+          "registryDate": "2026-12-25",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "llm-jp-llm-jp-4-2-8b-thinking-fp8",
+        "llm-jp-4.2-8b-thinking-FP8",
+        "LLM-jp-4.2",
+        "llm-jp/llm-jp-4.2-8b-thinking-FP8",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Separately listed FP8 checkpoint. Registry license: apache-2.0.",
+        [
+          1,
+          2,
+          4
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking-FP8",
+          "registryDate": "2026-12-25",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "llm-jp-llm-jp-4-2-8b-thinking-gguf",
+        "llm-jp-4.2-8b-thinking-GGUF",
+        "LLM-jp-4.2",
+        "llm-jp/llm-jp-4.2-8b-thinking-GGUF",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Separately listed GGUF checkpoint. Registry license: apache-2.0.",
+        [
+          1,
+          2,
+          5
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking-GGUF",
+          "registryDate": "2026-12-25",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "llm-jp-llm-jp-4-2-8b-thinking-eagle3",
+        "llm-jp-4.2-8b-thinking-eagle3",
+        "LLM-jp-4.2",
+        "llm-jp/llm-jp-4.2-8b-thinking-eagle3",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Separately listed EAGLE3 companion checkpoint. Registry license: apache-2.0.",
+        [
+          1,
+          2,
+          6
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking-eagle3",
+          "registryDate": "2026-12-23",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "vllm"
+        }
+      ]
+    ]
+  }
+,
 ];

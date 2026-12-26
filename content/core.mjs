@@ -1,6 +1,6 @@
 export const core = [
 {
-  id: 'openai', title: 'OpenAI', organization: 'OpenAI', categories: ['text','code','retrieval','image'], related: ['anthropic','google','deepseek'],
+  id: 'openai', title: 'OpenAI', organization: 'OpenAI', categories: ['text','code','retrieval','image','audio'], related: ['anthropic','google','deepseek'],
   lead: ['OpenAI develops the GPT model families and serves them through its developer platform. ChatGPT is the user-facing product, while the API model catalog documents identifiers and features available to software integrations.', [1,2]],
   sources: [
     ['OpenAI', 'About OpenAI', 'https://openai.com/about/'],
@@ -10,14 +10,17 @@ export const core = [
     ['OpenAI', 'Text embedding 3 small model reference', 'https://developers.openai.com/api/docs/models/text-embedding-3-small'],
     ['OpenAI', 'Image generation guide', 'https://developers.openai.com/api/docs/guides/image-generation'],
     ['OpenAI', 'GPT Image 2 model reference', 'https://developers.openai.com/api/docs/models/gpt-image-2'],
+    ['OpenAI','Sound system card','https://deploymentsafety.openai.com/sound','2026-12-23','2026-12-26'],
+    ['OpenAI','ChatGPT release notes (December 23, 2026)','https://help.openai.com/en/articles/6825453-chatgpt-release-notes','2026-12-23','2026-12-26'],
   ],
   background: ['OpenAI describes its work as AI research and deployment. Its catalog groups services by model, including models for general text tasks, image generation, and embeddings.', [1,2]],
-  technology: ['GPT-5.4 is a specific GPT release with documented text and image inputs, text output, and tool support. The text-embedding-3-small model produces vectors. GPT Image 2 serves image generation and editing, with a dated snapshot listed in its model reference. These calls have distinct output types and interfaces.', [2,3,5,6,7]],
+  technology: ['GPT-5.4 is a specific GPT release with documented text and image inputs, text output, and tool support. The text-embedding-3-small model produces vectors. GPT Image 2 serves image generation and editing. Sound generates new audio from text within ChatGPT and Codex, not the API at announcement. These products use distinct interfaces.', [2,3,5,6,7,8,9]],
   access: ['Use the model reference to check endpoints and features for a given API identifier. Structured Outputs supports a subset of JSON Schema on compatible models and can be used for response formatting or strict function inputs. Consult the image guide for the separate image workflows.', [2,3,4,6]],
   workflow: ['Write a schema for the fields your application actually consumes. Test examples with missing data, malformed input, and conflicting source sentences. Check extracted values against the original record before committing them.'],
   prompt: 'Extract purchase_order_id, currency, and total from the provided purchase order. Use null when a value is absent. For each populated field, include one exact supporting quote from the order.',
   check: 'Validate the JSON and confirm each quote occurs verbatim in the purchase order. Treat a refusal or incomplete response as a separate outcome.',
   models: [
+    ['openai-sound','Sound','OpenAI Sound','Sound',['audio'],'Paid ChatGPT and Codex product','Text-to-audio model for sound effects, ambience, instrumental music and scripted speech. Not offered via the API at announcement.',[8,9],'Product model',{status:'available',surface:'ChatGPT and Codex rollout on eligible paid plans',identifiers:[]}],
     ['gpt-5-4', 'GPT-5.4', 'GPT', 'gpt-5.4', ['text','code'], 'Hosted API', 'Accepts text and image input and produces text. Its reference lists tool and structured-output support.', [3]],
     ['gpt-image-2','GPT Image 2','GPT Image','gpt-image-2',['image'],'Hosted image API','Image generation and editing release with image inputs, flexible image sizes, and a documented April 21, 2026 snapshot.',[7]],
     ['text-embedding-3-small','text-embedding-3-small','Text embedding 3','text-embedding-3-small',['retrieval'],'Hosted API','Produces vector embeddings for input text, for workflows such as semantic search.',[5]],

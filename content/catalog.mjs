@@ -37,6 +37,37 @@ export const terms = [
 ];
 
 export const revisions = [
+  {
+  "date": "2026-12-26",
+  "title": "New provider profiles and recent model checkpoints",
+  "detail": "Added inclusionAI, InternLM and LLM-jp provider profiles, 24 named checkpoint repositories, OpenAI Sound and four detailed usage walkthroughs. Documented research and product access separately; added two source-backed news stories.",
+  "links": [
+    [
+      "/providers/inclusion-ai/",
+      "inclusionAI"
+    ],
+    [
+      "/providers/internlm/",
+      "InternLM"
+    ],
+    [
+      "/providers/llm-jp/",
+      "LLM-jp"
+    ],
+    [
+      "/models/openai-sound/",
+      "OpenAI Sound"
+    ],
+    [
+      "/coverage/",
+      "Coverage audit"
+    ],
+    [
+      "/news/",
+      "AI News"
+    ]
+  ]
+},
   {date:'2026-12-25', title:'Tencent Hy4.1 checkpoint documentation and Hunyuan3D tutorials',
    detail:'Separated the Hy4.1 flash INT4 checkpoint, added source-backed model usage guides for both variants and both Hunyuan3D 2.1 components, and published three sourced AI News stories.',
    links:[['/providers/tencent/','Tencent Hunyuan'],['/news/','AI News'],['/coverage/','Coverage audit']]},
