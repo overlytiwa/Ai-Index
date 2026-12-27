@@ -9,6 +9,189 @@ export const newsCategories = [
 
 export const newsItems = [
   {
+    "id": "sk-hynix-hbm4e-production-2026-12-27",
+    "title": "SK hynix starts mass production of 32 GB HBM4E memory for AI",
+    "category": "industry",
+    "publishedDate": "2026-12-27",
+    "summary": [
+      [
+        "SK hynix announced on December 27 that it has completed development and started mass production of its eight-layer, 32 GB HBM4E high-bandwidth memory. The company positions this DRAM for AI accelerators and says early production will provide units for customer qualification.",
+        [
+          1
+        ]
+      ],
+      [
+        "The manufacturer reports a transfer rate above 16 gigabits per second per pin and a power-efficiency gain of more than 20% relative to HBM4. It had previously shipped 12-layer samples in June; the current production announcement concerns the eight-layer configuration. Production volumes and deployment in specific accelerators have not been announced in this release.",
+        [
+          1,
+          2
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "SK hynix",
+        "HBM4E development and mass production announcement",
+        "https://news.skhynix.com/en/mass-production-hbm4e/",
+        "2026-12-27",
+        "2026-12-27"
+      ],
+      [
+        "SK hynix",
+        "Shipment of 12-layer HBM4E samples",
+        "https://news.skhynix.com/en/sk-hynix-ships-samples-of-12-layer-next-gen-hbm4e-2/",
+        "2026-06-18",
+        "2026-12-27"
+      ]
+    ],
+    "related": [
+      [
+        "/categories/text/",
+        "Text and reasoning"
+      ],
+      [
+        "/categories/scientific/",
+        "Scientific modeling and simulation"
+      ]
+    ],
+    "publishedTime": null,
+    "timezone": null,
+    "checkedAt": "2026-12-27T17:03:39Z"
+  },
+  {
+    "id": "openmoss-eta-rl-27b-2026-12-26",
+    "title": "OpenMOSS publishes ETA-RL-27B embodied agent and companion draft model",
+    "category": "models",
+    "publishedDate": "2026-12-26",
+    "summary": [
+      [
+        "The OpenMOSS public registry records new ETA-RL-27B and ETA-RL-27B-DSpine repositories on December 26. The main model is an Apache-2.0 BF16 checkpoint derived from Qwen3.8-27B and trained using reinforcement learning with verifiable task outcomes. It processes camera inputs and robot state and uses structured calls in a robot-control environment.",
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      [
+        "The developers report 1,736 successful episodes across 2,190 simulation trials, or 79.27%, in their six-benchmark evaluation. The separate DSpine checkpoint proposes draft tokens for speculative decoding alongside the main model. The reported results apply to the team's specific simulation setup; they do not establish equivalent performance on physical robots or quantized models.",
+        [
+          1,
+          2
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "OpenMOSS",
+        "ETA-RL-27B model card",
+        "https://huggingface.co/OpenMOSS-Team/ETA-RL-27B",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "OpenMOSS",
+        "ETA-RL-27B-DSpine companion model card",
+        "https://huggingface.co/OpenMOSS-Team/ETA-RL-27B-DSpine",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "Hugging Face",
+        "ETA-RL-27B public repository metadata (created December 26)",
+        "https://huggingface.co/api/models/OpenMOSS-Team/ETA-RL-27B",
+        "2026-12-26",
+        "2026-12-27"
+      ],
+      [
+        "Hugging Face",
+        "ETA-RL-27B-DSpine public repository metadata (created December 26)",
+        "https://huggingface.co/api/models/OpenMOSS-Team/ETA-RL-27B-DSpine",
+        "2026-12-26",
+        "2026-12-27"
+      ]
+    ],
+    "related": [
+      [
+        "/categories/robotics/",
+        "Robotics and action control"
+      ],
+      [
+        "/categories/scientific/",
+        "Scientific modeling and simulation"
+      ]
+    ],
+    "publishedTime": null,
+    "timezone": null,
+    "checkedAt": "2026-12-27T17:03:39Z"
+  },
+  {
+    "id": "openai-strong-bsd-claim-2026-12-25",
+    "title": "OpenAI posts manuscripts claiming the stronger Birch and Swinnerton-Dyer result",
+    "category": "research",
+    "publishedDate": "2026-12-25",
+    "summary": [
+      [
+        "OpenAI’s public mathematics repository lists eight new manuscripts dated December 25. They claim a formula for the leading term of the L-function of abelian varieties over number fields, including elliptic curves over the rationals. This extends a December 19 release whose rank claim did not determine the leading term in general.",
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        "The manuscripts were produced by an unnamed internal model. OpenAI says its mathematical collection contains results at different verification stages, not all accompanied by machine-checkable Lean formalizations. As of this check, the Clay Mathematics Institute still lists the Birch and Swinnerton-Dyer conjecture as active. The new manuscripts are claims for expert review, not confirmation that the conjecture or the Millennium Prize has been resolved.",
+        [
+          1,
+          3,
+          4
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "OpenAI",
+        "Mathematics repository release history, December 25 and 19",
+        "https://github.com/openai/math/blob/main/history.md",
+        "2026-12-25",
+        "2026-12-27"
+      ],
+      [
+        "OpenAI",
+        "The strong Birch and Swinnerton-Dyer conjecture for elliptic curves over Q (preprint)",
+        "https://github.com/openai/math/tree/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026",
+        "2026-12-25",
+        "2026-12-27"
+      ],
+      [
+        "OpenAI",
+        "Mathematics repository and verification scope",
+        "https://github.com/openai/math",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "Clay Mathematics Institute",
+        "Birch and Swinnerton-Dyer Conjecture",
+        "https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/",
+        null,
+        "2026-12-27"
+      ]
+    ],
+    "related": [
+      [
+        "/providers/openai/",
+        "OpenAI"
+      ],
+      [
+        "/categories/scientific/",
+        "Scientific modeling and simulation"
+      ]
+    ],
+    "publishedTime": null,
+    "timezone": null,
+    "checkedAt": "2026-12-27T17:03:39Z"
+  },
+  {
     "id": "china-ai-training-data-policy-2026-12-26",
     "title": "China’s National Data Administration outlines plans for AI training data rules",
     "category": "industry",
