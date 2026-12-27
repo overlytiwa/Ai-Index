@@ -9,6 +9,188 @@ export const newsCategories = [
 
 export const newsItems = [
   {
+    "id": "google-gemini-cryptanalysis-safeguards-2026-12-27",
+    "title": "Google DeepMind begins rolling out cryptanalysis safeguards for Gemini",
+    "category": "models",
+    "publishedDate": "2026-12-27",
+    "publishedTime": null,
+    "timezone": null,
+    "summary": [
+      [
+        "Google DeepMind announced that it has started adding safeguards to its Gemini Carbon and Neon models that restrict assistance with undermining commonly deployed cryptography. It also said it plans to clarify the restrictions in Google's generative AI use policy.",
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        "The company says defensive cybersecurity, migration to post-quantum encryption, educational study and mathematical proof work remain supported. It acknowledges that legitimate requests can sometimes be refused. This is a staged safety update, not a new model release; its effectiveness has not been independently measured in the announcement.",
+        [
+          1,
+          2
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Google DeepMind",
+        "Dedicated cryptanalysis safeguards for Gemini",
+        "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+        "2026-12-27",
+        "2026-12-27"
+      ],
+      [
+        "9to5Google",
+        "Google adding cryptanalysis safeguards to Gemini Neon and Carbon",
+        "https://9to5google.com/2026/12/27/gemini-neon-carbon-safeguards/",
+        "2026-12-27",
+        "2026-12-27"
+      ]
+    ],
+    "related": [
+      [
+        "/providers/google/",
+        "Google DeepMind"
+      ],
+      [
+        "/models/gemini-4-carbon/",
+        "Gemini 4 Carbon"
+      ],
+      [
+        "/models/gemini-4-neon/",
+        "Gemini 4 Neon"
+      ]
+    ],
+    "checkedAt": "2026-12-27T21:03:41Z"
+  },
+  {
+    "id": "mistral-vibe-benchmark-update-2026-12-26",
+    "title": "Mistral Vibe update improves Nano and Flash coding-agent benchmark scores",
+    "category": "research",
+    "publishedDate": "2026-12-26",
+    "publishedTime": null,
+    "timezone": null,
+    "summary": [
+      [
+        "In reporting on December 26, The Decoder attributed improved Mistral 5 Nano and Flash coding results to a revised Vibe agent harness. Artificial Analysis reported maximum-effort scores of 31 for Nano and 43 for Flash on December 17; its current Vibe results show 42 and 47 respectively.",
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      [
+        "The benchmark provider lists the average API cost per task as $0.42 for Nano (previously $0.35) and $0.63 for Flash (previously $0.67). The index combines three evaluations of coding-agent tasks. These results concern the tested model-and-agent configuration, not a newly released checkpoint or a guarantee of improvement on every task.",
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Artificial Analysis",
+        "Mistral 5 Flash and Nano initial evaluation",
+        "https://artificialanalysis.ai/articles/mistral-5-flash-and-nano",
+        "2026-12-17",
+        "2026-12-27"
+      ],
+      [
+        "Artificial Analysis",
+        "Mistral Vibe vs OpenCode: current coding-agent results",
+        "https://artificialanalysis.ai/agents/coding-agents/comparisons/mistral-vibe-vs-opencode",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "The Decoder",
+        "Mistral 5 Nano jumps 11 points in coding agent test after Vibe update",
+        "https://the-decoder.com/mistral-5-nano-jumps-11-points-in-coding-agent-test-after-vibe-update/",
+        "2026-12-26",
+        "2026-12-27"
+      ]
+    ],
+    "related": [
+      [
+        "/providers/mistral/",
+        "Mistral AI"
+      ],
+      [
+        "/models/mistral-5-nano/",
+        "Mistral 5 Nano"
+      ],
+      [
+        "/models/mistral-5-flash/",
+        "Mistral 5 Flash"
+      ]
+    ],
+    "checkedAt": "2026-12-27T21:03:41Z"
+  },
+  {
+    "id": "nvidia-nano-code2video-2026-12-25",
+    "title": "NVIDIA research releases nano-code2video agent framework for editable scenes",
+    "category": "research",
+    "publishedDate": "2026-12-25",
+    "publishedTime": null,
+    "timezone": null,
+    "summary": [
+      [
+        "NVIDIA researchers published an Apache-2.0 agent framework within their nanolize repository. It converts scene briefs into editable Python code and Blender scene files, coordinates parallel coding agents, and reviews renders before producing the final video. The Decoder reported the release on December 25.",
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        "The project's rally demonstration uses GPT-6.3 Astra with the framework to produce a 40-second Blender animation and editable scene assets. The research preview is an agent harness and rendering workflow rather than a new generative video model or a standalone model checkpoint. The demo is project-reported, not a general benchmark of video-model quality.",
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "NVIDIA Research",
+        "Nano-code2video harness documentation",
+        "https://github.com/NVlabs/nanolize/blob/main/nano-code2video/harness/README.md",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "The Decoder",
+        "NVIDIA open-source nano-code2video agent turns code into editable 3D scenes",
+        "https://the-decoder.com/nvidias-open-source-nano-code2video-agent-turns-code-into-editable-3d-scenes/",
+        "2026-12-25",
+        "2026-12-27"
+      ],
+      [
+        "Nanolize research project",
+        "A rally in the rain demonstration",
+        "https://nanolize.github.io/nanolize-rally/",
+        null,
+        "2026-12-27"
+      ]
+    ],
+    "related": [
+      [
+        "/providers/nvidia/",
+        "NVIDIA"
+      ],
+      [
+        "/categories/video/",
+        "Video generation"
+      ],
+      [
+        "/categories/code/",
+        "Code generation"
+      ]
+    ],
+    "checkedAt": "2026-12-27T21:03:41Z"
+  },
+  {
     "id": "sk-hynix-hbm4e-production-2026-12-27",
     "title": "SK hynix starts mass production of 32 GB HBM4E memory for AI",
     "category": "industry",
