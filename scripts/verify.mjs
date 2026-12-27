@@ -23,7 +23,7 @@ const all = await walk(dist);
 const html = new Map(await Promise.all(all.filter(file=>file.endsWith('.html')).map(async file =>
   ['/' + relative(dist,file),await readFile(file,'utf8')])));
 for(const [page,markup] of html) {
-  assert.equal((markup.match(/<h1>/g) ?? []).length,1,page + ' should have one h1');
+  assert.equal((markup.match(/<h1(?:\s[^>]*)?>/g) ?? []).length,1,page + ' should have one h1');
   const ids = [...markup.matchAll(/\sid="([^"]+)"/g)].map(match=>match[1]);
   assert.equal(ids.length,new Set(ids).size,page + ' contains duplicate IDs');
   assert.match(markup,/<html lang="en">/);
@@ -41,6 +41,9 @@ for(const [page,markup] of html) {
 assert.ok(all.includes(join(dist,'wordmark.webp')) && all.includes(join(dist,'og-banner.jpg')));
 const countModels = providers.reduce((sum,p)=>sum+p.models.length,0);
 assert.ok(html.get('/index.html').includes(`${providers.length} provider articles`));
+assert.match(html.get('/index.html'), /<h1 class="sr-only">AI Index<\/h1>/);
+assert.doesNotMatch(html.get('/index.html'), /<h1>AI Index<\/h1>/);
+assert.match(html.get('/providers/openai/index.html'), /<h1>OpenAI<\/h1>/);
 assert.match(html.get('/categories/video/index.html'),/Runway/);
 const article = html.get('/providers/openai/index.html');
 assert.match(article,/Example task/);

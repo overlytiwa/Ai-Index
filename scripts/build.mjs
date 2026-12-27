@@ -174,7 +174,7 @@ function layout({ title, description, rootPath, body, crumb, sections = [], side
     <div class="mastrow wrap"><a class="wordmark" href="/"><img src="/wordmark.webp" width="900" height="300" alt="AI Index" fetchpriority="high"></a>
       <form class="search-form" action="/search/" method="get" role="search">
         <label class="sr-only" for="search-input">Search the encyclopedia</label>
-        <input id="search-input" name="q" type="search" maxlength="180" placeholder="Search AI Index" required>
+        <input id="search-input" name="q" type="search" maxlength="180" placeholder="Search the encyclopedia" required>
         <button type="submit">Search</button>
       </form>
     </div>
@@ -183,7 +183,7 @@ function layout({ title, description, rootPath, body, crumb, sections = [], side
   </header>
   <div class="frame wrap">
     <main id="main" tabindex="-1">${crumb ? `<nav class="breadcrumb" aria-label="Breadcrumb">${crumb}</nav>` : ''}
-      <h1>${escape(title)}</h1>${body}
+      <h1${path === '/' ? ' class="sr-only"' : ''}>${escape(title)}</h1>${body}
     </main>
     <aside class="side">${sections.length ? `<nav aria-label="On this page"><h2>On this page</h2>
       <ul>${sections.map(([id,label]) => `<li>${link('#' + id,label)}</li>`).join('')}</ul></nav>` : ''}${side}
