@@ -37,6 +37,7 @@ export const terms = [
 ];
 
 export const revisions = [
+  {"date":"2026-12-27","title":"Speech, multimodal agents and research model catalog expansion","detail":"Added 45 named model entries, including Sakana AI and Deepgram provider profiles, Agent-Venus, LLM-jp-Live and HappyShrimp 2.0. Added model-specific documented workflows and expanded coverage audit.","links":[["/providers/sakana-ai/","Sakana AI"],["/providers/deepgram/","Deepgram"],["/providers/inclusion-ai/","inclusionAI"],["/providers/llm-jp/","LLM-jp"],["/providers/alibaba/","Alibaba Cloud"],["/coverage/","Coverage audit"]]},
   {
   "date": "2026-12-26",
   "title": "New provider profiles and recent model checkpoints",

@@ -108,12 +108,14 @@ export const newProviders = [
       "mistral",
       "meta"
     ],
-    "verified": "2026-12-26",
+    "verified": "2026-12-27",
     "lead": [
-      "inclusionAI publishes the Ling language-model family. The Ling-3.3-flash model card identifies text, image and video inputs with textual results and a context window of up to one million tokens.",
+      "inclusionAI publishes the Ling language model family and Agent-Venus multimodal agent checkpoints. The latter are designed for tool use and computer interaction.",
       [
         1,
-        2
+        2,
+        5,
+        7
       ]
     ],
     "sources": [
@@ -144,6 +146,41 @@ export const newProviders = [
         "https://huggingface.co/api/models/inclusionAI/Ling-3.3-flash-dspark",
         null,
         "2026-12-26"
+      ],
+      [
+        "inclusionAI",
+        "Agent-Venus-35BA3B model card",
+        "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "Hugging Face",
+        "Agent-Venus-35BA3B registry metadata",
+        "https://huggingface.co/api/models/inclusionAI/Agent-Venus-35BA3B",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "inclusionAI",
+        "Agent-Venus-125BA6B model card",
+        "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "Hugging Face",
+        "Agent-Venus-125BA6B registry metadata",
+        "https://huggingface.co/api/models/inclusionAI/Agent-Venus-125BA6B",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "inclusionAI",
+        "Agent-Venus-125BA6B license",
+        "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B/blob/main/LICENSE",
+        null,
+        "2026-12-27"
       ]
     ],
     "background": [
@@ -221,6 +258,59 @@ export const newProviders = [
           "registryDate": "2026-12-25",
           "publisherTask": "image-text-to-text",
           "publisherLibrary": "sglang"
+        }
+      ],
+      [
+        "inclusionai-agent-venus-35ba3b",
+        "Agent-Venus-35BA3B",
+        "Agent-Venus",
+        "inclusionAI/Agent-Venus-35BA3B",
+        [
+          "text",
+          "code"
+        ],
+        "Publisher checkpoint repository",
+        "35B total and 3B active parameters; multimodal agent checkpoint for tool and computer use. License: Apache 2.0.",
+        [
+          5,
+          6
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B",
+          "registryDate": "2026-12-22",
+          "publisherTask": "image-text-to-text",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "inclusionai-agent-venus-125ba6b",
+        "Agent-Venus-125BA6B",
+        "Agent-Venus",
+        "inclusionAI/Agent-Venus-125BA6B",
+        [
+          "text",
+          "code"
+        ],
+        "Publisher checkpoint repository",
+        "125B total and 6B active parameters; multimodal agent checkpoint with separate license terms. License: Qwen Community License 1.0 (check commercial conditions).",
+        [
+          7,
+          8,
+          9
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B",
+          "registryDate": "2026-12-22",
+          "publisherTask": "image-text-to-text",
+          "publisherLibrary": "transformers"
         }
       ]
     ]
@@ -890,19 +980,22 @@ export const newProviders = [
     "organization": "National Institute of Informatics, LLM-jp",
     "categories": [
       "text",
-      "code"
+      "code",
+      "audio"
     ],
     "related": [
       "deepseek",
       "mistral",
       "meta"
     ],
-    "verified": "2026-12-26",
+    "verified": "2026-12-27",
     "lead": [
-      "LLM-jp is a language-model research project at Japan’s National Institute of Informatics. Its LLM-jp-4.2 series targets Japanese and English language tasks.",
+      "LLM-jp is a research project at Japan’s National Institute of Informatics. Its 4.2 series targets Japanese and English language tasks, and Live-v1 is a Japanese speech dialogue model.",
       [
         1,
-        2
+        2,
+        7,
+        10
       ]
     ],
     "sources": [
@@ -947,6 +1040,34 @@ export const newProviders = [
         "https://huggingface.co/api/models/llm-jp/llm-jp-4.2-8b-thinking-eagle3",
         null,
         "2026-12-26"
+      ],
+      [
+        "National Institute of Informatics, LLM-jp",
+        "LLM-jp-Live-v1 model card",
+        "https://huggingface.co/llm-jp/llm-jp-live-v1",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "Hugging Face",
+        "LLM-jp-Live-v1 registry metadata",
+        "https://huggingface.co/api/models/llm-jp/llm-jp-live-v1",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "LLM-jp",
+        "Inference and requirements",
+        "https://github.com/llm-jp/llm-jp-live-v1",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "NII",
+        "Release announcement",
+        "https://www.nii.ac.jp/news/release/2026/1225-2.html",
+        "2026-12-25",
+        "2026-12-27"
       ]
     ],
     "background": [
@@ -1078,8 +1199,1310 @@ export const newProviders = [
           "publisherTask": "text-generation",
           "publisherLibrary": "vllm"
         }
+      ],
+      [
+        "llm-jp-llm-jp-live-v1",
+        "LLM-jp-Live-v1",
+        "LLM-jp-Live",
+        "llm-jp/llm-jp-live-v1",
+        [
+          "audio"
+        ],
+        "Publisher checkpoint repository",
+        "Japanese full-duplex speech dialogue; 0.96B trained parameters distributed separately from the frozen base LLM, Whisper encoder and Mimi codec. Announced December 25. License: Apache 2.0; Moshi-derived components require attribution.",
+        [
+          7,
+          8,
+          9,
+          10
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/llm-jp/llm-jp-live-v1",
+          "registryDate": "2026-12-18"
+        }
       ]
     ]
-  }
-,
+  },
+  {
+    "id": "sakana-ai",
+    "title": "Sakana AI",
+    "organization": "Sakana AI",
+    "categories": [
+      "text",
+      "image",
+      "audio",
+      "code"
+    ],
+    "related": [
+      "alibaba",
+      "llm-jp",
+      "meta"
+    ],
+    "verified": "2026-12-27",
+    "lead": [
+      "Sakana AI publishes research checkpoints for language models, image models and speech synthesis. Its LongTail-TTS model targets infrequently spoken Japanese kanji vocabulary.",
+      [
+        1,
+        2
+      ]
+    ],
+    "sources": [
+      [
+        "Sakana AI",
+        "Public model registry",
+        "https://huggingface.co/SakanaAI/models",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "Sakana AI",
+        "LongTail-TTS model card",
+        "https://huggingface.co/SakanaAI/longtail-tts",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "Sakana AI",
+        "LongTail-TTS research code",
+        "https://github.com/SakanaAI/longtail-tts",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "Sakana AI",
+        "Japanese physical AI research selection",
+        "https://sakana.ai/nedo-sawara/",
+        "2026-12-25",
+        "2026-12-27"
+      ],
+      [
+        "Sakana AI",
+        "EvoVLM-JP-v1-7B publisher model card",
+        "https://huggingface.co/SakanaAI/EvoVLM-JP-v1-7B",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "Sakana AI",
+        "EvoLLM-JP-v1-7B publisher model card",
+        "https://huggingface.co/SakanaAI/EvoLLM-JP-v1-7B",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "Sakana AI",
+        "EvoLLM-JP-A-v1-7B publisher model card",
+        "https://huggingface.co/SakanaAI/EvoLLM-JP-A-v1-7B",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "Sakana AI",
+        "EvoLLM-JP-v1-10B publisher model card",
+        "https://huggingface.co/SakanaAI/EvoLLM-JP-v1-10B",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "Sakana AI",
+        "EvoSDXL-JP-v1 publisher model card",
+        "https://huggingface.co/SakanaAI/EvoSDXL-JP-v1",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "Sakana AI",
+        "DiscoPOP-zephyr-7b-gemma publisher model card",
+        "https://huggingface.co/SakanaAI/DiscoPOP-zephyr-7b-gemma",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "Sakana AI",
+        "Llama-3-8B-Instruct-OS-Expert publisher model card",
+        "https://huggingface.co/SakanaAI/Llama-3-8B-Instruct-OS-Expert",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "Sakana AI",
+        "Llama-3-8B-Instruct-DB-Expert publisher model card",
+        "https://huggingface.co/SakanaAI/Llama-3-8B-Instruct-DB-Expert",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "Sakana AI",
+        "Evo-Ukiyoe-v1 publisher model card",
+        "https://huggingface.co/SakanaAI/Evo-Ukiyoe-v1",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "Sakana AI",
+        "Evo-Nishikie-v1 publisher model card",
+        "https://huggingface.co/SakanaAI/Evo-Nishikie-v1",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "Sakana AI",
+        "Llama-3-EvoVLM-JP-v2 publisher model card",
+        "https://huggingface.co/SakanaAI/Llama-3-EvoVLM-JP-v2",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "Sakana AI",
+        "Llama-3-8B-Instruct-Coding-Expert publisher model card",
+        "https://huggingface.co/SakanaAI/Llama-3-8B-Instruct-Coding-Expert",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "Sakana AI",
+        "TAID-LLM-1.5B publisher model card",
+        "https://huggingface.co/SakanaAI/TAID-LLM-1.5B",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "Sakana AI",
+        "Llama-3-8B-Instruct-CycleQD-CS publisher model card",
+        "https://huggingface.co/SakanaAI/Llama-3-8B-Instruct-CycleQD-CS",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "Sakana AI",
+        "TAID-VLM-2B publisher model card",
+        "https://huggingface.co/SakanaAI/TAID-VLM-2B",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "Sakana AI",
+        "TinySwallow-1.5B publisher model card",
+        "https://huggingface.co/SakanaAI/TinySwallow-1.5B",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "Sakana AI",
+        "TinySwallow-1.5B-Instruct publisher model card",
+        "https://huggingface.co/SakanaAI/TinySwallow-1.5B-Instruct",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "Sakana AI",
+        "TinySwallow-1.5B-Instruct-q4f32_1-MLC publisher model card",
+        "https://huggingface.co/SakanaAI/TinySwallow-1.5B-Instruct-q4f32_1-MLC",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "Sakana AI",
+        "TinySwallow-1.5B-Instruct-GGUF publisher model card",
+        "https://huggingface.co/SakanaAI/TinySwallow-1.5B-Instruct-GGUF",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "Sakana AI",
+        "Llama-3-Karamaru-v1 publisher model card",
+        "https://huggingface.co/SakanaAI/Llama-3-Karamaru-v1",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "Sakana AI",
+        "RLT-7B publisher model card",
+        "https://huggingface.co/SakanaAI/RLT-7B",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "Sakana AI",
+        "RLT-32B publisher model card",
+        "https://huggingface.co/SakanaAI/RLT-32B",
+        null,
+        "2026-12-27"
+      ]
+    ],
+    "background": [
+      "The public registry includes Evo model families, TinySwallow, RLT, and other specialized research artifacts. The December 25 physical AI project is future research, not an already released model.",
+      [
+        1,
+        4
+      ]
+    ],
+    "technology": [
+      "LongTail-TTS is a Japanese speech synthesizer based on Qwen3-TTS 1.7B; the model uses a single built-in speaker and outputs 24 kHz mono audio.",
+      [
+        2,
+        3
+      ]
+    ],
+    "access": [
+      "The publisher makes checkpoints available under different terms. LongTail-TTS weights and supplied voice assets have a non-commercial license even though the inference code is MIT-licensed.",
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "workflow": [
+      "Select a specific checkpoint and license; follow the corresponding model card, record the runtime, and test a small known input before wider use."
+    ],
+    "prompt": "Summarize a short supplied Japanese paragraph in one sentence, without adding facts.",
+    "check": "Compare the answer with the source text; for speech, verify readings and pronunciation.",
+    "models": [
+      [
+        "sakanaai-longtail-tts",
+        "longtail-tts",
+        "LongTail-TTS",
+        "SakanaAI/longtail-tts",
+        [
+          "audio"
+        ],
+        "Publisher checkpoint repository",
+        "Japanese TTS research checkpoint for rare kanji readings; single built-in speaker, non-commercial weight license.",
+        [
+          1,
+          2
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/SakanaAI/longtail-tts",
+          "registryDate": "2026-12-23",
+          "publisherTask": "text-to-speech"
+        }
+      ],
+      [
+        "sakanaai-evovlm-jp-v1-7b",
+        "EvoVLM-JP-v1-7B",
+        "Evo",
+        "SakanaAI/EvoVLM-JP-v1-7B",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Publisher-listed image-to-text checkpoint; registry license: apache-2.0. Verify the exact format and supported runtime in the card.",
+        [
+          1,
+          5
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/SakanaAI/EvoVLM-JP-v1-7B",
+          "registryDate": "2024-03-04",
+          "publisherTask": "image-to-text",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "sakanaai-evollm-jp-v1-7b",
+        "EvoLLM-JP-v1-7B",
+        "Evo",
+        "SakanaAI/EvoLLM-JP-v1-7B",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Publisher-listed text-generation checkpoint; registry license: other. Verify the exact format and supported runtime in the card.",
+        [
+          1,
+          6
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/SakanaAI/EvoLLM-JP-v1-7B",
+          "registryDate": "2024-03-06",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "sakanaai-evollm-jp-a-v1-7b",
+        "EvoLLM-JP-A-v1-7B",
+        "Evo",
+        "SakanaAI/EvoLLM-JP-A-v1-7B",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Publisher-listed text-generation checkpoint; registry license: apache-2.0. Verify the exact format and supported runtime in the card.",
+        [
+          1,
+          7
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/SakanaAI/EvoLLM-JP-A-v1-7B",
+          "registryDate": "2024-03-08",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "sakanaai-evollm-jp-v1-10b",
+        "EvoLLM-JP-v1-10B",
+        "Evo",
+        "SakanaAI/EvoLLM-JP-v1-10B",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Publisher-listed text-generation checkpoint; registry license: other. Verify the exact format and supported runtime in the card.",
+        [
+          1,
+          8
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/SakanaAI/EvoLLM-JP-v1-10B",
+          "registryDate": "2024-03-08",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "sakanaai-evosdxl-jp-v1",
+        "EvoSDXL-JP-v1",
+        "Evo",
+        "SakanaAI/EvoSDXL-JP-v1",
+        [
+          "image"
+        ],
+        "Publisher checkpoint repository",
+        "Publisher-listed text-to-image checkpoint; registry license: apache-2.0. Verify the exact format and supported runtime in the card.",
+        [
+          1,
+          9
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/SakanaAI/EvoSDXL-JP-v1",
+          "registryDate": "2024-03-14",
+          "publisherTask": "text-to-image",
+          "publisherLibrary": "diffusers"
+        }
+      ],
+      [
+        "sakanaai-discopop-zephyr-7b-gemma",
+        "DiscoPOP-zephyr-7b-gemma",
+        "DiscoPOP-zephyr-7b-gemma",
+        "SakanaAI/DiscoPOP-zephyr-7b-gemma",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Publisher-listed text-generation checkpoint; registry license: gemma. Verify the exact format and supported runtime in the card.",
+        [
+          1,
+          10
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/SakanaAI/DiscoPOP-zephyr-7b-gemma",
+          "registryDate": "2024-06-12",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "sakanaai-llama-3-8b-instruct-os-expert",
+        "Llama-3-8B-Instruct-OS-Expert",
+        "Llama-3 expert models",
+        "SakanaAI/Llama-3-8B-Instruct-OS-Expert",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Publisher-listed text-generation checkpoint; registry license: llama3. Verify the exact format and supported runtime in the card.",
+        [
+          1,
+          11
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/SakanaAI/Llama-3-8B-Instruct-OS-Expert",
+          "registryDate": "2024-06-17",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "sakanaai-llama-3-8b-instruct-db-expert",
+        "Llama-3-8B-Instruct-DB-Expert",
+        "Llama-3 expert models",
+        "SakanaAI/Llama-3-8B-Instruct-DB-Expert",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Publisher-listed text-generation checkpoint; registry license: llama3. Verify the exact format and supported runtime in the card.",
+        [
+          1,
+          12
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/SakanaAI/Llama-3-8B-Instruct-DB-Expert",
+          "registryDate": "2024-06-17",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "sakanaai-evo-ukiyoe-v1",
+        "Evo-Ukiyoe-v1",
+        "Evo",
+        "SakanaAI/Evo-Ukiyoe-v1",
+        [
+          "image"
+        ],
+        "Publisher checkpoint repository",
+        "Publisher-listed text-to-image checkpoint; registry license: apache-2.0. Verify the exact format and supported runtime in the card.",
+        [
+          1,
+          13
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/SakanaAI/Evo-Ukiyoe-v1",
+          "registryDate": "2024-07-11",
+          "publisherTask": "text-to-image",
+          "publisherLibrary": "diffusers"
+        }
+      ],
+      [
+        "sakanaai-evo-nishikie-v1",
+        "Evo-Nishikie-v1",
+        "Evo",
+        "SakanaAI/Evo-Nishikie-v1",
+        [
+          "image"
+        ],
+        "Publisher checkpoint repository",
+        "Publisher-listed image-to-image checkpoint; registry license: apache-2.0. Verify the exact format and supported runtime in the card.",
+        [
+          1,
+          14
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/SakanaAI/Evo-Nishikie-v1",
+          "registryDate": "2024-07-11",
+          "publisherTask": "image-to-image",
+          "publisherLibrary": "diffusers"
+        }
+      ],
+      [
+        "sakanaai-llama-3-evovlm-jp-v2",
+        "Llama-3-EvoVLM-JP-v2",
+        "Evo",
+        "SakanaAI/Llama-3-EvoVLM-JP-v2",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Publisher-listed image-to-text checkpoint; registry license: llama3. Verify the exact format and supported runtime in the card.",
+        [
+          1,
+          15
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/SakanaAI/Llama-3-EvoVLM-JP-v2",
+          "registryDate": "2024-07-29",
+          "publisherTask": "image-to-text",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "sakanaai-llama-3-8b-instruct-coding-expert",
+        "Llama-3-8B-Instruct-Coding-Expert",
+        "Llama-3 expert models",
+        "SakanaAI/Llama-3-8B-Instruct-Coding-Expert",
+        [
+          "text",
+          "code"
+        ],
+        "Publisher checkpoint repository",
+        "Publisher-listed text-generation checkpoint; registry license: llama3. Verify the exact format and supported runtime in the card.",
+        [
+          1,
+          16
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/SakanaAI/Llama-3-8B-Instruct-Coding-Expert",
+          "registryDate": "2024-07-29",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "sakanaai-taid-llm-1-5b",
+        "TAID-LLM-1.5B",
+        "TAID",
+        "SakanaAI/TAID-LLM-1.5B",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Publisher-listed text-generation checkpoint; registry license: apache-2.0. Verify the exact format and supported runtime in the card.",
+        [
+          1,
+          17
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/SakanaAI/TAID-LLM-1.5B",
+          "registryDate": "2024-08-07",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "sakanaai-llama-3-8b-instruct-cycleqd-cs",
+        "Llama-3-8B-Instruct-CycleQD-CS",
+        "Llama-3 expert models",
+        "SakanaAI/Llama-3-8B-Instruct-CycleQD-CS",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Publisher-listed text-generation checkpoint; registry license: llama3. Verify the exact format and supported runtime in the card.",
+        [
+          1,
+          18
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/SakanaAI/Llama-3-8B-Instruct-CycleQD-CS",
+          "registryDate": "2024-08-12",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "sakanaai-taid-vlm-2b",
+        "TAID-VLM-2B",
+        "TAID",
+        "SakanaAI/TAID-VLM-2B",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Publisher-listed visual-question-answering checkpoint; registry license: mit. Verify the exact format and supported runtime in the card.",
+        [
+          1,
+          19
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/SakanaAI/TAID-VLM-2B",
+          "registryDate": "2024-08-14",
+          "publisherTask": "visual-question-answering",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "sakanaai-tinyswallow-1-5b",
+        "TinySwallow-1.5B",
+        "TinySwallow",
+        "SakanaAI/TinySwallow-1.5B",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Publisher-listed text-generation checkpoint; registry license: apache-2.0. Verify the exact format and supported runtime in the card.",
+        [
+          1,
+          20
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/SakanaAI/TinySwallow-1.5B",
+          "registryDate": "2024-12-26",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "sakanaai-tinyswallow-1-5b-instruct",
+        "TinySwallow-1.5B-Instruct",
+        "TinySwallow",
+        "SakanaAI/TinySwallow-1.5B-Instruct",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Publisher-listed text-generation checkpoint; registry license: apache-2.0. Verify the exact format and supported runtime in the card.",
+        [
+          1,
+          21
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/SakanaAI/TinySwallow-1.5B-Instruct",
+          "registryDate": "2025-01-07",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "sakanaai-tinyswallow-1-5b-instruct-q4f32-1-mlc",
+        "TinySwallow-1.5B-Instruct-q4f32_1-MLC",
+        "TinySwallow",
+        "SakanaAI/TinySwallow-1.5B-Instruct-q4f32_1-MLC",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Publisher-listed text-generation checkpoint; registry license: apache-2.0. Verify the exact format and supported runtime in the card.",
+        [
+          1,
+          22
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/SakanaAI/TinySwallow-1.5B-Instruct-q4f32_1-MLC",
+          "registryDate": "2025-01-24",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "sakanaai-tinyswallow-1-5b-instruct-gguf",
+        "TinySwallow-1.5B-Instruct-GGUF",
+        "TinySwallow",
+        "SakanaAI/TinySwallow-1.5B-Instruct-GGUF",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Publisher-listed text-generation checkpoint; registry license: apache-2.0. Verify the exact format and supported runtime in the card.",
+        [
+          1,
+          23
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/SakanaAI/TinySwallow-1.5B-Instruct-GGUF",
+          "registryDate": "2025-01-29",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "sakanaai-llama-3-karamaru-v1",
+        "Llama-3-Karamaru-v1",
+        "Llama-3-Karamaru-v1",
+        "SakanaAI/Llama-3-Karamaru-v1",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Publisher-listed text-generation checkpoint; registry license: llama3. Verify the exact format and supported runtime in the card.",
+        [
+          1,
+          24
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/SakanaAI/Llama-3-Karamaru-v1",
+          "registryDate": "2025-03-19",
+          "publisherTask": "text-generation",
+          "publisherLibrary": "transformers"
+        }
+      ],
+      [
+        "sakanaai-rlt-7b",
+        "RLT-7B",
+        "RLT",
+        "SakanaAI/RLT-7B",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Publisher-listed text-generation checkpoint; registry license: apache-2.0. Verify the exact format and supported runtime in the card.",
+        [
+          1,
+          25
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/SakanaAI/RLT-7B",
+          "registryDate": "2025-06-21",
+          "publisherTask": "text-generation"
+        }
+      ],
+      [
+        "sakanaai-rlt-32b",
+        "RLT-32B",
+        "RLT",
+        "SakanaAI/RLT-32B",
+        [
+          "text"
+        ],
+        "Publisher checkpoint repository",
+        "Publisher-listed text-generation checkpoint; registry license: apache-2.0. Verify the exact format and supported runtime in the card.",
+        [
+          1,
+          26
+        ],
+        "Checkpoint repository",
+        {
+          "status": "research",
+          "surface": "Hugging Face checkpoint registry",
+          "identifiers": [],
+          "recordUrl": "https://huggingface.co/SakanaAI/RLT-32B",
+          "registryDate": "2025-06-22",
+          "publisherTask": "text-generation"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "deepgram",
+    "title": "Deepgram",
+    "organization": "Deepgram",
+    "categories": [
+      "audio"
+    ],
+    "related": [
+      "elevenlabs",
+      "openai"
+    ],
+    "verified": "2026-12-27",
+    "lead": [
+      "Deepgram offers hosted speech recognition, speech synthesis and voice-agent services. Its model documentation describes Nova transcription variants and Flux conversational recognition.",
+      [
+        1,
+        2
+      ]
+    ],
+    "sources": [
+      [
+        "Deepgram",
+        "Model options",
+        "https://developers.deepgram.com/docs/model",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "Deepgram",
+        "Models and languages overview",
+        "https://developers.deepgram.com/docs/models-languages-overview",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "Deepgram",
+        "December 25 English Nova-3 update",
+        "https://developers.deepgram.com/changelog/2026/12/25",
+        "2026-12-25",
+        "2026-12-27"
+      ],
+      [
+        "Deepgram",
+        "December 17 Flux STT version update",
+        "https://developers.deepgram.com/changelog/2026/12/17",
+        "2026-12-17",
+        "2026-12-27"
+      ]
+    ],
+    "background": [
+      "Nova-3 and Nova-2 are separately documented transcription generations. The December 25 update reaches existing English batch requests without changing their identifiers.",
+      [
+        1,
+        3
+      ]
+    ],
+    "technology": [
+      "Nova models provide transcription variants for specific domains. Flux STT uses conversational turn detection and has separate English and multilingual versions.",
+      [
+        1,
+        2,
+        4
+      ]
+    ],
+    "access": [
+      "Use the documented model parameter and language selection in the corresponding speech endpoint. Explicit Flux snapshot identifiers distinguish versions from dynamically resolved aliases.",
+      [
+        1,
+        2
+      ]
+    ],
+    "workflow": [
+      "Choose a short recording you have permission to process, transcribe it, and compare recognized words to a manually prepared reference."
+    ],
+    "prompt": "Transcribe a permitted short recording of a speaker reading a prepared sentence.",
+    "check": "Compare wording, punctuation and numbers with the reference.",
+    "models": [
+      [
+        "deepgram-nova-3",
+        "Nova-3 General",
+        "Nova-3",
+        "nova-3",
+        [
+          "audio"
+        ],
+        "Hosted API",
+        "General-purpose batch and streaming transcription; December 25 English batch update uses the existing alias.",
+        [
+          1,
+          2,
+          3
+        ],
+        "API model",
+        {
+          "status": "available",
+          "surface": "Deepgram speech API",
+          "identifiers": [
+            "nova-3-general"
+          ]
+        }
+      ],
+      [
+        "deepgram-nova-3-medical",
+        "Nova-3 Medical",
+        "Nova-3",
+        "nova-3-medical",
+        [
+          "audio"
+        ],
+        "Hosted API",
+        "Medical vocabulary option. Verify language and mode support.",
+        [
+          1,
+          2,
+          3
+        ],
+        "API model",
+        {
+          "status": "available",
+          "surface": "Deepgram speech API",
+          "identifiers": []
+        }
+      ],
+      [
+        "deepgram-nova-3-pharma",
+        "Nova-3 Pharma",
+        "Nova-3",
+        "nova-3-pharma",
+        [
+          "audio"
+        ],
+        "Hosted API",
+        "Pharmaceutical terminology option; consult documented support before use.",
+        [
+          1,
+          2,
+          3
+        ],
+        "API model",
+        {
+          "status": "available",
+          "surface": "Deepgram speech API",
+          "identifiers": []
+        }
+      ],
+      [
+        "deepgram-nova-2",
+        "Nova-2 general",
+        "Nova-2",
+        "nova-2",
+        [
+          "audio"
+        ],
+        "Hosted API",
+        "Documented Nova-2 transcription option for general audio. Check language availability.",
+        [
+          1,
+          2
+        ],
+        "API model",
+        {
+          "status": "available",
+          "surface": "Deepgram speech API",
+          "identifiers": [
+            "nova-2-general"
+          ]
+        }
+      ],
+      [
+        "deepgram-nova-2-meeting",
+        "Nova-2 meeting",
+        "Nova-2",
+        "nova-2-meeting",
+        [
+          "audio"
+        ],
+        "Hosted API",
+        "Documented Nova-2 transcription option for meeting audio. Check language availability.",
+        [
+          1,
+          2
+        ],
+        "API model",
+        {
+          "status": "available",
+          "surface": "Deepgram speech API",
+          "identifiers": []
+        }
+      ],
+      [
+        "deepgram-nova-2-phonecall",
+        "Nova-2 phonecall",
+        "Nova-2",
+        "nova-2-phonecall",
+        [
+          "audio"
+        ],
+        "Hosted API",
+        "Documented Nova-2 transcription option for low-bandwidth calls. Check language availability.",
+        [
+          1,
+          2
+        ],
+        "API model",
+        {
+          "status": "available",
+          "surface": "Deepgram speech API",
+          "identifiers": []
+        }
+      ],
+      [
+        "deepgram-nova-2-voicemail",
+        "Nova-2 voicemail",
+        "Nova-2",
+        "nova-2-voicemail",
+        [
+          "audio"
+        ],
+        "Hosted API",
+        "Documented Nova-2 transcription option for single-speaker voicemail. Check language availability.",
+        [
+          1,
+          2
+        ],
+        "API model",
+        {
+          "status": "available",
+          "surface": "Deepgram speech API",
+          "identifiers": []
+        }
+      ],
+      [
+        "deepgram-nova-2-finance",
+        "Nova-2 finance",
+        "Nova-2",
+        "nova-2-finance",
+        [
+          "audio"
+        ],
+        "Hosted API",
+        "Documented Nova-2 transcription option for financial vocabulary. Check language availability.",
+        [
+          1,
+          2
+        ],
+        "API model",
+        {
+          "status": "available",
+          "surface": "Deepgram speech API",
+          "identifiers": []
+        }
+      ],
+      [
+        "deepgram-nova-2-conversationalai",
+        "Nova-2 conversationalai",
+        "Nova-2",
+        "nova-2-conversationalai",
+        [
+          "audio"
+        ],
+        "Hosted API",
+        "Documented Nova-2 transcription option for conversational speech. Check language availability.",
+        [
+          1,
+          2
+        ],
+        "API model",
+        {
+          "status": "available",
+          "surface": "Deepgram speech API",
+          "identifiers": []
+        }
+      ],
+      [
+        "deepgram-nova-2-video",
+        "Nova-2 video",
+        "Nova-2",
+        "nova-2-video",
+        [
+          "audio"
+        ],
+        "Hosted API",
+        "Documented Nova-2 transcription option for video audio. Check language availability.",
+        [
+          1,
+          2
+        ],
+        "API model",
+        {
+          "status": "available",
+          "surface": "Deepgram speech API",
+          "identifiers": []
+        }
+      ],
+      [
+        "deepgram-nova-2-medical",
+        "Nova-2 medical",
+        "Nova-2",
+        "nova-2-medical",
+        [
+          "audio"
+        ],
+        "Hosted API",
+        "Documented Nova-2 transcription option for medical vocabulary. Check language availability.",
+        [
+          1,
+          2
+        ],
+        "API model",
+        {
+          "status": "available",
+          "surface": "Deepgram speech API",
+          "identifiers": []
+        }
+      ],
+      [
+        "deepgram-nova-2-drivethru",
+        "Nova-2 drivethru",
+        "Nova-2",
+        "nova-2-drivethru",
+        [
+          "audio"
+        ],
+        "Hosted API",
+        "Documented Nova-2 transcription option for drive-through audio. Check language availability.",
+        [
+          1,
+          2
+        ],
+        "API model",
+        {
+          "status": "available",
+          "surface": "Deepgram speech API",
+          "identifiers": []
+        }
+      ],
+      [
+        "deepgram-nova-2-automotive",
+        "Nova-2 automotive",
+        "Nova-2",
+        "nova-2-automotive",
+        [
+          "audio"
+        ],
+        "Hosted API",
+        "Documented Nova-2 transcription option for automotive audio. Check language availability.",
+        [
+          1,
+          2
+        ],
+        "API model",
+        {
+          "status": "available",
+          "surface": "Deepgram speech API",
+          "identifiers": []
+        }
+      ],
+      [
+        "deepgram-nova-2-atc",
+        "Nova-2 atc",
+        "Nova-2",
+        "nova-2-atc",
+        [
+          "audio"
+        ],
+        "Hosted API",
+        "Documented Nova-2 transcription option for air-traffic-control audio. Check language availability.",
+        [
+          1,
+          2
+        ],
+        "API model",
+        {
+          "status": "available",
+          "surface": "Deepgram speech API",
+          "identifiers": []
+        }
+      ],
+      [
+        "deepgram-flux-general-en-v1-0",
+        "Flux STT English v1.0",
+        "Flux STT",
+        "flux-general-en-v1.0",
+        [
+          "audio"
+        ],
+        "Hosted API",
+        "Version-pinned conversational speech recognition with turn detection. English language support.",
+        [
+          1,
+          2,
+          4
+        ],
+        "API model",
+        {
+          "status": "available",
+          "surface": "Deepgram streaming speech API",
+          "identifiers": []
+        }
+      ],
+      [
+        "deepgram-flux-general-en-v1-5",
+        "Flux STT English v1.5",
+        "Flux STT",
+        "flux-general-en-v1.5",
+        [
+          "audio"
+        ],
+        "Hosted API",
+        "Version-pinned conversational speech recognition with turn detection. English language support.",
+        [
+          1,
+          2,
+          4
+        ],
+        "API model",
+        {
+          "status": "available",
+          "surface": "Deepgram streaming speech API",
+          "identifiers": []
+        }
+      ],
+      [
+        "deepgram-flux-general-multi-v1-0",
+        "Flux STT Multilingual v1.0",
+        "Flux STT",
+        "flux-general-multi-v1.0",
+        [
+          "audio"
+        ],
+        "Hosted API",
+        "Version-pinned conversational speech recognition with turn detection. 10 documented languages.",
+        [
+          1,
+          2,
+          4
+        ],
+        "API model",
+        {
+          "status": "available",
+          "surface": "Deepgram streaming speech API",
+          "identifiers": []
+        }
+      ],
+      [
+        "deepgram-flux-general-multi-v1-5",
+        "Flux STT Multilingual v1.5",
+        "Flux STT",
+        "flux-general-multi-v1.5",
+        [
+          "audio"
+        ],
+        "Hosted API",
+        "Version-pinned conversational speech recognition with turn detection. 55 documented languages.",
+        [
+          1,
+          2,
+          4
+        ],
+        "API model",
+        {
+          "status": "available",
+          "surface": "Deepgram streaming speech API",
+          "identifiers": []
+        }
+      ]
+    ]
+  },
 ];

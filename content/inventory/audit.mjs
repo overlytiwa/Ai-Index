@@ -136,5 +136,7 @@ const rows = [
     "Audit LLM-jp-4.1, 4, 3.1, 3, 2 and 1 model collections and earlier specialized releases."
   ]
 ,
+["sakana-ai","Reviewed selected public model checkpoints with explicit registry tasks",["https://huggingface.co/SakanaAI/models","https://huggingface.co/SakanaAI/longtail-tts"],"Review remaining research artifacts with absent or misleading task labels, model-specific licenses and historical repositories."],
+["deepgram","Reviewed Nova-3, Nova-2 and four versioned Flux STT entries",["https://developers.deepgram.com/docs/model","https://developers.deepgram.com/docs/models-languages-overview"],"Audit earlier Nova, Enhanced, Base, Whisper Cloud, Flux TTS voices, Aura and the separate LLM catalog; verify lifecycle and versioned endpoints."],
 ];
 export const audits = Object.fromEntries(rows.map(([id,scope,urls,gap]) => [id,{scope,urls,gap}]));

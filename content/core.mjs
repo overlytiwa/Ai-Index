@@ -88,13 +88,16 @@ export const core = [
   ],
 },
 {
-  id: 'alibaba', title: 'Alibaba Cloud and Qwen', organization: 'Alibaba', categories: ['text','code','video'], related: ['deepseek','google','runway'],
+  id: 'alibaba', title: 'Alibaba Cloud and Qwen', organization: 'Alibaba', categories: ['text','code','video','audio'], related: ['deepseek','google','runway'],
   lead: ['Qwen3 is a language model family from the Qwen team at Alibaba Cloud. Wan2.2 is a video model release in the separate Wan family. Both publish documentation alongside checkpoint links.', [1,2,3]],
   sources: [
     ['Alibaba Group','Alibaba introduces Qwen3','https://www.alibabagroup.com/en-US/document-1853940226976645120'],
     ['Qwen team','Qwen3 repository','https://github.com/QwenLM/Qwen3'],
     ['Wan team','Wan2.2 repository and released checkpoints','https://github.com/Wan-Video/Wan2.2'],
     ['Qwen team','Qwen3-8B model card','https://huggingface.co/Qwen/Qwen3-8B'],
+    ["Alibaba Cloud","HappyShrimp 2.0 model specification","https://help.aliyun.com/zh/model-studio/happyshrimp-2-0","2026-12-25","2026-12-27"],
+    ["Alibaba Cloud","Music generation API reference","https://help.aliyun.cn/en/model-studio/happyshrimp-music-generation-api-reference","2026-12-26","2026-12-27"],
+    ["Alibaba Cloud","Model releases and updates","https://help.aliyun.com/en/model-studio/newly-released-models","2026-12-25","2026-12-27"],
   ],
   background: ['Alibaba Group announced Qwen3, which the repository attributes to the Qwen team at Alibaba Cloud. The Qwen repository links to Qwen Chat, while the Wan project repository describes video workflows.', [1,2,3]],
   technology: ['Qwen3 includes dense and mixture-of-experts checkpoints. Qwen3-8B is a dense checkpoint whose model card documents switching between thinking and non-thinking modes. The Wan2.2 repository lists text-to-video and image-to-video checkpoints.', [2,3,4]],
@@ -103,6 +106,7 @@ export const core = [
   prompt: 'Qwen3 task: From these five supplied policy excerpts, identify which excerpt answers each question. Return the excerpt ID and a short supporting quote. Use “no matching excerpt” when evidence is absent.',
   check: 'Verify that the quoted text occurs in the named excerpt and compare the selected IDs against a small answer key.',
   models: [
+    ["happyshrimp-2-0","HappyShrimp 2.0","HappyShrimp","happyshrimp-2.0",["audio"],"Hosted API (Beijing region)","Music generation and editing model listed December 25; text or authorized reference audio; 10 seconds to 10 minutes; MP3 and WAV.",[5,6,7],"API model",{"status":"available","surface":"Alibaba Cloud Model Studio China (Beijing)","identifiers":[]}],
     ['qwen3-8b','Qwen3-8B','Qwen3','Qwen/Qwen3-8B',['text','code'],'Downloadable weights · Apache 2.0','A dense Qwen3 checkpoint. The card documents its chat template and thinking controls.',[4]],
     ['wan2-2-i2v-a14b','Wan2.2-I2V-A14B','Wan','Wan2.2-I2V-A14B',['video'],'Downloadable weights','Image-to-video checkpoint in the Wan2.2 release. The project documents hardware and inference options.',[3]],
     ['wan2-2-t2v-a14b','Wan2.2-T2V-A14B','Wan','Wan2.2-T2V-A14B',['video'],'Downloadable weights','Text-to-video checkpoint in the Wan2.2 release, listed separately from its image-conditioned counterpart.',[3]],

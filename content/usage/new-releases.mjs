@@ -179,9 +179,289 @@ export const newReleaseWorkflows = {
     },
     "check": "Listen for the requested duration, planned sounds, and absence of unwanted clipping or speech.",
     "limits": "Text-to-audio generation is not audio-input editing or voice cloning; availability varies by rollout and plan. No public API at announcement."
+  },
+  "agent35": {
+    "title": "Serve Agent-Venus-35BA3B and check tool requests",
+    "sources": [
+      [
+        "inclusionAI",
+        "35BA3B model card",
+        "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B",
+        null,
+        "2026-12-27"
+      ]
+    ],
+    "input": "Short text or an authorized image; optionally a simulated tool declaration.",
+    "output": "Text or structured tool requests.",
+    "prerequisites": "Compatible vLLM and sufficient GPU memory; the publisher shows 1 GPU(s). Review repository code and license before use.",
+    "steps": [
+      [
+        "Select the checkpoint",
+        "Load the exact repository and compatible vLLM release. Review the model license, including the 125B checkpoint’s Qwen Community License conditions."
+      ],
+      [
+        "Start locally",
+        "Use the published parser and tensor-parallel settings. Keep the server bound to loopback and adjust model context to capacity."
+      ],
+      [
+        "Inspect tool requests",
+        "Confirm the model ID from the local models endpoint. Test a known answer and then a harmless simulated tool before allowing actions."
+      ]
+    ],
+    "example": {
+      "label": "Documented example",
+      "code": true,
+      "text": "vllm serve inclusionAI/Agent-Venus-35BA3B --host 127.0.0.1 --port 8000 --trust-remote-code --tensor-parallel-size 1 --max-model-len 262144 --enable-prefix-caching --enable-auto-tool-choice --tool-call-parser qwen4 --reasoning-parser qwen4\ncurl -fsS http://127.0.0.1:8000/v1/models"
+    },
+    "check": "Check model ID, response correctness and tool arguments against the requested scope.",
+    "limits": "Provider-documented procedure, not a local GPU test. Model-level safety is not a guarantee; avoid unauthorized tool actions."
+  },
+  "agent125": {
+    "title": "Serve Agent-Venus-125BA6B and check tool requests",
+    "sources": [
+      [
+        "inclusionAI",
+        "125BA6B model card",
+        "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B",
+        null,
+        "2026-12-27"
+      ]
+    ],
+    "input": "Short text or an authorized image; optionally a simulated tool declaration.",
+    "output": "Text or structured tool requests.",
+    "prerequisites": "Compatible vLLM and sufficient GPU memory; the publisher shows 4 GPU(s). Review repository code and license before use.",
+    "steps": [
+      [
+        "Select the checkpoint",
+        "Load the exact repository and compatible vLLM release. Review the model license, including the 125B checkpoint’s Qwen Community License conditions."
+      ],
+      [
+        "Start locally",
+        "Use the published parser and tensor-parallel settings. Keep the server bound to loopback and adjust model context to capacity."
+      ],
+      [
+        "Inspect tool requests",
+        "Confirm the model ID from the local models endpoint. Test a known answer and then a harmless simulated tool before allowing actions."
+      ]
+    ],
+    "example": {
+      "label": "Documented example",
+      "code": true,
+      "text": "vllm serve inclusionAI/Agent-Venus-125BA6B --host 127.0.0.1 --port 8000 --enable-expert-parallel --tensor-parallel-size 4 --max-model-len 262144 --enable-prefix-caching --enable-auto-tool-choice --tool-call-parser qwen3_coder --reasoning-parser qwen3\ncurl -fsS http://127.0.0.1:8000/v1/models"
+    },
+    "check": "Check model ID, response correctness and tool arguments against the requested scope.",
+    "limits": "Provider-documented procedure, not a local GPU test. Model-level safety is not a guarantee; avoid unauthorized tool actions."
+  },
+  "live": {
+    "title": "Test LLM-jp-Live-v1 with a recorded Japanese utterance",
+    "sources": [
+      [
+        "LLM-jp",
+        "Live inference repository",
+        "https://github.com/llm-jp/llm-jp-live-v1",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "LLM-jp",
+        "Model card",
+        "https://huggingface.co/llm-jp/llm-jp-live-v1",
+        null,
+        "2026-12-27"
+      ]
+    ],
+    "input": "A short original or authorized Japanese speech recording.",
+    "output": "Stereo WAV with user and system channels, plus text transcript.",
+    "prerequisites": "Linux, Python 3.12, NVIDIA GPU with at least 24 GB VRAM; 23 GB free disk for first-run downloads. Apache 2.0 with third-party attribution.",
+    "steps": [
+      [
+        "Prepare runtime",
+        "Clone and inspect the inference repository, then install in a dedicated Python environment. The code downloads the frozen dependencies on first use."
+      ],
+      [
+        "Try offline speech",
+        "Prepare user.wav with a question with a known answer, then run the documented offline command."
+      ],
+      [
+        "Optional live test",
+        "Run the documented local server and open localhost:8998, granting microphone permission only when ready. Use headphones to prevent echo."
+      ]
+    ],
+    "example": {
+      "label": "Documented example",
+      "code": true,
+      "text": "git clone https://github.com/llm-jp/llm-jp-live-v1.git\ncd llm-jp-live-v1\npip install -e .\npython -m llmjp_live.offline --hf-repo llm-jp/llm-jp-live-v1 --input user.wav --output out.wav"
+    },
+    "check": "Listen to the system channel and compare out.txt with the expected answer. Check turn-taking separately.",
+    "limits": "Prototype can mishear names and numbers or make inaccurate claims. Not compatible with moshi.server; context resets after about 12 minutes. Not executed here."
+  },
+  "eagle": {
+    "title": "Run LLM-jp-4.2 speculative decoding with EAGLE3",
+    "sources": [
+      [
+        "LLM-jp",
+        "EAGLE3 drafter card",
+        "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking-eagle3",
+        null,
+        "2026-12-27"
+      ]
+    ],
+    "input": "Identical short prompts to the target model with and without its drafter.",
+    "output": "Text from the target, plus decoding throughput measurements.",
+    "prerequisites": "vLLM compatible with the target architecture and EAGLE3; sufficient GPU memory. Publisher tests used vLLM 0.34.0 on H200.",
+    "steps": [
+      [
+        "Load the target",
+        "Serve llm-jp-4.2-8b-thinking, not the drafter by itself."
+      ],
+      [
+        "Configure drafter",
+        "Use the card’s speculative configuration of three draft tokens. Keep inputs, sampling and serving settings fixed."
+      ],
+      [
+        "Measure throughput",
+        "Repeat the same prompt set without speculative decoding and compare output tokens per second and output correctness."
+      ]
+    ],
+    "example": {
+      "label": "Documented example",
+      "code": true,
+      "text": "vllm serve llm-jp/llm-jp-4.2-8b-thinking --host 127.0.0.1 --speculative-config '{\"method\":\"eagle3\",\"model\":\"llm-jp/llm-jp-4.2-8b-thinking-eagle3\",\"num_speculative_tokens\":3}'"
+    },
+    "check": "Check target model output and compare throughput against the baseline.",
+    "limits": "Reported speedups vary by batch size and sampling; not a standalone assistant or a local test."
+  },
+  "longtail": {
+    "title": "Evaluate LongTail-TTS on Japanese text",
+    "sources": [
+      [
+        "Sakana AI",
+        "LongTail-TTS model card",
+        "https://huggingface.co/SakanaAI/longtail-tts",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "Sakana AI",
+        "Evaluation and inference repository",
+        "https://github.com/SakanaAI/longtail-tts",
+        null,
+        "2026-12-27"
+      ]
+    ],
+    "input": "Original Japanese written sentence with a known reading.",
+    "output": "24 kHz mono WAV.",
+    "prerequisites": "Linux, Python 3.12, NVIDIA GPU, uv; non-commercial model-weight license. Review voice asset and license conditions.",
+    "steps": [
+      [
+        "Install reviewed code",
+        "Clone the documented inference repository and set up its pinned local dependencies."
+      ],
+      [
+        "Create a reading fixture",
+        "Choose a short Japanese sentence containing a word whose pronunciation you can check. No reference audio is needed."
+      ],
+      [
+        "Run inference",
+        "Run the local module with the fixture and an output filename. Compare the intended reading with the recorded speech."
+      ]
+    ],
+    "example": {
+      "label": "Documented example",
+      "code": true,
+      "text": "git clone https://github.com/SakanaAI/longtail-tts.git\ncd longtail-tts\nuv sync --frozen --extra local\nsource .venv/bin/activate\npython -m longtail_tts.inference --text '明日は良い天気です。' --output sample.wav"
+    },
+    "check": "Verify pronunciation, intelligibility and sample rate.",
+    "limits": "One built-in voice, research use only under the weight license; separate MIT code license does not grant commercial weight or audio rights. Not executed here."
+  },
+  "tiny": {
+    "title": "Run TinySwallow-1.5B-Instruct with Transformers",
+    "sources": [
+      [
+        "Sakana AI",
+        "TinySwallow instruction checkpoint card",
+        "https://huggingface.co/SakanaAI/TinySwallow-1.5B-Instruct",
+        null,
+        "2026-12-27"
+      ]
+    ],
+    "input": "A short Japanese instruction.",
+    "output": "New text tokens generated after the input.",
+    "prerequisites": "Python, PyTorch and Transformers; CPU or compatible GPU with adequate memory.",
+    "steps": [
+      [
+        "Load model and tokenizer",
+        "Use the exact Instruct checkpoint, not the base, MLC or GGUF variants."
+      ],
+      [
+        "Build messages",
+        "Use the tokenizer chat template with its assistant generation prompt."
+      ],
+      [
+        "Check generated text",
+        "Decode only the new tokens and compare the answer against the source question."
+      ]
+    ],
+    "example": {
+      "label": "Documented example",
+      "code": true,
+      "text": "from transformers import AutoModelForCausalLM, AutoTokenizer\nname='SakanaAI/TinySwallow-1.5B-Instruct'\ntok=AutoTokenizer.from_pretrained(name)\nmodel=AutoModelForCausalLM.from_pretrained(name)\nx=tok.apply_chat_template([{'role':'user','content':'日本の首都は？'}],add_generation_prompt=True,return_tensors='pt')\ny=model.generate(x,max_new_tokens=128)\nprint(tok.decode(y[0][x.shape[1]:],skip_special_tokens=True))"
+    },
+    "check": "Check that the answer identifies Tokyo, then test a second known question.",
+    "limits": "Small model may make errors; not a runtime benchmark or test executed here."
+  },
+  "nova": {
+    "title": "Transcribe an audio file using the documented Nova model option",
+    "sources": [
+      [
+        "Deepgram",
+        "Model options and curl example",
+        "https://developers.deepgram.com/docs/model",
+        null,
+        "2026-12-27"
+      ],
+      [
+        "Deepgram",
+        "Models and languages overview",
+        "https://developers.deepgram.com/docs/models-languages-overview",
+        null,
+        "2026-12-27"
+      ]
+    ],
+    "input": "A short authorized audio recording in a language and domain supported by the selected model.",
+    "output": "JSON containing recognized speech and associated information.",
+    "prerequisites": "A Deepgram account and API key; verify price, the chosen language/model option, and permission to submit audio.",
+    "steps": [
+      [
+        "Choose the variant",
+        "Match the exact model identifier on this page to its documented domain and language. For specialized options, use a recording representative of that domain."
+      ],
+      [
+        "Prepare a fixture",
+        "Record or select permitted speech with a known transcript. Set the API key as an environment variable, never in client-side code."
+      ],
+      [
+        "Submit and inspect",
+        "Send the audio file to the documented pre-recorded transcription endpoint. Compare returned transcript against the fixture."
+      ]
+    ],
+    "example": {
+      "label": "Documented example",
+      "code": true,
+      "text": "curl -X POST 'https://api.deepgram.com/v1/listen?model=@model&language=en' -H \"Authorization: Token $DEEPGRAM_API_KEY\" -H 'Content-Type: audio/wav' --data-binary @sample.wav"
+    },
+    "check": "Inspect returned transcript and word confidence; compare errors, especially names and numbers, with the known reference.",
+    "limits": "The example uses English; consult exact language and feature matrix for other languages and variants. Hosted use may incur charges; not executed here."
   }
 };
 export const newReleaseRules = [
+  ["agent35",m=>m.id==="inclusionai-agent-venus-35ba3b"],
+  ["agent125",m=>m.id==="inclusionai-agent-venus-125ba6b"],
+  ["live",m=>m.id==="llm-jp-llm-jp-live-v1"],
+  ["eagle",m=>m.id==="llm-jp-llm-jp-4-2-8b-thinking-eagle3"],
+  ["longtail",m=>m.id==="sakanaai-longtail-tts"],
+  ["tiny",m=>m.id==="sakanaai-tinyswallow-1-5b-instruct"],
+  ["nova",m=>m.provider.id==="deepgram" && /^nova-[23](?:-|$)/.test(m.identifier)],
   ["ling33",m=>m.id==="inclusionai-ling-3-3-flash"],
   ["sageAgent",m=>m.id==="internlm-sage-ncp-preview-9b-agent"],
   ["llmjpThink",m=>m.id==="llm-jp-llm-jp-4-2-8b-thinking"],

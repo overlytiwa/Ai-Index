@@ -9,13 +9,98 @@ export const newsCategories = [
 
 export const newsItems = [
   {
+    "id": "vercel-auto-routing-2026-12-26",
+    "title": "Vercel opens AI Gateway automatic model routing beta",
+    "category": "industry",
+    "publishedDate": "2026-12-26",
+    "publishedTime": null,
+    "timezone": null,
+    "checkedAt": "2026-12-27T08:00:15Z",
+    "summary": [
+      [
+        "Vercel launched public beta access to a text-request router on December 26. The alias vercel/auto uses a separate decision model to classify difficulty into four tiers and selects an eligible model using capability and estimated cost.",
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        "The gateway accounts for cached context, keeps tool responses with their existing model and reports routing decisions in response metadata. Standard model token charges still apply, including the decision call when used; there is no separate routing surcharge. Bring-your-own-key access is not supported in this beta.",
+        [
+          1,
+          2
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Vercel",
+        "Auto Routing release announcement",
+        "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+        "2026-12-26",
+        "2026-12-27"
+      ],
+      [
+        "Vercel",
+        "Auto Routing documentation",
+        "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing",
+        null,
+        "2026-12-27"
+      ]
+    ],
+    "related": [
+      [
+        "/categories/text/",
+        "Text and reasoning"
+      ]
+    ]
+  },
+  {
+    "id": "china-ai-content-labeling-drafts-2026-12-25",
+    "title": "Chinese standards committee consults on four AI content-labeling guides",
+    "category": "industry",
+    "publishedDate": "2026-12-25",
+    "publishedTime": null,
+    "timezone": null,
+    "checkedAt": "2026-12-27T08:00:15Z",
+    "summary": [
+      [
+        "China’s national cybersecurity standards committee published four draft practice guides for public comment on December 25. The drafts concern labeling AI-generated content in device assistants, interactive chat and office assistance, plus evaluation methods for AI-generated content detection.",
+        [
+          1
+        ]
+      ],
+      [
+        "The committee describes these as implementation guidance under existing labeling requirements and GB 45438-2025. They are consultation drafts rather than newly adopted mandatory standards. The notice gives an apparently inconsistent feedback-deadline year, so a reliable closing date is not reproduced here.",
+        [
+          1
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "TC260",
+        "Invitation for public comments on four cybersecurity practice guides (Chinese)",
+        "https://www.tc260.org.cn/tc260/tzgg/202612/04ae3d2f4f764f3db3b5380b6ddd810f.shtml",
+        "2026-12-25",
+        "2026-12-27"
+      ]
+    ],
+    "related": [
+      [
+        "/categories/moderation/",
+        "Moderation and safety classification"
+      ]
+    ]
+  },
+  {
     "id": "alibaba-happyshrimp20-2026-12-25",
     "title": "Alibaba Cloud releases HappyShrimp 2.0 music model",
     "category": "models",
     "publishedDate": "2026-12-25",
     "publishedTime": null,
     "timezone": null,
-    "checkedAt": "2026-12-26T21:02:45Z",
+    "checkedAt": "2026-12-27T08:00:15Z",
     "summary": [
       [
         "Alibaba Cloud listed HappyShrimp 2.0 on December 25. The model can create original songs and instrumental tracks from text, work with authorized audio references, and edit selected parts of existing audio. Its documented output range is 10 seconds to 10 minutes, with MP3 and WAV files at 44.1 kHz.",
@@ -64,6 +149,10 @@ export const newsItems = [
       [
         "/categories/audio/",
         "Audio"
+      ],
+      [
+        "/models/happyshrimp-2-0/",
+        "HappyShrimp 2.0"
       ]
     ]
   },
@@ -121,7 +210,7 @@ export const newsItems = [
     "publishedDate": "2026-12-25",
     "publishedTime": null,
     "timezone": null,
-    "checkedAt": "2026-12-26T21:02:45Z",
+    "checkedAt": "2026-12-27T08:00:15Z",
     "summary": [
       [
         "Deepgram announced an update to the English-only Nova-3 batch speech-recognition model on December 25. It covers the language codes en, en-US, en-GB and en-IN; existing API requests automatically use the revised model. Self-hosted deployments can request the updated files from Deepgram.",
@@ -157,6 +246,14 @@ export const newsItems = [
       [
         "/categories/audio/",
         "Audio"
+      ],
+      [
+        "/providers/deepgram/",
+        "Deepgram"
+      ],
+      [
+        "/models/deepgram-nova-3/",
+        "Nova-3 General"
       ]
     ]
   },
@@ -194,7 +291,7 @@ export const newsItems = [
     "publishedDate": "2026-12-25",
     "publishedTime": null,
     "timezone": null,
-    "checkedAt": "2026-12-26T17:03:08Z",
+    "checkedAt": "2026-12-27T08:00:15Z",
     "summary": [
       [
         "The Agent-Venus team announced a computer-use skill on December 25, including checks for desktop tools and a macOS demonstration. The two downloadable multimodal mixture-of-experts checkpoints, Agent-Venus-125BA6B and Agent-Venus-35BA3B, were listed on December 22 and updated on December 25, according to publisher registry metadata.",
@@ -212,10 +309,11 @@ export const newsItems = [
         ]
       ],
       [
-        "The 35BA3B repository lists Apache 2.0; the 125BA6B registry uses the 'other' license label, so its terms must be checked separately.",
+        "The 35BA3B repository lists Apache 2.0. The 125BA6B repository license file specifies Qwen Community License 1.0, which includes conditions for large commercial users and certain hosted-model and AI work-assistant businesses. Check the actual terms before deployment.",
         [
           3,
-          4
+          4,
+          6
         ]
       ]
     ],
@@ -254,12 +352,27 @@ export const newsItems = [
         "https://arxiv.org/abs/2612.39625",
         "2026-12-23",
         "2026-12-26"
+      ],
+      [
+        "inclusionAI",
+        "Agent-Venus-125BA6B Qwen Community License 1.0",
+        "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B/blob/main/LICENSE",
+        null,
+        "2026-12-27"
       ]
     ],
     "related": [
       [
         "/providers/inclusion-ai/",
         "inclusionAI"
+      ],
+      [
+        "/models/inclusionai-agent-venus-35ba3b/",
+        "Agent-Venus-35BA3B"
+      ],
+      [
+        "/models/inclusionai-agent-venus-125ba6b/",
+        "Agent-Venus-125BA6B"
       ]
     ]
   },
@@ -270,7 +383,7 @@ export const newsItems = [
     "publishedDate": "2026-12-25",
     "publishedTime": null,
     "timezone": null,
-    "checkedAt": "2026-12-26T12:04:07Z",
+    "checkedAt": "2026-12-27T08:00:15Z",
     "summary": [
       [
         "Japan’s National Institute of Informatics announced LLM-jp-Live on December 25 under Apache 2.0. Based on LLM-jp-4 8B Instruct, it is designed to listen and generate spoken replies concurrently, including handling interruptions and conversational timing.",
@@ -310,6 +423,10 @@ export const newsItems = [
       [
         "/categories/audio/",
         "Audio"
+      ],
+      [
+        "/models/llm-jp-llm-jp-live-v1/",
+        "LLM-jp-Live-v1"
       ]
     ]
   },
@@ -320,7 +437,7 @@ export const newsItems = [
     "publishedDate": "2026-12-25",
     "publishedTime": null,
     "timezone": null,
-    "checkedAt": "2026-12-26T12:04:07Z",
+    "checkedAt": "2026-12-27T08:00:15Z",
     "summary": [
       [
         "Japan's NEDO selected Sakana AI for a physical-AI research project scheduled for fiscal years 2026–2028. The company plans to develop agent-oriented language and world models from pretraining, using AI-assisted experimentation and progressively larger models. This is a research program, not a released model.",
@@ -371,6 +488,10 @@ export const newsItems = [
       [
         "/categories/scientific/",
         "Scientific modeling and simulation"
+      ],
+      [
+        "/providers/sakana-ai/",
+        "Sakana AI"
       ]
     ]
   },
