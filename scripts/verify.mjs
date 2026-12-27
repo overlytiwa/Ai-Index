@@ -8,6 +8,8 @@ import { categories, terms } from '../content/catalog.mjs';
 import { tutorials } from '../content/tutorials.mjs';
 import { newsCategories, newsItems } from '../content/news.mjs';
 
+import { benchmarks } from '../content/benchmarks/index.mjs';
+
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 async function walk(path) {
   const entries = await readdir(path,{withFileTypes:true});
@@ -65,6 +67,7 @@ for(const p of providers) for (const model of p.models) {
   const markup=html.get(path);
   assert.ok(markup?.includes('id="pricing"') && markup.includes('data-access=') && markup.includes('License / terms'),path+' missing access details');
   assert.ok(markup.includes('<dt>Limits</dt>'),path+' missing limits');
+  assert.ok(markup.includes('id="benchmarks"'),path+' missing benchmarks');
 }
 for(const type of ['open','free','limited','paid','unknown','retired']) {
   assert.ok(html.get('/models/pricing/'+type+'/index.html'),type+' access directory missing');
@@ -94,7 +97,11 @@ for (const id of ['tencent-hy4-1-flash','tencent-hy4-1-flash-int4','hunyuan3d-di
 assert.equal(audit.audits.reduce((sum,row)=>sum+row.entryCount,0),countModels);
 assert.ok(audit.audits.every(row=>row.sourceUrls?.length && row.outstanding));
 const entries = JSON.parse(await readFile(join(dist,'search-index.json'),'utf8'));
-assert.equal(entries.length,providers.length+countModels+categories.length+tutorials.length+terms.length+8+newsCategories.length+newsItems.length);
+assert.equal(entries.length,providers.length+countModels+categories.length+tutorials.length+terms.length+8+newsCategories.length+newsItems.length+1+benchmarks.length);
+assert.equal(audit.benchmarkCoverage.views,benchmarks.length);
+for(const b of benchmarks) assert.ok(html.has('/benchmarks/'+b.id+'/index.html'));
+for(const c of categories) { assert.ok(html.get('/benchmarks/index.html').includes('id="'+c.id+'"')); assert.ok(html.get('/categories/'+c.id+'/index.html').includes('id="benchmarks"')); }
+assert.match(html.get('/models/gpt-6-3-astra/index.html'),/Text Arena/);
 for(const entry of entries) {
   const [path,fragment] = entry.path.split('#');
   const target = html.get(path+'index.html');

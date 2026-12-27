@@ -110,6 +110,12 @@ export const revisions = [
     detail: 'Added per-surface cost labels, publisher-declared checkpoint licenses, hosted pricing references, free-plan allowances and pricing browse pages. Unverified or retired access is identified explicitly; local compute costs remain separate.',
     links: [['/models/', 'Browse models by pricing'], ['/coverage/', 'Coverage audit']],
   },
+  {
+    date: '2026-12-27',
+    title: 'Public benchmark comparisons',
+    detail: 'Added category benchmark directories and source-reported numerical evaluations, with tested configurations and evidence labels. Missing matches and reference-only benchmarks are identified explicitly.',
+    links: [['/benchmarks/', 'Browse benchmarks'], ['/coverage/', 'Coverage audit']],
+  },
 ];
 
 export const glossarySources = [

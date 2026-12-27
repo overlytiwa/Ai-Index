@@ -9,6 +9,8 @@ import { tutorials } from '../content/tutorials.mjs';
 import { newsCategories, newsItems } from '../content/news.mjs';
 import { accessLabels, accessFor, accessCounts, pricingChecked } from '../content/access/index.mjs';
 
+import { benchmarks } from '../content/benchmarks/index.mjs';
+
 const site = 'AI Index';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dist = join(root, 'dist');
@@ -20,7 +22,7 @@ const lifecycleLabels = {
   available:'Available', deprecated:'Deprecated', retired:'Retired',
   research:'Research release', unknown:'Status unverified',
 };
-const nav = [['/','Overview'],['/categories/','Categories'],['/providers/','Providers'],['/models/','Models'],['/coverage/','Coverage'],
+const nav = [['/','Overview'],['/categories/','Categories'],['/providers/','Providers'],['/models/','Models'],['/benchmarks/','Benchmarks'],['/coverage/','Coverage'],
   ['/tutorials/','Tutorials'],['/news/','AI News'],['/glossary/','Glossary'],['/changes/','Changes'],['/editorial/','Editorial policy']];
 const searchIndex = [];
 const sortTitle = (a,b) => a.title.localeCompare(b.title, 'en');
@@ -50,6 +52,48 @@ function table(headers, rows, label) {
     <thead><tr>${headers.map(h => `<th scope="col">${escape(h)}</th>`).join('')}</tr></thead>
     <tbody>${rows.map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody>
   </table></div>`;
+}
+
+
+const modelById = new Map(models.map(m=>[m.id,m]));
+const benchByCategory = new Map(categories.map(c=>[c.id,benchmarks.filter(b=>b.categories.includes(c.id)).sort(sortTitle)]));
+const benchByModel = new Map();
+for(const b of benchmarks) for(const row of b.rows) if(row[1] && modelById.has(row[1])) {
+  const entries=benchByModel.get(row[1]) ?? [];
+  entries.push({b,row}); benchByModel.set(row[1],entries);
+}
+const benchmarkStats = {
+  views:benchmarks.length, withResults:benchmarks.filter(b=>b.rows.length).length,
+  records:benchmarks.reduce((n,b)=>n+b.rows.length,0), matchedModels:benchByModel.size,
+  checked:'2026-12-27',
+};
+const benchmarkLink = b => link('/benchmarks/'+b.id+'/',b.title);
+const metricDirection = b => b.lower===true ? 'Lower is better' : b.lower===false ? 'Higher is better' : 'See evaluation method';
+const scoreText = value => typeof value==='number' ? String(value) : String(value ?? 'Not reported');
+const benchDirectory = subset => table(['Benchmark','Metric','Rows'],subset.map(b=>[
+  benchmarkLink(b),escape(b.metric),b.rows.length ? escape(b.rows.length) : 'Reference only'
+]),'Public benchmarks');
+const categoryBenchLinks = m => comma(m.categoryIds.map(id=>link('/benchmarks/#'+id,groups[id].title)));
+const formatScore = (b,row) => '<strong>'+escape(scoreText(row[2]))+'</strong> <span class="meta">'+escape(b.metric)+'</span>';
+const benchEvidence = (b,row) => [escape(row[6] ?? b.kind),row[7]?escape(row[7]):'',link(row[5] ?? b.source,'Source')].filter(Boolean).join(' · ');
+const benchConfig = row => escape(row[0])+(row[4] ? '<br><small>'+escape(row[4])+'</small>':'');
+function modelBenchmarks(m) {
+  const entries = benchByModel.get(m.id) ?? [];
+  const details = entries.length ? table(['Benchmark','Result','Tested configuration','Evidence'],entries.map(({b,row})=>[
+    benchmarkLink(b),formatScore(b,row),benchConfig(row),benchEvidence(b,row)
+  ]),'Published results for '+m.title) : para('No published result has been matched to this entry yet. That does not mean the model has a score of zero or has never been tested.');
+  return '<p class="meta">Results are source-reported, not tests performed by AI Index. A named release may have different settings or agent harnesses; check the tested configuration. Scores across different benchmarks are not directly comparable.</p>'+
+    details + '<p><strong>Compare within these categories:</strong> '+categoryBenchLinks(m) + '.</p>';
+}
+function benchmarkRows(b) {
+  const hasRank=b.rows.some(r=>r[3]!=null), hasBounds=b.rows.some(r=>r[8]!=null), hasCount=b.rows.some(r=>r[9]!=null);
+  const heads=[...(hasRank?['Rank']:[]),'Tested model / system','Score',...(hasBounds?['Confidence interval']:[]),...(hasCount?['Votes / sessions']:[]),'Evidence'];
+  const rows=b.rows.map(row=>[
+    ...(hasRank?[escape(row[3] ?? '—')]:[]),
+    (row[1] && modelById.has(row[1]) ? link('/models/'+row[1]+'/',row[0]) : escape(row[0]))+(row[4]?'<br><small>'+escape(row[4])+'</small>':''),
+    escape(scoreText(row[2])),...(hasBounds?[row[8]?escape(row[8].join('–')):'—']:[]),...(hasCount?[escape(row[9] ?? '—')]:[]),benchEvidence(b,row)
+  ]);
+  return rows.length ? table(heads,rows,b.title+' results') : para('No numerical results imported for this benchmark. Follow its source for the evaluation specification or current results.');
 }
 
 function renderUsage(model, cite) {
@@ -145,7 +189,11 @@ function validate() {
       throw new Error('Invalid or duplicate content IDs');
     }
   }
-  unique(categories); unique(providers); unique(models); unique(tutorials); unique(newsCategories); unique(newsItems);
+  unique(categories); unique(providers); unique(models); unique(tutorials); unique(newsCategories); unique(newsItems); unique(benchmarks);
+  for(const b of benchmarks) {
+    if(!b.categories.length || b.categories.some(c=>!groups[c]) || !b.metric || !b.source.startsWith('https://')) throw new Error('Invalid benchmark '+b.id);
+    for(const r of b.rows) if(r[1] && !modelById.has(r[1])) throw new Error('Unknown benchmark model '+r[1]);
+  }
   const newsCategoryIds = new Set(newsCategories.map(item => item.id));
   const knownRoutes = new Set([
     '/', '/categories/', '/providers/', '/models/', '/coverage/', '/tutorials/', '/news/', '/glossary/', '/changes/', '/editorial/',
@@ -295,6 +343,7 @@ await page('/coverage/',{
   body:`<p class="lead">The audit tracks public sources, published entries and open catalog gaps. Undisclosed models, private checkpoints and inaccessible records cannot be independently verified.</p>
     <p>Counts include named releases, checkpoint repositories and other labeled entry types. Alternate names and snapshots attached to an entry are searchable and counted separately from entries.</p>
     <p>${link('/coverage-data.json','Download the coverage audit as JSON')}</p><p><strong>Pricing and license coverage.</strong> ${models.length} model pages have access records. Counts overlap for multiple access methods.</p>${priceBrowse()}${pricingLegend}
+    <p><strong>Benchmark coverage.</strong> ${benchmarkStats.matchedModels} model entries have matched source results. ${link('/benchmarks/','Browse benchmark comparisons and references')}.</p>
     ${[...providers].sort(sortTitle).map(p=>{
       const scope = audits[p.id];
       const subset = models.filter(m=>m.provider.id===p.id);
@@ -340,6 +389,27 @@ for(const item of newsItems) {
       ${section('related','Related encyclopedia entries',`<p>${comma(item.related.map(([path,title])=>link(path,title)))}</p><p>${link('/news/','Return to the chronological archive')}</p>`)}${f.references()}`,
   },{kind:'AI News',keywords:[item.category,...item.related.map(([,title])=>title)].join(' '),body:item.summary.map(([text])=>text).join(' ')});
 }
+await page('/benchmarks/',{
+  title:'Benchmarks',rootPath:'/benchmarks/',description:'Public AI model benchmark results and evaluation references by category.',
+  sections:categories.map(c=>[c.id,c.title]),
+  body:`<p class="lead">Compare public evaluations by task and category. Each table retains its source, evaluation method and reported scale.</p>
+    <p class="meta">${benchmarkStats.views} benchmark views · ${benchmarkStats.records.toLocaleString('en')} result records · ${benchmarkStats.matchedModels} catalog entries with linked results · Checked ${date(benchmarkStats.checked)}</p>
+    <p class="guidance">Scores reflect particular tests, submissions, model configurations or human preferences. Do not compare scores from unrelated tests or treat missing results as zero. Reference-only entries link to public methods without claiming numerical coverage.</p>
+    ${categories.map(c=>section(c.id,c.title, '<p>'+categoryLink(c.id)+'</p>'+benchDirectory(benchByCategory.get(c.id)))).join('')}`,
+},{kind:'Benchmark directory'});
+for(const b of benchmarks) {
+  await page('/benchmarks/'+b.id+'/',{
+    title:b.title,rootPath:'/benchmarks/',description:b.scope,
+    crumb:link('/benchmarks/','Benchmarks')+'<span>/</span>'+escape(b.title),
+    sections:[['method','Evaluation method'],['results','Results'],['references','Sources']],
+    body:`<p class="lead">${escape(b.scope)}</p>
+      <p class="meta">${escape(b.kind)} · Checked ${date(b.checked)}${b.snapshot?' · Source snapshot '+escape(b.snapshot):''}</p>
+      ${section('method','Evaluation method',`<div class="factbox"><dl><dt>Categories</dt><dd>${comma(b.categories.map(categoryLink))}</dd><dt>Metric</dt><dd>${escape(b.metric)}</dd><dt>Direction</dt><dd>${metricDirection(b)}</dd><dt>Primary source</dt><dd>${link(b.source,'Open benchmark source')}</dd><dt>Imported results</dt><dd>${b.rows.length}</dd></dl></div>`)}
+      ${section('results','Published results','<p class="meta">Names and configurations are retained from the source. Links connect identifiable catalog releases; unlinked systems remain visible. No ranking is added when the source does not publish one.</p>'+benchmarkRows(b))}
+      ${section('references','Sources','<ol class="refs">'+[...new Set([b.source,...b.sources])].map(url=>'<li>'+link(url,url)+'</li>').join('')+'</ol>')}`,
+  },{kind:'Benchmark',keywords:[b.metric,...b.categories.map(id=>groups[id].title)].join(' ')});
+}
+
 for(const c of categories) {
   const ps = providers.filter(p => p.categories.includes(c.id));
   const ms = models.filter(m => m.categoryIds.includes(c.id));
@@ -347,7 +417,7 @@ for(const c of categories) {
   await page('/categories/' + c.id + '/',{
     title:c.title,rootPath:'/categories/',description:c.description,
     crumb:link('/categories/','Categories') + '<span>/</span>' + escape(c.title),
-    sections:[['providers','Providers'],['models','Catalog entries'],...(ts.length ? [['tutorials','Tutorials']] : [])],
+    sections:[['providers','Providers'],['models','Catalog entries'],['benchmarks','Benchmarks'],...(ts.length ? [['tutorials','Tutorials']] : [])],
 
     body:`<p class="lead">${escape(c.description)}</p>
       <p><strong>How to start.</strong> ${escape(evaluation[c.id][0])}</p>
@@ -355,6 +425,7 @@ for(const c of categories) {
       <p class="guidance"><strong>Evaluation guidance.</strong> ${escape(c.guidance)}</p>
       ${section('providers','Providers',table(['Provider','Categories'],providerRows(ps),'Category providers'))}
       ${section('models','Catalog entries',ms.length ? modelTable(ms) : para('See the linked provider articles for documented products and access.'))}
+       ${section('benchmarks','Benchmarks',benchDirectory(benchByCategory.get(c.id)))}
       ${ts.length ? section('tutorials','Tutorials',list(tutorialRows(ts))) : ''}`,
   },{kind:'Category', keywords:ps.map(p => p.title).join(' ') + ' ' + ms.map(m => m.title).join(' ')});
 }
@@ -406,7 +477,7 @@ for(const m of models) {
   await page('/models/' + m.id + '/',{
     title:m.title,rootPath:'/models/',description:m.description,
     crumb:link('/models/','Models') + '<span>/</span>' + escape(m.title),
-    sections:[['details','Model details'],['pricing','Pricing and limits'],['how-to-use','How to use'],['related','See also'],['references','References']],
+    sections:[['details','Model details'],['pricing','Pricing and limits'],['how-to-use','How to use'],['benchmarks','Benchmarks'],['related','See also'],['references','References']],
     body:`<p class="lead">${escape(m.description)}${f.cite(modelSources.map((_,i)=>i+1))}</p>${timeNote(m.provider.verified)}
       ${section('details','Model details',`<div class="factbox"><dl><dt>Provider</dt><dd>${providerLink(m.provider.id)}</dd>
         <dt>Entry type</dt><dd>${escape(m.kind)}</dd><dt>Model family</dt><dd>${escape(m.family)}</dd><dt>Identifier</dt><dd><code>${escape(m.identifier)}</code></dd>
@@ -421,6 +492,7 @@ for(const m of models) {
       ${section('pricing','Pricing and limits',`<p class="meta">Last checked ${date(pricingChecked)}. Each row refers to its named access method, not other providers or deployments.</p>
         ${m.pricing.map((r,i)=>`<div class="pricing-record" data-access="${escape(r.type)}"><h3>${escape(r.surface)} ${priceBadge(r.type)}</h3><dl><dt>Cost</dt><dd>${escape(r.price)}${f.cite(pricingRefs[i])}</dd><dt>Limits</dt><dd>${escape(r.limits)}</dd><dt>License / terms</dt><dd>${escape(r.license)}</dd></dl></div>`).join('')}`)}
       ${section('how-to-use','How to use',renderUsage(m,f.cite(usageRefs)))}
+      ${section('benchmarks','Benchmarks',modelBenchmarks(m))}
       ${section('related','See also',`<p>${link('/providers/' + m.provider.id + '/#workflow','Provider workflow and example')}${siblings.length ? ' · ' + comma(siblings.map(modelLink)) : ''}</p>`)}
       ${f.references()}`,
   },{kind:m.kind, identifiers:[m.identifier,...identifiers], keywords:[m.family,m.identifier,...identifiers,lifecycleLabels[status],grades[m.usage.grade],...m.pricing.map(r=>accessLabels[r.type]),m.provider.title,...m.categoryIds.map(id=>groups[id].title)].join(' ')});
@@ -480,6 +552,7 @@ await writeFile(join(dist,'coverage-data.json'),JSON.stringify({
   checked:verified, providers:providers.length, entries:models.length, categories:categories.length,
   statuses:statusCounts(models), kindCounts:countByKind(models), audits:coverageRows,
   tutorialCoverage:gradeCounts(models),
+  benchmarkCoverage:benchmarkStats,
   accessCoverage:{checked:pricingChecked,models:models.length,labels:accessCounts(models),unverified:models.filter(m=>m.pricing.some(r=>r.type==='unknown')).map(m=>m.id)},
   articleAudit:{
     providers:providers.map(p=>({id:p.id, scope:'Cited profile and worked editorial example',
