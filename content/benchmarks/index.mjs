@@ -1,3 +1,5 @@
+import {providers} from '../providers.mjs';
+import {reconcileBenchmarkModels} from '../inventory/benchmark-gap.mjs';
 import b0 from './arena-1-part-1.mjs';
 import b1 from './arena-1-part-2.mjs';
 import b2 from './arena-1-part-3.mjs';
@@ -34,4 +36,4 @@ import b32 from './open-llm-part-3.mjs';
 import b33 from './open-llm-part-4.mjs';
 import b34 from './special.mjs';
 import b35 from './swe.mjs';
-export const benchmarks = [...b0,...b1,...b2,...b3,...b4,...b5,...b6,...b7,...b8,...b9,...b10,...b11,...b12,...b13,...b14,...b15,...b16,...b17,...b18,...b19,...b20,...b21,...b22,...b23,...b24,...b25,...b26,...b27,...b28,...b29,...b30,...b31,...b32,...b33,...b34,...b35];
+export const benchmarks = reconcileBenchmarkModels([...b0,...b1,...b2,...b3,...b4,...b5,...b6,...b7,...b8,...b9,...b10,...b11,...b12,...b13,...b14,...b15,...b16,...b17,...b18,...b19,...b20,...b21,...b22,...b23,...b24,...b25,...b26,...b27,...b28,...b29,...b30,...b31,...b32,...b33,...b34,...b35],providers);

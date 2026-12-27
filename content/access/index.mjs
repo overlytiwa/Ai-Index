@@ -193,6 +193,7 @@ function extraSurfaces(m) {
   return [];
 }
 export function accessFor(m) {
+  if(m.lifecycle.benchmarkGap) return [row('unknown',m.lifecycle.surface,'Current price and quota not verified.','Check the exact publisher release and current documentation; no historical rate or allowance is assumed.','Not verified',m.refs.map(i=>m.provider.sources[i-1]))];
   const rows=[];
   const local=localOverride(m)||checkpoint(m);
   if(local) rows.push(local);

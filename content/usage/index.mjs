@@ -119,6 +119,7 @@ function missingGuide(model) {
 }
 
 export function usageFor(model) {
+  if(model.lifecycle.benchmarkGap) return missingGuide(model);
   const key = rules.find(([,matches])=>matches(model))?.[0];
   if (key) {
     const recipe = recipes[key];

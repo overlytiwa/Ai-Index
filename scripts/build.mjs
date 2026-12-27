@@ -1,6 +1,7 @@
 import { copyFile, mkdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { categories, glossarySources, revisions, terms, verified } from '../content/catalog.mjs';
 import { providers } from '../content/providers.mjs';
 import { audits } from '../content/inventory/audit.mjs';
@@ -62,9 +63,19 @@ for(const b of benchmarks) for(const row of b.rows) if(row[1] && modelById.has(r
   const entries=benchByModel.get(row[1]) ?? [];
   entries.push({b,row}); benchByModel.set(row[1],entries);
 }
+// Every unmatched source label gets a separate, searchable evidence page, not a fabricated release.
+const observedSystems = new Map();
+const observedPath = name => '/benchmarks/systems/'+(slug(name).slice(0,85).replace(/-$/,'') || 'system')+'-'+createHash('sha256').update(name).digest('hex').slice(0,12)+'/';
+for(const b of benchmarks) for(const row of b.rows) if(!row[1]) {
+  const system=observedSystems.get(row[0]) ?? {title:row[0],path:observedPath(row[0]),entries:[],categoryIds:new Set()};
+  system.entries.push({b,row}); b.categories.forEach(id=>system.categoryIds.add(id));
+  observedSystems.set(row[0],system);
+}
+const observedList=[...observedSystems.values()].sort(sortTitle);
 const benchmarkStats = {
   views:benchmarks.length, withResults:benchmarks.filter(b=>b.rows.length).length,
   records:benchmarks.reduce((n,b)=>n+b.rows.length,0), matchedModels:benchByModel.size,
+  observedSystems:observedSystems.size, unmatchedRows:observedList.reduce((n,x)=>n+x.entries.length,0),
   checked:'2026-12-27',
 };
 const benchmarkLink = b => link('/benchmarks/'+b.id+'/',b.title);
@@ -90,7 +101,7 @@ function benchmarkRows(b) {
   const heads=[...(hasRank?['Rank']:[]),'Tested model / system','Score',...(hasBounds?['Confidence interval']:[]),...(hasCount?['Votes / sessions']:[]),'Evidence'];
   const rows=b.rows.map(row=>[
     ...(hasRank?[escape(row[3] ?? '—')]:[]),
-    (row[1] && modelById.has(row[1]) ? link('/models/'+row[1]+'/',row[0]) : escape(row[0]))+(row[4]?'<br><small>'+escape(row[4])+'</small>':''),
+    (row[1] && modelById.has(row[1]) ? link('/models/'+row[1]+'/',row[0]) : link(observedPath(row[0]),row[0])+' <span class="meta">(benchmark-listed)</span>')+(row[4]?'<br><small>'+escape(row[4])+'</small>':''),
     escape(scoreText(row[2])),...(hasBounds?[row[8]?escape(row[8].join('–')):'—']:[]),...(hasCount?[escape(row[9] ?? '—')]:[]),benchEvidence(b,row)
   ]);
   return rows.length ? table(heads,rows,b.title+' results') : para('No numerical results imported for this benchmark. Follow its source for the evaluation specification or current results.');
@@ -143,6 +154,16 @@ function layout({ title, description, rootPath, body, crumb, sections = [], side
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escape(description)}">
   <meta name="robots" content="noindex, nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AI Index">
+  <meta property="og:title" content="${escape(title === site ? site : title + ' | ' + site)}">
+  <meta property="og:description" content="${escape(description)}">
+  <meta property="og:url" content="https://ai-index-ti.sleekabbey34.chatgpt.site${escape(path)}">
+  <meta property="og:image" content="https://ai-index-ti.sleekabbey34.chatgpt.site/og-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Index — An encyclopedia of artificial intelligence.">
+  <meta name="twitter:card" content="summary_large_image">
   <title>${escape(title === site ? site : title + ' | ' + site)}</title>
   <link rel="stylesheet" href="/style.css">
   ${search ? '<script src="/search.js" defer></script>' : ''}
@@ -150,7 +171,7 @@ function layout({ title, description, rootPath, body, crumb, sections = [], side
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
-    <div class="mastrow wrap"><a class="wordmark" href="/">${site}</a>
+    <div class="mastrow wrap"><a class="wordmark" href="/"><img src="/wordmark.webp" width="900" height="300" alt="AI Index" fetchpriority="high"></a>
       <form class="search-form" action="/search/" method="get" role="search">
         <label class="sr-only" for="search-input">Search the encyclopedia</label>
         <input id="search-input" name="q" type="search" maxlength="180" placeholder="Search AI Index" required>
@@ -233,6 +254,8 @@ await rm(dist,{recursive:true,force:true});
 await mkdir(dist,{recursive:true});
 await copyFile(join(root,'src/style.css'),join(dist,'style.css'));
 await copyFile(join(root,'src/search.js'),join(dist,'search.js'));
+await copyFile(join(root,'src/wordmark.webp'),join(dist,'wordmark.webp'));
+await copyFile(join(root,'src/og-banner.jpg'),join(dist,'og-banner.jpg'));
 
 const categoryGrid = `<ul class="category-grid">${categories.map(c =>
   `<li>${categoryLink(c.id)}${para(c.description)}</li>`).join('')}</ul>`;
@@ -314,6 +337,7 @@ await page('/providers/',{
 await page('/models/',{
   title:'Model catalog',rootPath:'/models/',description:'Browse selected AI model releases and checkpoints.',
   body:`<p class="lead">This catalog records selected releases, checkpoints and trainable estimators. The lifecycle status applies to the source surface noted on each record. For example, retirement from a hosted API does not imply removal of downloadable weights.</p>
+  <p><strong>Benchmark-listed systems.</strong> ${link('/benchmarks/systems/','Browse names awaiting a confirmed catalog match')}. These separate records represent published tests, not necessarily individually released models.</p>
   <p><strong>Browse by pricing.</strong></p>${priceBrowse()}${pricingLegend}
   <p><strong>Browse by lifecycle.</strong> ${lifecycleLinks()}</p>
   <p>${link('/coverage/','See the provider coverage audit')} for checked sources and remaining gaps.</p>
@@ -395,8 +419,29 @@ await page('/benchmarks/',{
   body:`<p class="lead">Compare public evaluations by task and category. Each table retains its source, evaluation method and reported scale.</p>
     <p class="meta">${benchmarkStats.views} benchmark views · ${benchmarkStats.records.toLocaleString('en')} result records · ${benchmarkStats.matchedModels} catalog entries with linked results · Checked ${date(benchmarkStats.checked)}</p>
     <p class="guidance">Scores reflect particular tests, submissions, model configurations or human preferences. Do not compare scores from unrelated tests or treat missing results as zero. Reference-only entries link to public methods without claiming numerical coverage.</p>
+    <p>${link('/benchmarks/systems/','Browse '+benchmarkStats.observedSystems+' benchmark-listed systems awaiting a catalog match')}. Some labels describe checkpoints, experimental systems or agent configurations; they are not counted as verified releases.</p>
     ${categories.map(c=>section(c.id,c.title, '<p>'+categoryLink(c.id)+'</p>'+benchDirectory(benchByCategory.get(c.id)))).join('')}`,
 },{kind:'Benchmark directory'});
+await page('/benchmarks/systems/',{
+  title:'Benchmark-listed systems',rootPath:'/benchmarks/',description:'Source-reported tested systems without a confirmed match in the model catalog.',
+  crumb:link('/benchmarks/','Benchmarks'),
+  sections:categories.map(c=>[c.id,c.title]),
+  body:`<p class="lead">These names appear in published benchmark results but have not been matched to a confirmed model catalog entry. A label can refer to a model, checkpoint, preview, agent, or test configuration. The original label and score are preserved; a listing is not proof of release or access.</p>
+    <p class="meta">${observedList.length.toLocaleString('en')} distinct tested labels · ${benchmarkStats.unmatchedRows.toLocaleString('en')} result records</p>
+    ${categories.map(c=>section(c.id,c.title,table(['Source-reported name','Results'],observedList.filter(x=>x.categoryIds.has(c.id)).map(x=>[link(x.path,x.title),escape(x.entries.filter(e=>e.b.categories.includes(c.id)).length)]),'Benchmark-listed systems in '+c.title))).join('')}`,
+},{kind:'Benchmark directory'});
+for(const system of observedList) {
+  const evidenceSources=[...new Set(system.entries.map(({b,row})=>row[5] ?? b.source))];
+  await page(system.path,{
+    title:system.title,rootPath:'/benchmarks/',description:'Benchmark-listed name awaiting a confirmed model catalog match.',
+    crumb:link('/benchmarks/','Benchmarks')+'<span>/</span>'+link('/benchmarks/systems/','Benchmark-listed systems'),
+    sections:[['details','Evidence status'],['results','Published results'],['references','Sources']],
+    body:`<p class="lead">This exact name appears in public evaluation records. A separate model release, official identifier or access surface has not been confirmed.</p>
+      ${section('details','Evidence status',`<div class="factbox"><dl><dt>Source label</dt><dd>${escape(system.title)}</dd><dt>Catalog status</dt><dd>Benchmark-listed; model identity or release unverified</dd><dt>Test categories</dt><dd>${comma([...system.categoryIds].map(categoryLink))}</dd><dt>Pricing / access</dt><dd>Not verified</dd></dl></div><p>Matching labels across results do not prove identical weights, versions, providers or agent harnesses. Read each source and tested configuration separately.</p>`)}
+      ${section('results','Published results',table(['Benchmark','Score','Tested configuration','Evidence'],system.entries.map(({b,row})=>[benchmarkLink(b),formatScore(b,row),benchConfig(row),benchEvidence(b,row)]),'Published results for '+system.title))}
+      ${section('references','Sources','<ol class="refs">'+evidenceSources.map(url=>'<li>'+link(url,url)+'</li>').join('')+'</ol>')}`,
+  },{kind:'Benchmark-listed system',keywords:[...system.categoryIds].map(id=>groups[id].title).join(' ')});
+}
 for(const b of benchmarks) {
   await page('/benchmarks/'+b.id+'/',{
     title:b.title,rootPath:'/benchmarks/',description:b.scope,
@@ -405,7 +450,7 @@ for(const b of benchmarks) {
     body:`<p class="lead">${escape(b.scope)}</p>
       <p class="meta">${escape(b.kind)} · Checked ${date(b.checked)}${b.snapshot?' · Source snapshot '+escape(b.snapshot):''}</p>
       ${section('method','Evaluation method',`<div class="factbox"><dl><dt>Categories</dt><dd>${comma(b.categories.map(categoryLink))}</dd><dt>Metric</dt><dd>${escape(b.metric)}</dd><dt>Direction</dt><dd>${metricDirection(b)}</dd><dt>Primary source</dt><dd>${link(b.source,'Open benchmark source')}</dd><dt>Imported results</dt><dd>${b.rows.length}</dd></dl></div>`)}
-      ${section('results','Published results','<p class="meta">Names and configurations are retained from the source. Links connect identifiable catalog releases; unlinked systems remain visible. No ranking is added when the source does not publish one.</p>'+benchmarkRows(b))}
+      ${section('results','Published results','<p class="meta">Names and configurations are retained from the source. Links open either an identifiable catalog release or a separate benchmark-evidence record for names awaiting a catalog match. No ranking is added when the source does not publish one.</p>'+benchmarkRows(b))}
       ${section('references','Sources','<ol class="refs">'+[...new Set([b.source,...b.sources])].map(url=>'<li>'+link(url,url)+'</li>').join('')+'</ol>')}`,
   },{kind:'Benchmark',keywords:[b.metric,...b.categories.map(id=>groups[id].title)].join(' ')});
 }

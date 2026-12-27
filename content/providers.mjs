@@ -1,3 +1,4 @@
+import { addBenchmarkGap, benchmarkProviders } from './inventory/benchmark-gap.mjs';
 import { newProviders } from './inventory/new-providers.mjs';
 import { addInventory } from './inventory/index.mjs';
 import { core } from './core.mjs';
@@ -8,4 +9,4 @@ import { expandedMedia } from './expanded-media.mjs';
 
 import { expandedSpecialists } from './expanded-specialists.mjs';
 
-export const providers = [...core, ...media, ...specialists, ...expandedModels, ...expandedMedia, ...expandedSpecialists, ...newProviders].map(addInventory);
+export const providers = [...core, ...media, ...specialists, ...expandedModels, ...expandedMedia, ...expandedSpecialists, ...newProviders].map(addInventory).map(addBenchmarkGap).concat(benchmarkProviders);

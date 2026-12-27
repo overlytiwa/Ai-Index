@@ -28,6 +28,8 @@ for(const [page,markup] of html) {
   assert.equal(ids.length,new Set(ids).size,page + ' contains duplicate IDs');
   assert.match(markup,/<html lang="en">/);
   assert.match(markup,/name="viewport"/);
+  assert.ok(markup.includes('src="/wordmark.webp"') && markup.includes('alt="AI Index"'),page+' missing masthead logo');
+  assert.ok(markup.includes('og-banner.jpg'),page+' missing OG banner metadata');
   for(const [,href] of markup.matchAll(/\shref="([^"]+)"/g)) {
     if(!href.startsWith('/') && !href.startsWith('#')) continue;
     const [pathname, fragment] = href.split('#');
@@ -36,6 +38,7 @@ for(const [page,markup] of html) {
     else assert.ok(all.includes(join(dist,file)),`${page}: missing target ${href}`);
   }
 }
+assert.ok(all.includes(join(dist,'wordmark.webp')) && all.includes(join(dist,'og-banner.jpg')));
 const countModels = providers.reduce((sum,p)=>sum+p.models.length,0);
 assert.ok(html.get('/index.html').includes(`${providers.length} provider articles`));
 assert.match(html.get('/categories/video/index.html'),/Runway/);
@@ -97,11 +100,22 @@ for (const id of ['tencent-hy4-1-flash','tencent-hy4-1-flash-int4','hunyuan3d-di
 assert.equal(audit.audits.reduce((sum,row)=>sum+row.entryCount,0),countModels);
 assert.ok(audit.audits.every(row=>row.sourceUrls?.length && row.outstanding));
 const entries = JSON.parse(await readFile(join(dist,'search-index.json'),'utf8'));
-assert.equal(entries.length,providers.length+countModels+categories.length+tutorials.length+terms.length+8+newsCategories.length+newsItems.length+1+benchmarks.length);
+assert.equal(entries.length,providers.length+countModels+categories.length+tutorials.length+terms.length+8+newsCategories.length+newsItems.length+1+benchmarks.length+1+audit.benchmarkCoverage.observedSystems);
 assert.equal(audit.benchmarkCoverage.views,benchmarks.length);
+assert.equal(audit.benchmarkCoverage.observedSystems,new Set(benchmarks.flatMap(b=>b.rows.filter(row=>!row[1]).map(row=>row[0]))).size);
+assert.ok(html.has('/benchmarks/systems/index.html'));
+assert.equal([...html.keys()].filter(path=>/^\/benchmarks\/systems\/[^/]+\/index.html$/.test(path)).length,audit.benchmarkCoverage.observedSystems);
 for(const b of benchmarks) assert.ok(html.has('/benchmarks/'+b.id+'/index.html'));
 for(const c of categories) { assert.ok(html.get('/benchmarks/index.html').includes('id="'+c.id+'"')); assert.ok(html.get('/categories/'+c.id+'/index.html').includes('id="benchmarks"')); }
 assert.match(html.get('/models/gpt-6-3-astra/index.html'),/Text Arena/);
+for (const id of ['gemini-4-argon','muse-spark-1-3','mimo-v2-6-pro','moonshotai-kimi-k3-2-flash','gpt-5-5-instant']) {
+  assert.ok(html.has('/models/'+id+'/index.html'),id+' missing after benchmark reconciliation');
+  assert.match(html.get('/models/'+id+'/index.html'),/Text Arena/);
+}
+assert.ok(html.has('/providers/xiaomi/index.html'));
+assert.match(html.get('/benchmarks/arena-text/index.html'),/href="\/models\/gemini-4-argon\/"/);
+assert.match(html.get('/benchmarks/arena-text/index.html'),/href="\/benchmarks\/systems\//);
+
 for(const entry of entries) {
   const [path,fragment] = entry.path.split('#');
   const target = html.get(path+'index.html');

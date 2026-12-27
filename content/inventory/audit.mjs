@@ -1,3 +1,4 @@
+import {benchmarkProviderAudits} from './benchmark-gap.mjs';
 const rows = [
   ['openai','OpenAI API model index and dated API deprecations',
     ['https://developers.openai.com/api/docs/models/all','https://developers.openai.com/api/docs/deprecations'],
@@ -139,4 +140,4 @@ const rows = [
 ["sakana-ai","Reviewed selected public model checkpoints with explicit registry tasks",["https://huggingface.co/SakanaAI/models","https://huggingface.co/SakanaAI/longtail-tts"],"Review remaining research artifacts with absent or misleading task labels, model-specific licenses and historical repositories."],
 ["deepgram","Reviewed Nova-3, Nova-2 and four versioned Flux STT entries",["https://developers.deepgram.com/docs/model","https://developers.deepgram.com/docs/models-languages-overview"],"Audit earlier Nova, Enhanced, Base, Whisper Cloud, Flux TTS voices, Aura and the separate LLM catalog; verify lifecycle and versioned endpoints."],
 ];
-export const audits = Object.fromEntries(rows.map(([id,scope,urls,gap]) => [id,{scope,urls,gap}]));
+export const audits = {...Object.fromEntries(rows.map(([id,scope,urls,gap]) => [id,{scope,urls,gap}])),...benchmarkProviderAudits};

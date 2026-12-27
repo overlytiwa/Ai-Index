@@ -116,6 +116,12 @@ export const revisions = [
     detail: 'Added category benchmark directories and source-reported numerical evaluations, with tested configurations and evidence labels. Missing matches and reference-only benchmarks are identified explicitly.',
     links: [['/benchmarks/', 'Browse benchmarks'], ['/coverage/', 'Coverage audit']],
   },
+  {
+    date: '2026-12-27',
+    title: 'Benchmark catalog reconciliation and masthead',
+    detail: 'Added publisher-documented releases and provider profiles identified by the benchmark audit, reconciled source-tested aliases, and created evidence pages for remaining benchmark-listed labels without counting them as verified releases. Applied the AI Index wordmark and social preview artwork.',
+    links: [['/benchmarks/systems/', 'Benchmark-listed systems'], ['/models/', 'Model catalog']],
+  },
 ];
 
 export const glossarySources = [
