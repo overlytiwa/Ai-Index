@@ -1,9 +1,7 @@
 # AI Index
 
-AI Index is a continuously updated public encyclopedia of AI models, providers,
-research, news, and practical tutorials, backed by verified sources.
-
-Live site: https://ai-index-ti.sleekabbey34.chatgpt.site
+AI Index is a public ChatGPT Site. Its source repository is attached to Site
+`appgprj_6b2d64786054819181daa143e8f94762` on branch `main`.
 
 ## Build and checks
 
@@ -25,11 +23,37 @@ ISO calendar dates. For an unknown publication date and a distinct check
 date, use `null` for the fourth field. Records can supply their own
 `verified` date. Keep the shared date as the first edition fallback.
 
-## Editorial updates
+## Daily check
 
-1. Check primary sources and compare the existing provider/model articles.
-2. Edit records, update citations and verification dates, and add a dated revision.
-3. Run `npm run check`. Deploy the verified static `dist/` directory using your hosting provider.
+1. Retrieve the existing Site and its source through Sites. Confirm the
+   project ID, public audience, and currently deployed version. Acquire
+   a fresh source credential through Sites. Pass it only to the Sites source
+   helper on input. Open the existing revision in a clean checkout.
+2. Check cited provider model catalogs, release notes, model cards and API
+   changes. Prioritize additions, retirements, access changes and licensing
+   changes. Compare dated notices with the current entry. Report coverage
+   gaps or inaccessible sources as such.
+3. For verified material changes, edit the affected record, add or update the
+   supporting source, set its verification date, and add one entry in
+   `revisions` with the date, concrete summary and affected article paths.
+   A no-change review needs no source commit or deployment. Report the
+   check, the sources reviewed, and any coverage limits.
+4. Run `npm run check`. Package the validated checkout with the Sites
+   source helper and push using its fresh Site credential. Verify the
+   remote head matches the packaged SHA. Save and deploy the public Sites
+   version with that commit and archive. Record the returned
+   version and live URL, and verify the changed article and revision entry.
+5. If a push or deployment outcome is uncertain, confirm the remote SHA
+   and Site version before retrying. If source access or deployment is
+   unavailable, report the proposed changes with their sources and the
+   failed step.
+
+The runtime is intentionally static, so changes use the same versioned
+review and publication path as the first release. There is no hosted
+content write endpoint. A task needs access to the Sites tools and an
+attached executor that can use the existing source workflow for each
+publication. Release monitoring and reporting can run independently of
+publication.
 
 ## AI News updates
 
@@ -50,9 +74,75 @@ established reporting for independently reported industry developments.
 Summaries must distinguish a company statement from independently verified
 results and a proposal from an enacted policy. Cite every substantive claim,
 link to existing encyclopedia entries, then run `npm run check` and publish
-the verified static output. AI News is searchable,
+through the existing versioned source workflow below. AI News is searchable,
 has chronological and per-category archives, and is independent of the
 encyclopedia's revision log.
+
+## Exact publication procedure for another operator
+
+Use the existing owner-authorized Sites connection. The Site must remain
+public by owner authorization. For hosting use project ID
+`appgprj_6b2d64786054819181daa143e8f94762` and branch `main`.
+No files, credentials or Git configuration from a previous task are required.
+
+1. Call Sites `get_site` with that project ID. Record the owner-only policy,
+   current URL, and version. If you are retrying, also retrieve the last
+   deployment and saved-version metadata to see what reached the destination.
+2. On an attached executor, select a fresh empty checkout directory.
+   Locate the Sites plugin's installed `scripts/site-workflow.mjs` by reading
+   the Sites skill and using its executor installation path. On the managed
+   executor that built this edition, it was installed below
+   `/home/agent/.codex/plugins/cache/openai-curated-remote/sites/`.
+   Run the following from the empty directory with an interactive TTY:
+
+   ```sh
+   node <sites-plugin-root>/scripts/site-workflow.mjs --project-id appgprj_6b2d64786054819181daa143e8f94762
+   ```
+
+   When it says it is ready for hidden input, call Sites
+   `create_source_repository_write_credential` and pass one newline-terminated
+   JSON object with the returned credential as the value of `credential`.
+   Keep the credential inside the tool orchestration. Verify the returned
+   project ID, full commit SHA, and checkout path. Use the returned
+   `checkout_path` for all following commands.
+3. Make and inspect the verified editorial change. Add a dated revision with
+   affected paths and a supporting source on the article. Run
+   `npm run check` and review `git diff`. The rendered release
+   is the built content under `dist`.
+4. From that checkout, run the same interactive command again. Obtain a
+   fresh credential when the helper is ready. Pass its exact value as
+   `credential`, the full opening result as `source`, a fresh absolute archive
+   path **outside the checkout** as `archivePath`, and
+   `[["npm","run","check"]]` as `commands`. The helper builds, commits,
+   pushes and verifies the remote branch before returning the checked
+   `commit_sha` and `archive` path. The archive and that SHA are a matched pair.
+5. Call Sites `save_site_version` and then `deploy_site_version` with the verified project ID,
+   SHA and archive. Poll `get_deployment_status` when pending. Record the
+   version ID and URL after success. Call `get_site_version` for that version
+   ID and confirm `source.commit_sha` matches. Call `get_site` again to
+   confirm the live version, URL and owner-only access.
+6. For hosted content readback, run the following interactively:
+
+   ```sh
+   python3 scripts/verify-live.py --origin https://ai-index-ti.sleekabbey34.chatgpt.site \
+     --expect /changes/ 'Title of the just-published revision' \
+     --expect /providers/example/ 'Exact verified text from the amended article'
+   ```
+
+   Replace the two example expectations with the concrete path and distinctive
+   text for the actual edit. Obtain service access from a fresh Sites
+   `get_site` call. On the script's hidden input, supply newline-terminated
+   JSON with the `siwc_bypass_bearer_token` value. The script sends it only
+   to the existing Site and refuses redirects. If a task lacks the service
+   credential, record that live content readback needs the owner session.
+   Never save or print credentials.
+
+A runtime data writer is technically possible using a Worker with a D1
+binding and a Site MCP tool. That would add a database schema, migrations,
+owner-scoped writes, revision conflict handling and a plugin connection that
+may require the owner's action if it does not connect automatically. This
+Site uses the versioned source path so that article changes, citations,
+checks and deployment correspond to one auditable revision.
 
 ## Model inventory and audit
 
@@ -98,3 +188,6 @@ coverage. The `/coverage-data.json` fields `tutorialCoverage`,
 `nextTutorialBatches`, and `tutorialGaps` summarize every outstanding model
 with its provider, grade and reason. the next update should prioritize the
 records with an authoritative setup guide or archived request example.
+
+### Pricing and access
+Every model has a pricing and limits section. The catalog separates no-fee local use and open-source-licensed artifacts from hosted free allowances and paid services; a model may have more than one access method. A repository license is not evidence of complete open-source AI training materials. Public model metadata is checked and stored in `content/access/registry-*.mjs`. Maintain the exact model-card license and access gate, the named surface, primary pricing citations, numeric free quota where published, and date checked. Do not infer free access from a public registry, marketing claims, or a provider-wide promo. Keep historical/retired services distinct from local checkpoints. Mark uncertain terms as unverified and use the coverage JSON to audit outstanding gaps. Pricing is a dated snapshot, not a live quote.

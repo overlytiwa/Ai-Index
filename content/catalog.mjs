@@ -104,6 +104,12 @@ export const revisions = [
     detail: 'Added model usage sections, endpoint and checkpoint procedures, archived examples, and a per-model audit of documentation gaps.',
     links: [['/coverage/', 'Coverage audit'], ['/models/', 'Model directory']],
   },
+  {
+    date: '2026-12-27',
+    title: 'Model pricing, licenses and usage limits',
+    detail: 'Added per-surface cost labels, publisher-declared checkpoint licenses, hosted pricing references, free-plan allowances and pricing browse pages. Unverified or retired access is identified explicitly; local compute costs remain separate.',
+    links: [['/models/', 'Browse models by pricing'], ['/coverage/', 'Coverage audit']],
+  },
 ];
 
 export const glossarySources = [

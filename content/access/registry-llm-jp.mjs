@@ -1,0 +1,1 @@
+export default {"llm-jp/llm-jp-4.2-8b-thinking":["apache-2.0",null,false],"llm-jp/llm-jp-4.2-8b-thinking-FP8":["apache-2.0",null,false],"llm-jp/llm-jp-4.2-8b-thinking-GGUF":["apache-2.0",null,false],"llm-jp/llm-jp-4.2-8b-thinking-eagle3":["apache-2.0",null,false],"llm-jp/llm-jp-live-v1":["apache-2.0",null,false]};

@@ -58,6 +58,25 @@ assert.match(html.get('/index.html'),/AI News/);
 const audit = JSON.parse(await readFile(join(dist,'coverage-data.json'),'utf8'));
 assert.equal(audit.providers,providers.length);
 assert.equal(audit.entries,countModels);
+assert.equal(audit.accessCoverage.models,countModels);
+assert.ok(audit.accessCoverage.labels.open>0 && audit.accessCoverage.labels.paid>0 && audit.accessCoverage.labels.limited>0);
+for(const p of providers) for (const model of p.models) {
+  const path='/models/'+model[0]+'/index.html';
+  const markup=html.get(path);
+  assert.ok(markup?.includes('id="pricing"') && markup.includes('data-access=') && markup.includes('License / terms'),path+' missing access details');
+  assert.ok(markup.includes('<dt>Limits</dt>'),path+' missing limits');
+}
+for(const type of ['open','free','limited','paid','unknown','retired']) {
+  assert.ok(html.get('/models/pricing/'+type+'/index.html'),type+' access directory missing');
+}
+assert.match(html.get('/models/gpt-oss-20b/index.html'),/Free · Open-source license/);
+assert.match(html.get('/models/gemini-3-8-flash/index.html'),/Free with limits/);
+assert.match(html.get('/models/gemini-4-carbon/index.html'),/data-access="paid"/);
+assert.match(html.get('/models/v6-mini/index.html'),/50 song credits\/day/);
+assert.match(html.get('/models/deepgram-nova-3/index.html'),/US\$200/);
+assert.match(html.get('/models/flux-2-klein-4b/index.html'),/data-access="open"[\s\S]*data-access="paid"/);
+assert.match(html.get('/models/open-mixtral-8x7b/index.html'),/data-access="open"[\s\S]*data-access="retired"/);
+
 assert.equal(Object.values(audit.tutorialCoverage).reduce((sum,count)=>sum+count,0),countModels);
 assert.equal(audit.tutorialGaps.length,audit.tutorialCoverage.partial+audit.tutorialCoverage.incomplete);
 for(const [path,markup] of html) {

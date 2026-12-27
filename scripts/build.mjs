@@ -7,6 +7,7 @@ import { audits } from '../content/inventory/audit.mjs';
 import { evaluation, gradeCounts, grades, usageFor } from '../content/usage/index.mjs';
 import { tutorials } from '../content/tutorials.mjs';
 import { newsCategories, newsItems } from '../content/news.mjs';
+import { accessLabels, accessFor, accessCounts, pricingChecked } from '../content/access/index.mjs';
 
 const site = 'AI Index';
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -14,7 +15,7 @@ const dist = join(root, 'dist');
 const directory = Object.fromEntries(providers.map(p => [p.id,p]));
 const groups = Object.fromEntries(categories.map(c => [c.id,c]));
 const models = providers.flatMap(p => p.models.map(([id,title,family,identifier,categoryIds,access,description,refs,kind = 'Model release', lifecycle = {status:'unknown', identifiers:[]}]) =>
-  ({id,title,family,identifier,categoryIds,access,description,refs,kind,lifecycle,provider:p}))).map(model=>({...model,usage:usageFor(model)}));
+  ({id,title,family,identifier,categoryIds,access,description,refs,kind,lifecycle,provider:p}))).map(model=>({...model,usage:usageFor(model),pricing:accessFor(model)}));
 const lifecycleLabels = {
   available:'Available', deprecated:'Deprecated', retired:'Retired',
   research:'Research release', unknown:'Status unverified',
@@ -187,8 +188,12 @@ await copyFile(join(root,'src/search.js'),join(dist,'search.js'));
 
 const categoryGrid = `<ul class="category-grid">${categories.map(c =>
   `<li>${categoryLink(c.id)}${para(c.description)}</li>`).join('')}</ul>`;
-const modelTable = subset => table(['Model','Provider','Family','Status'],subset.map(model =>
-  [modelLink(model),providerLink(model.provider.id),escape(model.family),escape(lifecycleLabels[model.lifecycle.status])]),'Model catalog');
+const priceBadge = key => `<span class="access-label access-${escape(key)}">${escape(accessLabels[key])}</span>`;
+const priceBadges = m => `<a class="access-links" href="/models/${escape(m.id)}/#pricing" aria-label="Pricing and limits for ${escape(m.title)}">${[...new Set(m.pricing.map(r=>r.type))].map(priceBadge).join(' ')}</a>`;
+const priceBrowse = () => `<ul class="access-filters" aria-label="Browse by pricing">${Object.entries(accessCounts(models)).map(([key,count])=>`<li>${link('/models/pricing/'+key+'/',accessLabels[key]+' ('+count+')')}</li>`).join('')}</ul>`;
+const pricingLegend = `<p class="meta">Cost labels apply to a specific documented access method. Free local weights still need compute. An open-source license on a released artifact is not a claim that all training code and data are public. A model can appear under more than one label.</p>`;
+const modelTable = subset => table(['Model','Provider','Family','Status','Cost'],subset.map(model =>
+  [modelLink(model),providerLink(model.provider.id),escape(model.family),escape(lifecycleLabels[model.lifecycle.status]),priceBadges(model)]),'Model catalog');
 const browseModels = subset => {
   const byProvider = new Map();
   for (const model of subset) {
@@ -261,10 +266,19 @@ await page('/providers/',{
 await page('/models/',{
   title:'Model catalog',rootPath:'/models/',description:'Browse selected AI model releases and checkpoints.',
   body:`<p class="lead">This catalog records selected releases, checkpoints and trainable estimators. The lifecycle status applies to the source surface noted on each record. For example, retirement from a hosted API does not imply removal of downloadable weights.</p>
+  <p><strong>Browse by pricing.</strong></p>${priceBrowse()}${pricingLegend}
   <p><strong>Browse by lifecycle.</strong> ${lifecycleLinks()}</p>
   <p>${link('/coverage/','See the provider coverage audit')} for checked sources and remaining gaps.</p>
   ${browseModels(models)}`,
 });
+for(const [key,label] of Object.entries(accessLabels)) {
+  const subset = models.filter(m=>m.pricing.some(r=>r.type===key));
+  await page('/models/pricing/' + key + '/',{
+    title:label + ' models',rootPath:'/models/',description:'Catalog entries with the selected documented access cost.',
+    crumb:link('/models/','Models') + '<span>/</span>' + escape(label),
+    body:`<p class="lead">${subset.length} model entries with this access label. Open any model to see exact pricing, the source and usage limits.</p>${priceBrowse()}${pricingLegend}${browseModels(subset)}`,
+  });
+}
 for(const [key,label] of Object.entries(lifecycleLabels)) {
   const subset = models.filter(m=>m.lifecycle.status===key).sort(sortTitle);
   await page('/models/lifecycle/' + key + '/',{
@@ -280,7 +294,7 @@ await page('/coverage/',{
   sections:providers.map(p=>[p.id,p.title]),
   body:`<p class="lead">The audit tracks public sources, published entries and open catalog gaps. Undisclosed models, private checkpoints and inaccessible records cannot be independently verified.</p>
     <p>Counts include named releases, checkpoint repositories and other labeled entry types. Alternate names and snapshots attached to an entry are searchable and counted separately from entries.</p>
-    <p>${link('/coverage-data.json','Download the coverage audit as JSON')}</p>
+    <p>${link('/coverage-data.json','Download the coverage audit as JSON')}</p><p><strong>Pricing and license coverage.</strong> ${models.length} model pages have access records. Counts overlap for multiple access methods.</p>${priceBrowse()}${pricingLegend}
     ${[...providers].sort(sortTitle).map(p=>{
       const scope = audits[p.id];
       const subset = models.filter(m=>m.provider.id===p.id);
@@ -352,7 +366,7 @@ for(const p of providers) {
   const technology = f.claim(p.technology);
   const access = f.claim(p.access);
   const modelRows = ps.map(m => [modelLink(m),escape(m.family),escape(lifecycleLabels[m.lifecycle.status]) + f.cite(m.refs),
-    link('/models/' + m.id + '/#how-to-use',grades[m.usage.grade])]);
+    priceBadges(m),link('/models/' + m.id + '/#how-to-use',grades[m.usage.grade])]);
   const guides = ps.filter(m=>m.usage.grade==='detailed').slice(0,6).map(m=>link('/models/' + m.id + '/#how-to-use',m.title));
   const attachedTutorials = tutorials.filter(t => t.related.includes(p.id));
   await page('/providers/' + p.id + '/',{
@@ -366,7 +380,7 @@ for(const p of providers) {
       ${section('background','Background',background)}
       ${section('technology','Technology and families',technology)}
       ${section('access','Access and tradeoffs',access)}
-      ${section('models','Model catalog',`<p>${link('/coverage/#' + p.id,'Coverage and source gaps')}</p>` + table(['Model','Family','Status','Usage'],modelRows,'Models from ' + p.title))}
+      ${section('models','Model catalog',`<p>${link('/coverage/#' + p.id,'Coverage and source gaps')}</p>` + table(['Model','Family','Status','Cost','Usage'],modelRows,'Models from ' + p.title))}
       ${section('workflow','Practical workflow',`<div class="guidance"><p><strong>Editorial guidance.</strong> ${escape(p.workflow.join(' '))}</p>
         <h3>Example task</h3><blockquote>${escape(p.prompt)}</blockquote><p><strong>Check the result.</strong> ${escape(p.check)}</p></div>`)}
       ${section('related','See also',`<p>${comma(p.related.map(providerLink))}</p>${attachedTutorials.length ? list(tutorialRows(attachedTutorials)) : ''}`)}
@@ -381,6 +395,10 @@ for(const m of models) {
     const index = sources.findIndex(item=>item[2]===source[2]);
     return index >= 0 ? index + 1 : sources.push(source);
   });
+  const pricingRefs = m.pricing.map(r=>r.sources.map(source=>{
+    const index=sources.findIndex(item=>item[2]===source[2]);
+    return index>=0?index+1:sources.push(source);
+  }));
   const f = citations(sources);
   const siblings = models.filter(item=>item.provider === m.provider && item !== m && item.family === m.family).slice(0,8);
   const {status,surface,retired,identifiers,recordUrl,registryDate,publisherTask,publisherLibrary} = m.lifecycle;
@@ -388,11 +406,11 @@ for(const m of models) {
   await page('/models/' + m.id + '/',{
     title:m.title,rootPath:'/models/',description:m.description,
     crumb:link('/models/','Models') + '<span>/</span>' + escape(m.title),
-    sections:[['details','Model details'],['how-to-use','How to use'],['related','See also'],['references','References']],
+    sections:[['details','Model details'],['pricing','Pricing and limits'],['how-to-use','How to use'],['related','See also'],['references','References']],
     body:`<p class="lead">${escape(m.description)}${f.cite(modelSources.map((_,i)=>i+1))}</p>${timeNote(m.provider.verified)}
       ${section('details','Model details',`<div class="factbox"><dl><dt>Provider</dt><dd>${providerLink(m.provider.id)}</dd>
         <dt>Entry type</dt><dd>${escape(m.kind)}</dd><dt>Model family</dt><dd>${escape(m.family)}</dd><dt>Identifier</dt><dd><code>${escape(m.identifier)}</code></dd>
-        <dt>Access</dt><dd>${escape(m.access)}</dd><dt>Status applies to</dt><dd>${escape(surface ?? m.access)}</dd>
+        <dt>Cost</dt><dd>${priceBadges(m)}</dd><dt>Access</dt><dd>${escape(m.access)}</dd><dt>Status applies to</dt><dd>${escape(surface ?? m.access)}</dd>
         <dt>Lifecycle</dt><dd>${escape(lifecycleLabels[status])}</dd>
         ${retired ? `<dt>Shutdown date</dt><dd>${date(retired)}</dd>` : ''}
         ${identifiers.length ? `<dt>Other identifiers</dt><dd>${comma(identifiers.map(code))}</dd>` : ''}${recordUrl ? `<dt>Repository</dt><dd>${link(recordUrl,'Publisher model card')}</dd>` : ''}
@@ -400,10 +418,12 @@ for(const m of models) {
         ${publisherTask ? `<dt>Publisher task label</dt><dd>${code(publisherTask)}</dd>` : ''}
         ${publisherLibrary ? `<dt>Publisher library label</dt><dd>${code(publisherLibrary)}</dd>` : ''}
         <dt>Categories</dt><dd>${comma(m.categoryIds.map(categoryLink))}</dd></dl></div>`)}
+      ${section('pricing','Pricing and limits',`<p class="meta">Last checked ${date(pricingChecked)}. Each row refers to its named access method, not other providers or deployments.</p>
+        ${m.pricing.map((r,i)=>`<div class="pricing-record" data-access="${escape(r.type)}"><h3>${escape(r.surface)} ${priceBadge(r.type)}</h3><dl><dt>Cost</dt><dd>${escape(r.price)}${f.cite(pricingRefs[i])}</dd><dt>Limits</dt><dd>${escape(r.limits)}</dd><dt>License / terms</dt><dd>${escape(r.license)}</dd></dl></div>`).join('')}`)}
       ${section('how-to-use','How to use',renderUsage(m,f.cite(usageRefs)))}
       ${section('related','See also',`<p>${link('/providers/' + m.provider.id + '/#workflow','Provider workflow and example')}${siblings.length ? ' · ' + comma(siblings.map(modelLink)) : ''}</p>`)}
       ${f.references()}`,
-  },{kind:m.kind, identifiers:[m.identifier,...identifiers], keywords:[m.family,m.identifier,...identifiers,lifecycleLabels[status],grades[m.usage.grade],m.provider.title,...m.categoryIds.map(id=>groups[id].title)].join(' ')});
+  },{kind:m.kind, identifiers:[m.identifier,...identifiers], keywords:[m.family,m.identifier,...identifiers,lifecycleLabels[status],grades[m.usage.grade],...m.pricing.map(r=>accessLabels[r.type]),m.provider.title,...m.categoryIds.map(id=>groups[id].title)].join(' ')});
 }
 for(const t of tutorials) {
   const f = citations(articleSources(t));
@@ -460,6 +480,7 @@ await writeFile(join(dist,'coverage-data.json'),JSON.stringify({
   checked:verified, providers:providers.length, entries:models.length, categories:categories.length,
   statuses:statusCounts(models), kindCounts:countByKind(models), audits:coverageRows,
   tutorialCoverage:gradeCounts(models),
+  accessCoverage:{checked:pricingChecked,models:models.length,labels:accessCounts(models),unverified:models.filter(m=>m.pricing.some(r=>r.type==='unknown')).map(m=>m.id)},
   articleAudit:{
     providers:providers.map(p=>({id:p.id, scope:'Cited profile and worked editorial example',
       workflowCoverage:gradeCounts(models.filter(model=>model.provider===p))})),

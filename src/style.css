@@ -125,3 +125,18 @@ main ol.steps > li { padding-bottom: .5rem; }
   .usage-io { grid-template-columns: 1fr; gap: .15rem; }
   .usage-io dt:not(:first-child) { margin-top: .4rem; }
 }
+
+/* Cost is a compact editorial label, never the sole indicator of meaning. */
+.access-label { display:inline-block; border:1px solid #bdc9bf; border-radius:.18rem; padding:.12rem .38rem; font-size:.875rem; font-weight:600; line-height:1.35; color:var(--ink); background:#f1f3ef; overflow-wrap:normal; }
+.access-open,.access-free { color:#24563b; background:#eaf3eb; border-color:#b8cdbb; }
+.access-limited { color:#67470d; background:#faf2dc; border-color:#d8c89f; }
+.access-paid { color:#224b69; background:#eaf0f5; border-color:#bacbd8; }
+.access-unknown,.access-retired { color:#555e58; background:#f1f2ef; border-color:#ccd0ca; }
+.access-links { display:inline-flex; flex-wrap:wrap; gap:.22rem; text-decoration:none; }
+.access-links:hover .access-label { text-decoration:underline; }
+.access-filters { display:flex; flex-wrap:wrap; gap:.35rem 1rem; list-style:none; padding:0; margin:.3rem 0 .8rem; font-size:.92rem; }
+.access-filters a { font-weight:600; }
+.pricing-record { padding:.8rem .9rem; border:1px solid var(--rule); margin:.7rem 0; background:white; max-width:70ch; }
+.pricing-record h3 { display:flex; align-items:baseline; flex-wrap:wrap; gap:.4rem .7rem; margin:0 0 .65rem; }
+.pricing-record dl { display:grid; grid-template-columns:minmax(5rem,7rem) minmax(0,1fr); gap:.35rem .75rem; font-size:.95rem; margin:0; }
+@media(max-width:34rem) { .pricing-record dl { grid-template-columns:1fr; gap:.15rem; } .pricing-record dd { margin-bottom:.5rem; } }
