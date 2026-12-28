@@ -64,8 +64,8 @@ const src = {
 const permissive = {
   'apache-2.0':'Apache 2.0','mit':'MIT','bsd-3-clause':'BSD 3-Clause','bsd-2-clause':'BSD 2-Clause',
 };
-const common = 'Local hardware, electricity, storage or third-party hosting can still cost money. No hosted request quota is implied.';
-const noHosted = 'No hosted free quota is inferred from a repository license.';
+const common = 'Local use requires your own computing resources. Hosted service costs and limits are separate.';
+const noHosted = 'Hosted access and pricing are separate.';
 function checkpoint(m) {
   const url=m.lifecycle.recordUrl;
   if(!url?.startsWith('https://huggingface.co/')) return null;
@@ -73,43 +73,43 @@ function checkpoint(m) {
   const data=repositoryAccess[key];
   const recordChecked=m.provider.id==='openmoss'?'2026-12-28':registryChecked;
   const card=source(m.provider.title,'Publisher model card and access terms',url,recordChecked);
-  if(!data) return row('unknown','Checkpoint repository','Price and access not verified.','Check the exact model card for licensing, download requirements and compute. '+noHosted,'Not verified',[card]);
+  if(!data) return row('unknown','Checkpoint repository','Price and download access not confirmed.','Download requirements and license terms are not confirmed. '+noHosted,'Not verified',[card]);
   let [license,name,gate]=data;
   if(typeof license !== 'string') license=null;
   const actual = name && name!=='other' ? name : license;
   const readable = permissive[license] || (license==='other' ? name || 'Custom / other' : license) || 'Not declared';
   const sources=[card,source('Hugging Face','Exact model registry metadata','https://huggingface.co/api/models/'+key,recordChecked)];
-  const gateNote = gate==='manual' ? 'Manual approval is required before download. ' : gate==='auto' ? 'Sign in and accept the repository access conditions. ' : gate===false ? 'Repository metadata reports no approval gate. ' : 'Download gate not verified. ';
+  const gateNote = gate==='manual' ? 'Manual approval is required before download. ' : gate==='auto' ? 'Sign in and accept the repository access conditions. ' : gate===false ? 'The model card lists no download approval requirement. ' : 'Download approval requirements not confirmed. ';
   const local='Publisher checkpoint (local / self-hosted)';
-  if(permissive[license] && (!name || name===license)) return row(gate ? 'limited' : 'open',local,'No license fee for use under the declared '+readable+' terms.',gateNote+'The license applies to the published artifact, not proof that all training materials are open. '+common,readable,sources);
+  if(permissive[license] && (!name || name===license)) return row(gate ? 'limited' : 'open',local,'No license fee for use under the declared '+readable+' terms.',gateNote+'The license covers the published model files. '+common,readable,sources);
   if(license==='cc-by-4.0' || license==='cc-by-sa-4.0' || license==='cdla-permissive-2.0') return row(gate?'limited':'free',local,'Royalty-free use under the declared license.',gateNote+'Attribution and any share-alike conditions apply. '+common,readable,sources);
   if(/^cc-by-nc(?:-sa)?-4\.0$/.test(actual||'')) return row('limited',local,'No-charge non-commercial use under the declared license.',gateNote+'Commercial use requires separate permission; attribution and applicable share-alike conditions apply. '+common,readable,sources);
   if(license==='gemma') return row('limited',local,'No license fee for permitted uses under Gemma terms.',gateNote+'Gemma use restrictions and redistribution conditions apply. '+common,'Gemma terms of use',[...sources,src.gemma]);
   if(/^llama(?:2|3(?:\.1|\.2|\.3)?|4)$/.test(actual||'')) return row('limited',local,'No-charge access for eligible licensees under the named Llama community terms.',gateNote+'Commercial eligibility, acceptable-use and redistribution rules depend on this exact version; review its license. '+common,readable,sources);
   if(['stabilityai-ai-community','stability-ai-community'].includes(actual)) return row('limited',local,'Community license: no charge for eligible research and commercial use.',gateNote+'Covered commercial use requires annual revenue under US$1 million; registration or enterprise licensing may be required. '+common,readable,[...sources,src.stability]);
-  if(actual==='nvidia-open-model-license'||actual==='nvidia-open-model-agreement') return row(gate?'limited':'free',local,'No-charge, royalty-free model license.',gateNote+'Named license conditions apply; the full training stack is not audited. '+common,readable,[...sources,src.nvidia]);
+  if(actual==='nvidia-open-model-license'||actual==='nvidia-open-model-agreement') return row(gate?'limited':'free',local,'No-charge, royalty-free model license.',gateNote+'Use is subject to the named license. '+common,readable,[...sources,src.nvidia]);
   if(['flux-1-dev-non-commercial-license','flux-non-commercial-license'].includes(actual)) return row('limited',local,'No-charge local non-commercial use under FLUX license.',gateNote+'Commercial model use needs appropriate separate permission. '+common,readable,[...sources,src.bflSetup]);
   if(customTerms[actual]) {
     const [type,detail,url]=customTerms[actual];
     return row(gate && type==='free'?'limited':type,local,'No-fee access within the documented license terms.',gateNote+detail+' Check the exact model card for version-specific conditions. '+common,readable,[...sources,source(m.provider.title,'Named license reference',url)]);
   }
-  return row('unknown',local,actual ? 'Publisher lists '+readable+'; exact fee terms not verified.' : 'No license declared in the checked registry metadata.',gateNote+'Check the model card and exact license before downloading, commercial use or redistribution. '+noHosted,readable,sources);
+  return row('unknown',local,actual ? 'Publisher lists '+readable+'; exact fee terms not verified.' : 'No license declared in the checked registry metadata.',gateNote+'Commercial use and redistribution terms are not confirmed. '+noHosted,readable,sources);
 }
-const paid = (surface,price,limits,sources) => row('paid',surface,price,limits,'Hosted service terms; weights not implied',sources);
-const limited = (surface,price,limits,sources) => row('limited',surface,price,limits,'Hosted service terms; weights not implied',sources);
+const paid = (surface,price,limits,sources) => row('paid',surface,price,limits,'Hosted service terms',sources);
+const limited = (surface,price,limits,sources) => row('limited',surface,price,limits,'Hosted service terms',sources);
 const geminiFree = new Set(['gemini-3-8-flash','gemini-3-6-flash','gemini-3-5-flash-lite','gemini-3-1-flash-lite','gemini-3-8-live','gemini-3-8-live-extended-thinking','gemini-3-1-flash-live-preview','gemini-3-8-flash-tts','gemini-3-8-flash-lite-tts','gemini-3-5-transcribe','gemini-3-5-transcribe-live','gemini-3-5-live-translate-preview','gemini-3-1-flash-tts-preview','gemini-2-5-flash-lite']);
 const geminiPaid = new Set(['gemini-4-carbon','gemini-3-1-pro','gemini-nano-banana-3','gemini-nano-banana-2-1','gemini-3-1-flash-image','gemini-3-1-flash-lite-image','gemini-3-pro-image','gemini-2-5-flash-image','gemini-omni-1-2-flash']);
 const voyagePrices = {'voyage-4-large':['200 million','$0.12'],'voyage-4':['200 million','$0.06'],'voyage-4-lite':['200 million','$0.02'],'voyage-code-4':['200 million','$0.12'],'voyage-finance-2':['50 million','$0.12'],'voyage-law-2':['50 million','$0.12'],'rerank-3':['200 million','$0.05'],'rerank-3-lite':['200 million','$0.02']};
 function hosted(m) {
   const p=m.provider.id, id=m.id, ident=m.identifier, surface=m.lifecycle.surface || m.access;
-  if(m.lifecycle.status==='retired') return row('retired',surface,'No current use on the retired surface.','Historical prices and quotas are not current entitlements. Local or partner access may differ.','See original release terms',m.refs.map(i=>m.provider.sources[i-1]));
+  if(m.lifecycle.status==='retired') return row('retired',surface,'No longer available through this service.','Historical rates and limits no longer apply to this service. Local or partner access may differ.','See original release terms',m.refs.map(i=>m.provider.sources[i-1]));
   switch(p) {
     case 'openai':
-      if(id==='openai-sound') return paid('ChatGPT / Codex','Eligible paid plans; no separate API at announcement.','Usage allowance depends on the plan. A fixed independent free quota was not documented.',m.refs.map(i=>m.provider.sources[i-1]));
+      if(id==='openai-sound') return paid('ChatGPT / Codex','Eligible paid plans; no separate API at announcement.','Usage limits vary by plan. No separate free limit was listed at release.',m.refs.map(i=>m.provider.sources[i-1]));
       if(id.includes('moderation')) return row('free','Moderation API','No inference fee on the documented moderation endpoint.','Normal account/model rate limits apply; check organization limits. Images up to 20 MB on the documented endpoint.','Hosted service terms',[src.moderation,src.openaiLimits]);
       if(/^gpt-oss-/.test(id)) return null;
-      return paid('OpenAI API','Metered model usage; consult pricing for exact SKU, modality, caching and service tier.','Requests, tokens, images or audio limits vary by account, project and model; check the organization Limits page. No general free inference quota verified.',[src.openai,src.openaiLimits]);
-    case 'anthropic': return paid('Claude API','Metered input/output tokens and separately priced tools; see current exact model rates.','Requests/minute, input tokens/minute, output tokens/minute and account monthly spend cap vary by tier. No general free API quota verified.',[src.claude,src.claudeLimits]);
+      return paid('OpenAI API','Pay for usage. Prices depend on the model, input and output type, caching and service tier.','Requests, tokens, images or audio limits vary by account, project and model; check the organization Limits page. A general free limit has not been confirmed.',[src.openai,src.openaiLimits]);
+    case 'anthropic': return paid('Claude API','Metered input/output tokens and separately priced tools; see current exact model rates.','Requests/minute, input tokens/minute, output tokens/minute and account monthly spend cap vary by tier. A general free API limit has not been confirmed.',[src.claude,src.claudeLimits]);
     case 'google':
       if(geminiFree.has(id)) return limited('Gemini Developer API','Free input/output on the documented free tier; paid tier available.','Per-project requests/minute, tokens/minute and requests/day (daily reset at midnight Pacific); exact live cap depends on the model and account. Tool calls can have separate limits; free access differs from Vertex AI.',[src.gemini,src.geminiLimits]);
       if(geminiPaid.has(id)) return paid('Gemini Developer API','No free model inference tier in the current pricing table. Paid prices differ by modality and context.','Per-project model/tier limits; API access may differ from the consumer Gemini app or Vertex AI.',[src.gemini,src.geminiLimits]);
@@ -137,13 +137,13 @@ function hosted(m) {
     }
     case 'voyage-ai': {
       const exact=voyagePrices[ident];
-      return exact ? limited('Voyage API','First '+exact[0]+' tokens free per account; then '+exact[1]+' per million tokens.', 'One-time allocation, not a monthly entitlement. Batch calls are billed separately and do not use free balance. Check endpoint limits.',[src.voyage]) : row('unknown','Voyage API','Usage-based pricing; current free allowance for this exact identifier is not confirmed.','Do not apply the current model allocation to older model IDs. Check the pricing and endpoint reference.','Hosted service terms',[src.voyage]);
+      return exact ? limited('Voyage API','First '+exact[0]+' tokens free per account; then '+exact[1]+' per million tokens.', 'One-time free allowance; it does not renew monthly. Batch calls are billed separately and do not use free balance. Check endpoint limits.',[src.voyage]) : row('unknown','Voyage API','Usage-based pricing; current free allowance for this exact identifier is not confirmed.','Free limits for this older model have not been confirmed.','Hosted service terms',[src.voyage]);
     }
     case 'deepgram': {
       let rate=/flux.*multi/.test(ident)?'Flux multilingual PAYG US$0.0078/min.':/flux/.test(ident)?'Flux English PAYG US$0.0065/min (promotional rate).':/nova-2/.test(ident)?'Nova-2 existing-deployment streaming US$0.35/hour.':/nova-3/.test(ident)?'Nova-3 PAYG monolingual US$0.0048/min or multilingual US$0.0058/min (promotional rates).':'Usage billed by duration.';
       return limited('Deepgram speech API','US$200 in signup credits; pay-as-you-go after exhaustion.','One-time credit shared across eligible features; no expiry or card required to start. '+rate+' PAYG streaming STT: 150 concurrent connections; other plans differ.',[src.deepgram]);
     }
-    case 'amazon': return paid('Amazon Bedrock','On-demand usage charges vary by model, region and modality.','No model-specific free quota established here; quotas and pricing depend on region and account. AWS-wide promotional credits are separate.',[src.aws,src.nova]);
+    case 'amazon': return paid('Amazon Bedrock','On-demand usage charges vary by model, region and modality.','Free limits for this model are not confirmed. Pricing and limits depend on your region and account. AWS-wide promotional credits are separate.',[src.aws,src.nova]);
     case 'midjourney':
       return paid('Midjourney web / Discord','US$10, $30, $60 or $120 per month; annual plans discounted.','Basic 200 fast GPU minutes/month; Standard 15h, Pro 30h, Mega 60h. Relax image generation on Standard and higher. No current web/Discord free trial; niji mobile has a separate limited trial. Legacy model availability may vary.',[src.midjourney,src.midjourneyTrial]);
     case 'suno':
@@ -194,7 +194,7 @@ function extraSurfaces(m) {
   return [];
 }
 export function accessFor(m) {
-  if(m.lifecycle.benchmarkGap) return [row('unknown',m.lifecycle.surface,'Current price and quota not verified.','Check the exact publisher release and current documentation; no historical rate or allowance is assumed.','Not verified',m.refs.map(i=>m.provider.sources[i-1]))];
+  if(m.lifecycle.benchmarkGap) return [row('unknown',m.lifecycle.surface,'Current price not confirmed.','Current usage limits are not confirmed.','Not verified',m.refs.map(i=>m.provider.sources[i-1]))];
   const rows=[];
   const local=localOverride(m)||checkpoint(m);
   if(local) rows.push(local);
@@ -204,7 +204,7 @@ export function accessFor(m) {
     if(service) rows.push(service);
   }
   rows.push(...extraSurfaces(m));
-  if(!rows.length) rows.push(row(m.lifecycle.status==='retired'?'retired':'unknown',m.lifecycle.surface||m.access,'No verified current price or free quota for this exact surface.','Check the documented release and current plan or license. No usage allowance assumed.','Not verified',m.refs.map(i=>m.provider.sources[i-1])));
+  if(!rows.length) rows.push(row(m.lifecycle.status==='retired'?'retired':'unknown',m.lifecycle.surface||m.access,'Current price not confirmed.','Current usage limits are not confirmed.','Not verified',m.refs.map(i=>m.provider.sources[i-1])));
   return rows;
 }
 export const accessCounts = models => Object.fromEntries(Object.keys(accessLabels).map(k=>[k,models.filter(m=>m.pricing.some(r=>r.type===k)).length]));

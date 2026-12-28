@@ -13,6 +13,9 @@ import { accessLabels, accessFor, accessCounts, pricingChecked } from '../conten
 import { benchmarks } from '../content/benchmarks/index.mjs';
 
 const site = 'AI Index';
+const siteOrigin = 'https://ai-index-ti.sleekabbey34.chatgpt.site';
+const sitemapPaths = new Set();
+const indexable = path => path !== '/search/' && path !== '/404.html';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dist = join(root, 'dist');
 const directory = Object.fromEntries(providers.map(p => [p.id,p]));
@@ -155,13 +158,14 @@ function layout({ title, description, rootPath, body, crumb, sections = [], side
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escape(description)}">
-  <meta name="robots" content="noindex, nofollow">
+  <meta name="robots" content="${indexable(path) ? 'index, follow' : 'noindex, follow'}">
+  ${indexable(path) ? '<link rel="canonical" href="' + escape(siteOrigin + path) + '">' : ''}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Index">
   <meta property="og:title" content="${escape(title === site ? site : title + ' | ' + site)}">
   <meta property="og:description" content="${escape(description)}">
-  <meta property="og:url" content="https://ai-index-ti.sleekabbey34.chatgpt.site${escape(path)}">
-  <meta property="og:image" content="https://ai-index-ti.sleekabbey34.chatgpt.site/og-banner.jpg">
+  <meta property="og:url" content="${escape(siteOrigin + path)}">
+  <meta property="og:image" content="${escape(siteOrigin + "/og-banner.jpg")}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="AI Index — An encyclopedia of artificial intelligence.">
@@ -199,6 +203,7 @@ function layout({ title, description, rootPath, body, crumb, sections = [], side
 }
 
 async function page(path, args, entry) {
+  if (indexable(path)) sitemapPaths.add(path);
   const directory = join(dist, path);
   await mkdir(directory,{recursive:true});
   await writeFile(join(directory,'index.html'),layout({...args,path}));
@@ -589,6 +594,8 @@ await writeFile(join(dist,'404.html'),layout({
   title:'Page not found',description:'The requested page could not be found.',path:'/404.html',
   body:`<p>Browse the ${link('/categories/','categories')} or return to the ${link('/','overview')}.</p>`,
 }));
+await writeFile(join(dist,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${siteOrigin}/sitemap.xml\n`);
+await writeFile(join(dist,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...sitemapPaths].sort().map(path => '  <url><loc>' + escape(siteOrigin + path) + '</loc></url>').join('\n')}\n</urlset>\n`);
 await writeFile(join(dist,'search-index.json'),JSON.stringify(searchIndex));
 await writeFile(join(dist,'coverage-data.json'),JSON.stringify({
   checked:verified, providers:providers.length, entries:models.length, categories:categories.length,

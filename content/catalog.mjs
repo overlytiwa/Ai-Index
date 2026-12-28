@@ -124,6 +124,7 @@ export const revisions = [
   },
   {date:'2026-12-28',title:'OpenMOSS checkpoint inventory',detail:'Added 39 publisher-documented checkpoints with exact model cards, access terms, and three separately noted compatibility artifacts. Added model-specific tutorials and source-reported simulation benchmarks.',links:[['/providers/openmoss/','OpenMOSS'],['/coverage/','Coverage audit']]},
   {date:'2026-12-28',title:'Reader suggestions by email',detail:'Replaced the policy page with a contact page for model suggestions and corrections. Public visitors cannot edit the encyclopedia.',links:[['/contact/','Contact']]},
+  {date:'2026-12-28',title:'Search engine discovery',detail:'Enabled indexing on public articles, added canonical page addresses and an automatically generated sitemap. Search results and error pages remain excluded from indexing.'},
 ];
 
 export const glossarySources = [

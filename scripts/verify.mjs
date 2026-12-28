@@ -38,6 +38,27 @@ for(const [page,markup] of html) {
     else assert.ok(all.includes(join(dist,file)),`${page}: missing target ${href}`);
   }
 }
+const origin = 'https://ai-index-ti.sleekabbey34.chatgpt.site';
+const sitemap = await readFile(join(dist,'sitemap.xml'),'utf8');
+assert.match(sitemap, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
+const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+assert.equal(new Set(sitemapUrls).size,sitemapUrls.length,'duplicate sitemap URLs');
+const indexableUrls = new Set();
+for (const [path, markup] of html) {
+  if (path === '/search/index.html' || path === '/404.html') {
+    assert.match(markup, /<meta name="robots" content="noindex, follow">/, path);
+    assert.doesNotMatch(markup, /rel="canonical"/, path);
+    continue;
+  }
+  const url=origin+path.replace(/index\.html$/,'');
+  indexableUrls.add(url);
+  assert.match(markup, /<meta name="robots" content="index, follow">/, path);
+  assert.ok(markup.includes('<link rel="canonical" href="'+url+'">'),path+' missing canonical');
+  assert.doesNotMatch(markup, /<meta name="robots" content="[^"]*noindex/,path);
+}
+assert.deepEqual(new Set(sitemapUrls),indexableUrls,'Sitemap must include every indexable page only');
+const robots = await readFile(join(dist,'robots.txt'),'utf8');
+assert.equal(robots,'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
 assert.ok(all.includes(join(dist,'wordmark.webp')) && all.includes(join(dist,'og-banner.jpg')));
 const countModels = providers.reduce((sum,p)=>sum+p.models.length,0);
 assert.ok(html.get('/index.html').includes(`${providers.length} provider articles`));
@@ -82,6 +103,7 @@ for(const p of providers) for (const model of p.models) {
   const markup=html.get(path);
   assert.ok(markup?.includes('id="pricing"') && markup.includes('data-access=') && markup.includes('License / terms'),path+' missing access details');
   assert.ok(markup.includes('<dt>Limits</dt>'),path+' missing limits');
+  assert.doesNotMatch(markup, /No usage allowance assumed|no historical rate or allowance is assumed|No hosted free quota is inferred|No hosted request quota is implied/i, path+' contains unclear pricing wording');
   assert.ok(markup.includes('id="benchmarks"'),path+' missing benchmarks');
 }
 for(const type of ['open','free','limited','paid','unknown','retired']) {
