@@ -71,13 +71,14 @@ function checkpoint(m) {
   if(!url?.startsWith('https://huggingface.co/')) return null;
   const key = new URL(url).pathname.slice(1);
   const data=repositoryAccess[key];
-  const card=source(m.provider.title,'Publisher model card and access terms',url,registryChecked);
+  const recordChecked=m.provider.id==='openmoss'?'2026-12-28':registryChecked;
+  const card=source(m.provider.title,'Publisher model card and access terms',url,recordChecked);
   if(!data) return row('unknown','Checkpoint repository','Price and access not verified.','Check the exact model card for licensing, download requirements and compute. '+noHosted,'Not verified',[card]);
   let [license,name,gate]=data;
   if(typeof license !== 'string') license=null;
   const actual = name && name!=='other' ? name : license;
   const readable = permissive[license] || (license==='other' ? name || 'Custom / other' : license) || 'Not declared';
-  const sources=[card,source('Hugging Face','Exact model registry metadata','https://huggingface.co/api/models/'+key,registryChecked)];
+  const sources=[card,source('Hugging Face','Exact model registry metadata','https://huggingface.co/api/models/'+key,recordChecked)];
   const gateNote = gate==='manual' ? 'Manual approval is required before download. ' : gate==='auto' ? 'Sign in and accept the repository access conditions. ' : gate===false ? 'Repository metadata reports no approval gate. ' : 'Download gate not verified. ';
   const local='Publisher checkpoint (local / self-hosted)';
   if(permissive[license] && (!name || name===license)) return row(gate ? 'limited' : 'open',local,'No license fee for use under the declared '+readable+' terms.',gateNote+'The license applies to the published artifact, not proof that all training materials are open. '+common,readable,sources);

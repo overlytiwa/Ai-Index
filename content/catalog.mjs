@@ -122,6 +122,7 @@ export const revisions = [
     detail: 'Added publisher-documented releases and provider profiles identified by the benchmark audit, reconciled source-tested aliases, and created evidence pages for remaining benchmark-listed labels without counting them as verified releases. Applied the AI Index wordmark and social preview artwork.',
     links: [['/benchmarks/systems/', 'Benchmark-listed systems'], ['/models/', 'Model catalog']],
   },
+  {date:'2026-12-28',title:'OpenMOSS checkpoint inventory',detail:'Added 39 publisher-documented checkpoints with exact model cards, access terms, and three separately noted compatibility artifacts. Added model-specific tutorials and source-reported simulation benchmarks.',links:[['/providers/openmoss/','OpenMOSS'],['/coverage/','Coverage audit']]},
 ];
 
 export const glossarySources = [

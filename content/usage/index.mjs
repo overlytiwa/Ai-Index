@@ -5,6 +5,8 @@ import { workbenchWorkflows, workbenchRules } from './workbench.mjs';
 import { researchWorkflows, researchRules } from './research.mjs';
 import { specialtyWorkflows, specialtyRules } from './specialty.mjs';
 
+import { openMossWorkflows, openMossRules } from './openmoss.mjs';
+
 export const grades = {
   detailed:'Detailed workflow',
   archival:'Historical workflow',
@@ -49,13 +51,14 @@ const rules = [
   ['openaiEmbedding',m=>active(m) && m.provider.id==='openai' && /^text-embedding-3-(?:small|large)$/.test(modelName(m))],
   ['geminiText',m=>active(m) && m.provider.id==='google' && has(['gemini-4-carbon','gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash-lite','gemini-3.1-flash-lite','gemini-2.5-flash-lite'],modelName(m))],
   ['deepseekChat',m=>!retired(m) && m.provider.id==='deepseek' && has(['deepseek-v4-pro','deepseek-v4-flash'],modelName(m))],
+  ...openMossRules,
   ...newReleaseRules,
   ...tencentRules,
   ...specialtyRules,
   ...researchRules,
   ...workbenchRules,
 ];
-const recipes = {...apiWorkflows,...newReleaseWorkflows,...tencentWorkflows,...specialtyWorkflows,...researchWorkflows,...workbenchWorkflows};
+const recipes = {...openMossWorkflows,...apiWorkflows,...newReleaseWorkflows,...tencentWorkflows,...specialtyWorkflows,...researchWorkflows,...workbenchWorkflows};
 for(const [key] of rules) {
   const recipe = recipes[key];
   if(!recipe || !recipe.title || !recipe.input || !recipe.output || !recipe.check || !recipe.limits ||

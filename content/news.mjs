@@ -9,6 +9,110 @@ export const newsCategories = [
 
 export const newsItems = [
   {
+    "id": "china-draft-ai-law-first-review-2026-12-28",
+    "title": "China submits draft general AI law for first review",
+    "category": "industry",
+    "publishedDate": "2026-12-28",
+    "publishedTime": "02:27",
+    "timezone": "UTC",
+    "summary": [
+      [
+        "China’s draft general artificial intelligence law was submitted to the National People’s Congress Standing Committee for its first reading on December 28. Xinhua reports the draft contains six chapters and 81 articles, including classified and tiered governance, lifecycle risk management and national coordination. The draft is not enacted law.",
+        [
+          1,
+          2
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Xinhua",
+        "China’s draft AI law submitted for first reading",
+        "https://english.news.cn/20261228/8da61002ce054943b336062eeeba8564/c.html",
+        "2026-12-28",
+        "2026-12-28"
+      ],
+      [
+        "Reuters",
+        "China submits draft AI bill to top legislature for first review",
+        "https://www.reuters.com/technology/china-submits-draft-ai-bill-top-legislature-first-review-xinhua-reports-2026-12-28/",
+        "2026-12-28",
+        "2026-12-28"
+      ]
+    ],
+    "related": [
+      [
+        "/categories/text/",
+        "Text and reasoning"
+      ]
+    ],
+    "checkedAt": "2026-12-28T09:34:50Z"
+  },
+  {
+    "id": "mistral-sandbox-security-incident-2026-12-27",
+    "title": "Mistral discloses security incident affecting sandboxes",
+    "category": "industry",
+    "publishedDate": "2026-12-27",
+    "publishedTime": "23:58",
+    "timezone": "UTC",
+    "summary": [
+      [
+        "Mistral reported a security incident affecting a limited number of its sandboxes, according to Reuters. The company said it contained the incident within hours, revoked affected credentials, decommissioned affected sandboxes and notified affected customers. The report does not establish that the entire API was affected or identify the exact date the intrusion began.",
+        [
+          1
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Reuters",
+        "France’s Mistral says security incident hit sandboxes",
+        "https://www.reuters.com/legal/government/frances-mistral-says-security-incident-hit-sandboxes-2026-12-27/",
+        "2026-12-27",
+        "2026-12-28"
+      ]
+    ],
+    "related": [
+      [
+        "/providers/mistral/",
+        "Mistral AI"
+      ]
+    ],
+    "checkedAt": "2026-12-28T09:34:50Z"
+  },
+  {
+    "id": "south-korea-ai-for-all-errors-2026-12-28",
+    "title": "South Korea responds to errors in domestic AI service",
+    "category": "industry",
+    "publishedDate": "2026-12-28",
+    "publishedTime": "07:15",
+    "timezone": "UTC",
+    "summary": [
+      [
+        "South Korea’s government is working to fix errors reported in its homegrown AI service, according to Reuters. Users reported mistakes such as comparing decimals. Officials sought volunteer feedback through Wednesday and discussed further question-and-answer training with participating consortia. The reporting establishes efforts to address errors, not that all problems are resolved.",
+        [
+          1
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Reuters",
+        "South Korea mounts all-out efforts to fix errors in homegrown AI service",
+        "https://www.reuters.com/business/media-telecom/south-korea-mounts-all-out-efforts-fix-errors-homegrown-ai-service-2026-12-28/",
+        "2026-12-28",
+        "2026-12-28"
+      ]
+    ],
+    "related": [
+      [
+        "/categories/text/",
+        "Text and reasoning"
+      ]
+    ],
+    "checkedAt": "2026-12-28T09:34:50Z"
+  },
+  {
     "id": "google-gemini-cryptanalysis-safeguards-2026-12-27",
     "title": "Google DeepMind begins rolling out cryptanalysis safeguards for Gemini",
     "category": "models",
@@ -294,6 +398,9 @@ export const newsItems = [
       ]
     ],
     "related": [
+      ["/providers/openmoss/","OpenMOSS"],
+      ["/models/openmoss-team-eta-rl-27b/","ETA-RL-27B"],
+      ["/models/openmoss-team-eta-rl-27b-dspine/","ETA-RL-27B-DSpine"],
       [
         "/categories/robotics/",
         "Robotics and action control"
@@ -1507,18 +1614,20 @@ export const newsItems = [
   },
   {
     id: 'us-ai-chip-export-bill-2026-12-25',
-    title: 'Trump says he intends to sign tighter AI chip export restrictions',
+    title: 'Trump says he will let AI chip export restrictions proceed without his signature',
     category: 'industry',
     publishedDate: '2026-12-25', publishedTime: '05:04', timezone: 'UTC',
-    checkedAt: '2026-12-25T12:05:01Z',
+    checkedAt: '2026-12-28T09:34:50Z',
     summary: [
       ['On December 24, US President Donald Trump said he intended to sign legislation restricting advanced AI chip exports to China. Reuters reports that both chambers of Congress approved the measure unanimously and that it adds congressional oversight and requirements to trace chips.', [1,2]],
-      ['China warned of possible countermeasures. The legislation could affect access to computing hardware used for AI training and inference. As of this update, the cited reporting established an intention to sign, not enactment.', [2,3]],
+      ['China warned of possible countermeasures. The legislation could affect access to computing hardware used for AI training and inference. The initial reporting established an intention to sign, not enactment.', [2,3]],
+      ['On December 27 Trump said he would allow the bill to become law without signing it, reversing his earlier intention to sign. The cited report does not establish enactment.', [4]],
     ],
     sources: [
       ['Reuters','What has Trump said on bill passed by Congress to restrict China’s access to AI chips?','https://www.reuters.com/legal/government/what-has-trump-said-bill-passed-by-congress-restrict-chinas-access-ai-chips-2026-12-25/','2026-12-25','2026-12-25'],
       ['Reuters','Trump to sign bill restricting China’s access to AI chips; Beijing threatens retaliation','https://www.reuters.com/world/trump-sign-chip-export-controls-into-law-soon-nbc-news-reports-2026-12-24/','2026-12-25','2026-12-25'],
       ['Associated Press','Trump says he will sign a bill curbing China’s access to advanced US computing chips','https://abcnews.com/Technology/wireStory/trump-sign-bill-curbing-chinas-access-advanced-us-139173770','2026-12-24','2026-12-25'],
+      ['Reuters','Trump says he will let export control bill become law without his signature','https://www.reuters.com/world/us/trump-says-he-will-let-export-control-bill-become-law-without-his-signature-2026-12-27/','2026-12-27','2026-12-28'],
     ],
     related: [['/providers/nvidia/','NVIDIA'],['/categories/text/','Text and reasoning']],
   },
