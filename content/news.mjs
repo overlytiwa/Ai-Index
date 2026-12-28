@@ -9,6 +9,111 @@ export const newsCategories = [
 
 export const newsItems = [
   {
+    "id": "zettabyte-self-service-gpu-cloud-2026-12-28",
+    "title": "Zettabyte opens self-service GPU rentals for AI training and inference",
+    "category": "industry",
+    "publishedDate": "2026-12-28",
+    "publishedTime": null,
+    "timezone": null,
+    "checkedAt": "2026-12-28T20:57:56Z",
+    "summary": [
+      [
+        "Zettabyte announced self-service access to its zSUITE GPU platform on December 28. The company says individual developers and organizations can rent computing capacity by the hour, ranging from a single GPU to a full node, instead of arranging a direct contract.",
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        "The announcement lists NVIDIA H100 GPUs for on-demand workloads, with H100, H200 and B300 capacity for reservations of at least one month. This is an infrastructure-service expansion rather than a new AI model. Actual allocation and pricing depend on availability.",
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Zettabyte (company announcement via PR Newswire)",
+        "Self-service AI cloud for LLM training and inference",
+        "https://ca.finance.yahoo.com/news/zettabyte-launches-self-ai-cloud-140000702.html",
+        "2026-12-28",
+        "2026-12-28"
+      ],
+      [
+        "Zettabyte",
+        "zCLOUD product and workload documentation",
+        "https://zettabyte.com/products/zcloud",
+        null,
+        "2026-12-28"
+      ],
+      [
+        "Zettabyte",
+        "Pricing and allocation",
+        "https://zettabyte.com/zcloud/pricing",
+        null,
+        "2026-12-28"
+      ]
+    ],
+    "related": [
+      [
+        "/providers/nvidia/",
+        "NVIDIA"
+      ]
+    ]
+  },
+  {
+    "id": "llm-jp-science-reasoning-2026-12-27",
+    "title": "Japan's NII publishes a Japanese and English science reasoning model",
+    "category": "models",
+    "publishedDate": "2026-12-27",
+    "publishedTime": null,
+    "timezone": null,
+    "checkedAt": "2026-12-28T20:57:56Z",
+    "summary": [
+      [
+        "The National Institute of Informatics' LLM-jp project published sci-llm-jp-4-8b-thinking, a research checkpoint with 8.59 billion parameters and a 65,536-token context. The public model repository was created December 27 and lists Apache 2.0 licensing. Its training extends LLM-jp-4-8B with academic text, supervised fine-tuning and reinforcement learning using verifiable rewards.",
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        "The developers report 65.8 on their 12-task SciBench v1.1 evaluation, compared with 60.6 for Qwen3-8B and 73.7 for Qwen3.5-9B under the described settings. These are publisher-reported results; the card describes the model as research software, not intended for direct production use.",
+        [
+          1
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "LLM-jp / National Institute of Informatics",
+        "Science reasoning model card, training and evaluation",
+        "https://huggingface.co/llm-jp/sci-llm-jp-4-8b-thinking",
+        null,
+        "2026-12-28"
+      ],
+      [
+        "Hugging Face",
+        "Registry metadata and creation timestamp",
+        "https://huggingface.co/api/models/llm-jp/sci-llm-jp-4-8b-thinking",
+        null,
+        "2026-12-28"
+      ]
+    ],
+    "related": [
+      [
+        "/providers/llm-jp/",
+        "LLM-jp"
+      ],
+      [
+        "/categories/text/",
+        "Text and reasoning"
+      ]
+    ]
+  },
+  {
     "id": "singapore-megaspeed-ai-chip-charges-2026-12-28",
     "title": "Singapore charges cloud operator Megaspeed over alleged AI chip server transfers",
     "category": "industry",
