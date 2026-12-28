@@ -9,6 +9,163 @@ export const newsCategories = [
 
 export const newsItems = [
   {
+    "id": "singapore-megaspeed-ai-chip-charges-2026-12-28",
+    "title": "Singapore charges cloud operator Megaspeed over alleged AI chip server transfers",
+    "category": "industry",
+    "publishedDate": "2026-12-28",
+    "publishedTime": "02:20",
+    "timezone": "UTC",
+    "checkedAt": "2026-12-28T17:03:22Z",
+    "summary": [
+      [
+        "Singapore's police said Megaspeed International faced two criminal charges on December 28 concerning alleged transfers of 576 servers containing NVIDIA chips, collectively valued at about US$161.84 million. The charges relate to handling suspected proceeds of criminal conduct.",
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        "The police said five individuals and seven companies had been charged in the broader case and the investigation was continuing. The charges are allegations, not convictions; they do not establish the outcome of separate US export-control investigations.",
+        [
+          1,
+          2
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Singapore Police Force",
+        "Announcement of charges against Megaspeed",
+        "https://www.police.gov.sg/media-hub/news/2026/12/20261228_megaspeed_international_pte_ltd_charged_for_conspiring_to_illegally_transfer_servers_containing_nvidia_chips_which_were_benefits_of_criminal_conduct",
+        "2026-12-28",
+        "2026-12-28"
+      ],
+      [
+        "Associated Press",
+        "Singapore charges Megaspeed over alleged illegal transfers of Nvidia AI chips",
+        "https://apnews.com/article/98d10c6a918aaebd940a7efabb7768c2",
+        "2026-12-28",
+        "2026-12-28"
+      ]
+    ],
+    "related": [
+      [
+        "/providers/nvidia/",
+        "NVIDIA"
+      ]
+    ]
+  },
+  {
+    "id": "inclusionai-unimerge-qwen4-general-2026-12-28",
+    "title": "inclusionAI expands Uni-Merge with a Qwen4-35B-A3B general-purpose checkpoint",
+    "category": "models",
+    "publishedDate": "2026-12-28",
+    "publishedTime": null,
+    "timezone": null,
+    "checkedAt": "2026-12-28T17:03:22Z",
+    "summary": [
+      [
+        "The publisher's model repository was created December 27 and updated December 28. It combines ten specialist checkpoints and adapters sharing the Qwen4-35B-A3B backbone through a merging method described as CalibFlow, without further model training. The repository lists Apache 2.0 licensing.",
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      [
+        "The December 28 model-card updates add comparisons with the individual specialists. The publisher reports a higher overall average than the base model on its evaluation suite, but the results are not independently validated. The repository contains BF16 weights and official GGUF deployment files.",
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "inclusionAI",
+        "Uni-Merge-Qwen4-35B-A3B-General-10in1 model card",
+        "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1",
+        null,
+        "2026-12-28"
+      ],
+      [
+        "Hugging Face",
+        "Model registry metadata",
+        "https://huggingface.co/api/models/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1",
+        null,
+        "2026-12-28"
+      ],
+      [
+        "inclusionAI",
+        "Uni-Merge toolkit, releases and evaluation documentation",
+        "https://github.com/inclusionAI/Uni-merge",
+        null,
+        "2026-12-28"
+      ],
+      [
+        "Hugging Face",
+        "Checkpoint repository commit history",
+        "https://huggingface.co/api/models/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/commits/main",
+        null,
+        "2026-12-28"
+      ]
+    ],
+    "related": [
+      [
+        "/providers/inclusion-ai/",
+        "inclusionAI"
+      ],
+      [
+        "/categories/text/",
+        "Text and reasoning"
+      ]
+    ]
+  },
+  {
+    "id": "singapore-ai-cybersecurity-advisory-2026-12-27",
+    "title": "Singapore police and cybersecurity agency issue advisory on AI-assisted cyberattacks",
+    "category": "industry",
+    "publishedDate": "2026-12-27",
+    "publishedTime": null,
+    "timezone": null,
+    "checkedAt": "2026-12-28T17:03:22Z",
+    "summary": [
+      [
+        "The Singapore Police Force and Cyber Security Agency issued a joint advisory on December 27 saying investigations into recent incidents involving Singapore organisations had identified misuse of AI-enabled offensive security frameworks. The agencies said such tools, while developed for legitimate testing, can increase the speed and scale of cybercrime.",
+        [
+          1
+        ]
+      ],
+      [
+        "The advisory recommends stronger account security, reducing exposed services, security monitoring, timely patching, and maintaining offline backups. Investigations remain ongoing and the advisory does not establish the identity or responsibility of all actors.",
+        [
+          1
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Singapore Police Force and Cyber Security Agency of Singapore",
+        "Joint advisory on investigations into cyberattacks in Singapore",
+        "https://www.police.gov.sg/media-hub/news/2026/12/20261227_joint_advisory_by_the_singapore_police_force_spf_and_the_cyber_security_agency_of_singapore_csa_on_investigations_into_the_cyberattacks_in_singapore_including_the_use_of_agentic_offensive_frameworks_such_as_artex",
+        "2026-12-27",
+        "2026-12-28"
+      ]
+    ],
+    "related": [
+      [
+        "/categories/code/",
+        "Code and software engineering"
+      ],
+      [
+        "/categories/text/",
+        "Text and reasoning"
+      ]
+    ]
+  },
+  {
     "id": "anthropic-claude-desktop-device-check-2026-12-28",
     "title": "Anthropic turns off experimental Claude Desktop device checks",
     "category": "industry",

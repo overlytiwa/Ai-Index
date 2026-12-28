@@ -37,6 +37,7 @@ export const terms = [
 ];
 
 export const revisions = [
+  {"date": "2026-12-28", "title": "Model merging and AI infrastructure news", "detail": "Added three source-backed news reports on inclusionAI's Qwen4 merge, Singapore's NVIDIA chip-server charges and its AI-assisted cybersecurity advisory.", "links": [["/news/singapore-megaspeed-ai-chip-charges-2026-12-28/", "Singapore charges cloud operator Megaspeed over alleged AI chip server transfers"], ["/news/inclusionai-unimerge-qwen4-general-2026-12-28/", "inclusionAI expands Uni-Merge with a Qwen4-35B-A3B general-purpose checkpoint"], ["/news/singapore-ai-cybersecurity-advisory-2026-12-27/", "Singapore police and cybersecurity agency issue advisory on AI-assisted cyberattacks"]]},
   {"date":"2026-12-27","title":"Speech, multimodal agents and research model catalog expansion","detail":"Added 45 named model entries, including Sakana AI and Deepgram provider profiles, Agent-Venus, LLM-jp-Live and HappyShrimp 2.0. Added model-specific documented workflows and expanded coverage audit.","links":[["/providers/sakana-ai/","Sakana AI"],["/providers/deepgram/","Deepgram"],["/providers/inclusion-ai/","inclusionAI"],["/providers/llm-jp/","LLM-jp"],["/providers/alibaba/","Alibaba Cloud"],["/coverage/","Coverage audit"]]},
   {
   "date": "2026-12-26",
