@@ -9,6 +9,160 @@ export const newsCategories = [
 
 export const newsItems = [
   {
+    "id": "anthropic-claude-desktop-device-check-2026-12-28",
+    "title": "Anthropic turns off experimental Claude Desktop device checks",
+    "category": "industry",
+    "publishedDate": "2026-12-28",
+    "publishedTime": "09:24",
+    "timezone": "UTC",
+    "summary": [
+      [
+        "An Anthropic engineer said on December 27 that the company had disabled a device-check experiment on a subset of Claude Desktop accounts. The stated aim was to identify bulk account operations and unauthorized resellers; he said the experiment did not access conversations.",
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        "A technical investigation published by LiteLoaderCC found that an offline run of one Windows version generated a report containing 136 fields, including device and security configuration information. That test establishes what the client could inspect, not which fields were transmitted by each affected account. The number of affected accounts and retention of any collected data remain unconfirmed.",
+        [
+          1,
+          3
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "The Next Web",
+        "Anthropic turns off a hidden Claude check that scanned some computers",
+        "https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic",
+        "2026-12-28",
+        "2026-12-28"
+      ],
+      [
+        "Addy Osmani",
+        "Public response describing the experiment (as reported by The Next Web)",
+        "https://x.com/addyosmani/status/2137276318526148657",
+        "2026-12-27",
+        "2026-12-28"
+      ],
+      [
+        "LiteLoaderCC",
+        "Technical investigation of client-side risk-control reporting",
+        "https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/README.en.md",
+        null,
+        "2026-12-28"
+      ]
+    ],
+    "related": [
+      [
+        "/providers/anthropic/",
+        "Anthropic"
+      ]
+    ],
+    "checkedAt": "2026-12-28T12:10:05Z"
+  },
+  {
+    "id": "inclusionai-unimerge-gguf-2026-12-27",
+    "title": "inclusionAI adds official GGUF files for its 0.8B Uni-Merge model",
+    "category": "models",
+    "publishedDate": "2026-12-27",
+    "publishedTime": "07:51",
+    "timezone": "UTC",
+    "summary": [
+      [
+        "inclusionAI's repository history records the addition of Q8_0 and Q4_K_M quantizations and a separate unquantized vision projector on December 27. These are alternate deployment formats of the DomainMix-16in1 checkpoint uploaded on December 24, not new separately trained models.",
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        "The publisher describes the original BF16 checkpoint as a combination of 16 text and multimodal specialist models sharing Qwen3.5-0.8B as their base. It uses ModuleFit for merging without retraining. The checkpoint is released under Apache 2.0; the card lists the Q4_K_M language-model file alone at 581.5 MiB, excluding the vision projector. Publisher benchmark results are not independent verification.",
+        [
+          1,
+          3
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "inclusionAI",
+        "Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1 model card",
+        "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1",
+        null,
+        "2026-12-28"
+      ],
+      [
+        "Hugging Face",
+        "Repository commit history (official quantizations, December 27)",
+        "https://huggingface.co/api/models/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1/commits/main",
+        "2026-12-27",
+        "2026-12-28"
+      ],
+      [
+        "inclusionAI",
+        "Uni-Merge project and methods",
+        "https://www.inclusion-ai.org/Uni-merge/",
+        null,
+        "2026-12-28"
+      ]
+    ],
+    "related": [
+      [
+        "/providers/inclusion-ai/",
+        "inclusionAI"
+      ],
+      [
+        "/categories/text/",
+        "Text and reasoning"
+      ]
+    ],
+    "checkedAt": "2026-12-28T12:10:05Z"
+  },
+  {
+    "id": "china-bank-ai-cybersecurity-budgets-2026-12-28",
+    "title": "Chinese banks plan higher security spending amid AI-related risks, Reuters reports",
+    "category": "industry",
+    "publishedDate": "2026-12-28",
+    "publishedTime": null,
+    "timezone": null,
+    "summary": [
+      [
+        "Reuters reported, citing unnamed industry sources, that three major Chinese state-owned lenders plan cybersecurity budget increases of approximately 10–15% in 2027. The reported spending priorities include stronger security controls and trials of quantum-resistant encryption. The named banks did not immediately comment.",
+        [
+          1
+        ]
+      ],
+      [
+        "The report also describes procurement notices seeking post-quantum security technology. This is evidence of preparations, not confirmation that the budgets have been approved or that existing banking encryption has already been replaced.",
+        [
+          1
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Reuters",
+        "Chinese banks to raise cybersecurity spending in 2027 as AI hacking fears mount, sources say",
+        "https://www.reuters.com/world/chinese-banks-raise-cybersecurity-spending-2027-ai-hacking-fears-mount-sources-2026-12-28/",
+        "2026-12-28",
+        "2026-12-28"
+      ]
+    ],
+    "related": [
+      [
+        "/providers/deepseek/",
+        "DeepSeek"
+      ],
+      [
+        "/providers/google/",
+        "Google DeepMind"
+      ]
+    ],
+    "checkedAt": "2026-12-28T12:10:05Z"
+  },
+  {
     "id": "china-draft-ai-law-first-review-2026-12-28",
     "title": "China submits draft general AI law for first review",
     "category": "industry",
