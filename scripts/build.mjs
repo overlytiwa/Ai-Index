@@ -24,13 +24,15 @@ const lifecycleLabels = {
   research:'Research release', unknown:'Status unverified',
 };
 const nav = [['/','Overview'],['/categories/','Categories'],['/providers/','Providers'],['/models/','Models'],['/benchmarks/','Benchmarks'],['/coverage/','Coverage'],
-  ['/tutorials/','Tutorials'],['/news/','AI News'],['/glossary/','Glossary'],['/changes/','Changes'],['/editorial/','Editorial policy']];
+  ['/tutorials/','Tutorials'],['/news/','AI News'],['/glossary/','Glossary'],['/changes/','Changes'],['/contact/','Contact']];
 const searchIndex = [];
 const sortTitle = (a,b) => a.title.localeCompare(b.title, 'en');
 const escape = value => String(value).replace(/[&<>"']/g, c => ({
   '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;',
 }[c]));
 const slug = value => value.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const contactEmail = 'aiindex@overly.cc';
+const emailLink = (subject,label) => link('mailto:' + contactEmail + '?subject=' + encodeURIComponent(subject), label);
 const link = (path,label) => `<a href="${escape(path)}">${escape(label)}</a>`;
 const section = (id,title,markup) => `<section><h2 id="${id}">${escape(title)}</h2>${markup}</section>`;
 const para = text => `<p>${escape(text)}</p>`;
@@ -187,10 +189,10 @@ function layout({ title, description, rootPath, body, crumb, sections = [], side
     </main>
     <aside class="side">${sections.length ? `<nav aria-label="On this page"><h2>On this page</h2>
       <ul>${sections.map(([id,label]) => `<li>${link('#' + id,label)}</li>`).join('')}</ul></nav>` : ''}${side}
-      <h2>About this edition</h2><p>${link('/changes/','Revision history')}<br>${link('/editorial/','How we verify sources')}</p>
+      <h2>About this edition</h2><p>${link('/changes/','Revision history')}<br>${link('/contact/','Suggest a model or report a correction')}</p>
     </aside>
   </div>
-  <footer class="footer"><div class="wrap"><span>${site}</span><span>${link('/editorial/','Editorial policy')} · ${link('/changes/','Changes')}</span></div></footer>
+  <footer class="footer"><div class="wrap"><span>${site}</span><span>${link('/contact/','Contact')} · ${link('/changes/','Changes')}</span></div></footer>
 </body>
 </html>
 `;
@@ -217,7 +219,7 @@ function validate() {
   }
   const newsCategoryIds = new Set(newsCategories.map(item => item.id));
   const knownRoutes = new Set([
-    '/', '/categories/', '/providers/', '/models/', '/coverage/', '/tutorials/', '/news/', '/glossary/', '/changes/', '/editorial/',
+    '/', '/categories/', '/providers/', '/models/', '/coverage/', '/tutorials/', '/news/', '/glossary/', '/changes/', '/contact/',
     ...categories.map(item => '/categories/' + item.id + '/'),
     ...providers.map(item => '/providers/' + item.id + '/'),
     ...models.map(item => '/models/' + item.id + '/'),
@@ -377,7 +379,7 @@ await page('/coverage/',{
         ${scope ? `<p><strong>Source scope.</strong> ${escape(scope.scope)}</p>${auditLinks(scope.urls)}
           <p><strong>Remaining audit.</strong> ${escape(scope.gap)}</p>` : '<p>Provider lifecycle audit pending.</p>'}`);
     }).join('')}`,
-},{kind:'Editorial'});
+},{kind:'Reference'});
 await page('/tutorials/',{
   title:'Tutorials',rootPath:'/tutorials/',description:'Practical AI workflows from first prompts to evaluation.',
   sections:[['beginner','Beginner'],['advanced','Advanced']],
@@ -497,7 +499,7 @@ for(const p of providers) {
       ${section('technology','Technology and families',technology)}
       ${section('access','Access and tradeoffs',access)}
       ${section('models','Model catalog',`<p>${link('/coverage/#' + p.id,'Coverage and source gaps')}</p>` + table(['Model','Family','Status','Cost','Usage'],modelRows,'Models from ' + p.title))}
-      ${section('workflow','Practical workflow',`<div class="guidance"><p><strong>Editorial guidance.</strong> ${escape(p.workflow.join(' '))}</p>
+      ${section('workflow','Practical workflow',`<div class="guidance"><p><strong>Practical guidance.</strong> ${escape(p.workflow.join(' '))}</p>
         <h3>Example task</h3><blockquote>${escape(p.prompt)}</blockquote><p><strong>Check the result.</strong> ${escape(p.check)}</p></div>`)}
       ${section('related','See also',`<p>${comma(p.related.map(providerLink))}</p>${attachedTutorials.length ? list(tutorialRows(attachedTutorials)) : ''}`)}
       ${f.references()}`,
@@ -552,7 +554,7 @@ for(const t of tutorials) {
     sections:[['steps','Steps'],['example','Worked example'],['related','See also'],['references','References']],
     body:`<p class="lead">${escape(t.description)}</p>${timeNote(t.verified)}${f.claim(t.lead)}
       ${section('steps','Steps',`<ol class="steps">${t.steps.map(([title,detail])=>`<li><strong>${escape(title)}</strong>${para(detail)}</li>`).join('')}</ol>`)}
-      ${section('example','Worked example',`<div class="guidance"><p><strong>Editorial guidance.</strong></p>
+      ${section('example','Worked example',`<div class="guidance"><p><strong>Practical guidance.</strong></p>
         <blockquote>${escape(t.prompt)}</blockquote><p><strong>Check the result.</strong> ${escape(t.check)}</p></div>`)}
       ${section('related','See also',`<p>${comma([...t.related.map(providerLink),...t.categories.map(categoryLink)])}</p>
         ${guides.length ? `<p><strong>Model walkthroughs.</strong> ${comma(guides.map(m=>link('/models/' + m.id + '/#how-to-use',m.title)))}</p>` : ''}`)}
@@ -571,19 +573,14 @@ await page('/changes/',{
   title:'Revision history',rootPath:'/changes/',description:'Dated changes to the AI Index encyclopedia.',
   body:`<p class="lead">Material changes to the encyclopedia are recorded here.</p>${[...revisions].reverse().map(r =>
     `<section><h2>${escape(r.title)}</h2><p class="meta">${date(r.date)}</p>${para(r.detail)}${r.links?.length ? `<p>${comma(r.links.map(([path,title])=>link(path,title)))}</p>` : ''}</section>`).join('')}`,
-},{kind:'Editorial'});
-await page('/editorial/',{
-  title:'Editorial policy',rootPath:'/editorial/',description:'How AI Index scopes, cites and updates its coverage.',
-  sections:[['scope','Scope'],['evidence','Evidence'],['updates','Revisions']],
-  body:`<p class="lead">AI Index is a reference work for readers who need to identify an AI system, see how it is accessed, and follow the evidence for factual claims.</p>
-    ${section('scope','Scope',para('Provider pages describe organizations and their products. Models and checkpoints are tracked in the catalog. A task category can include multiple providers, and a provider can appear in multiple categories. This edition covers the providers in the initial editorial scope.'))}
-    ${section('evidence','Evidence',`<ul class="steps"><li>Use technical documentation, model cards and release records for availability, identifiers and capabilities.</li>
-    <li>Use published research and independent evidence when interpreting performance or comparative claims. Identify the evaluation setup with any score.</li>
-    <li>Attach numbered references to factual claims. Record the checked date and a publication date when the source provides one.</li>
-    <li>Distinguish hands-on editorial guidance and example inputs from documented claims about a system.</li>
-    <li>Check the license and access surface for the exact checkpoint. Terms, support and capabilities may vary across releases.</li></ul>`)}
-    ${section('updates','Revisions',para('Check a provider’s primary documentation and changelog for changes. Verify the affected statement, amend the smallest relevant entry, and record the change in the revision history. An article’s verification date tracks the last meaningful review of that article.'))}`,
-},{kind:'Editorial'});
+},{kind:'Reference'});
+await page('/contact/',{
+  title:'Contact',rootPath:'/contact/',description:'Suggest a missing AI model, report incorrect information, or request a change by email.',
+  sections:[['models','Suggest a model'],['corrections','Report a correction']],
+  body:`<p class="lead">AI Index is read-only for visitors. To suggest an addition or change, email ${link('mailto:' + contactEmail,contactEmail)}. Suggestions are reviewed before publication.</p>
+    ${section('models','Suggest a model',`<p>Include the model name, provider, official model card or release announcement, and any relevant information about availability or pricing.</p><p>${emailLink('AI Index: Model suggestion','Email a model suggestion')}</p>`)}
+    ${section('corrections','Report a correction',`<p>Include a link to the AI Index page, the information that should change, and a reliable source supporting the correction.</p><p>${emailLink('AI Index: Correction','Email a correction')}</p>`)}`,
+},{kind:'Reference'});
 await page('/search/',{
   title:'Search',description:'Search AI Index by provider, model, capability, or term.',
   body:'<p id="search-status" role="status">Enter a provider, model, capability, or term in the search box.</p><ul id="search-results" class="entry-list"></ul><noscript><p>Search requires JavaScript. The navigation above opens the full directories.</p></noscript>',
@@ -600,7 +597,7 @@ await writeFile(join(dist,'coverage-data.json'),JSON.stringify({
   benchmarkCoverage:benchmarkStats,
   accessCoverage:{checked:pricingChecked,models:models.length,labels:accessCounts(models),unverified:models.filter(m=>m.pricing.some(r=>r.type==='unknown')).map(m=>m.id)},
   articleAudit:{
-    providers:providers.map(p=>({id:p.id, scope:'Cited profile and worked editorial example',
+    providers:providers.map(p=>({id:p.id, scope:'Cited profile and worked practical example',
       workflowCoverage:gradeCounts(models.filter(model=>model.provider===p))})),
     categories:categories.map(c=>({id:c.id,scope:'Task definition and evaluation method',
       tutorials:tutorials.filter(t=>t.categories.includes(c.id)).map(t=>t.id)})),

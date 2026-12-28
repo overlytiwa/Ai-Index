@@ -53,7 +53,16 @@ assert.match(html.get('/models/gpt-5-4/index.html'),/Hosted API/);
 assert.match(html.get('/models/gpt-image-2/index.html'),/Published|April 21, 2026/);
 assert.match(html.get('/models/h2o-gbm/index.html'),/Trainable estimator/);
 assert.match(html.get('/tutorials/backtest-a-forecast/index.html'),/Worked example/);
-assert.match(html.get('/editorial/index.html'),/independent evidence/);
+assert.ok(!html.has('/editorial/index.html'));
+const contact = html.get('/contact/index.html');
+assert.match(contact,/read-only for visitors/);
+assert.match(contact,/mailto:aiindex@overly\.cc\?subject=AI%20Index%3A%20Model%20suggestion/);
+assert.match(contact,/mailto:aiindex@overly\.cc\?subject=AI%20Index%3A%20Correction/);
+for (const [path, markup] of html) {
+  assert.ok(markup.includes('href="/contact/"'), path + ' missing contact navigation');
+  assert.doesNotMatch(markup, /href="\/editorial\/"/i, path);
+  assert.doesNotMatch(markup, /<form[^>]+method=["']post["']|\scontenteditable(?:\s|=|>)/i, path);
+}
 assert.ok(newsItems.length >= 4);
 assert.equal(new Set(newsItems.map(n=>n.id)).size,newsItems.length);
 for (const item of newsItems) assert.ok(html.get("/news/"+item.id+"/index.html"),item.id);

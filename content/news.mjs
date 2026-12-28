@@ -1457,8 +1457,8 @@ export const newsItems = [
         "Text and reasoning"
       ],
       [
-        "/editorial/",
-        "Editorial policy"
+        "/coverage/",
+        "Coverage audit"
       ]
     ]
   },
@@ -1899,7 +1899,7 @@ export const newsItems = [
     ],
     related: [
       ['/categories/text/', 'Text and reasoning systems'],
-      ['/editorial/', 'AI Index editorial policy'],
+      ['/coverage/', 'AI Index coverage audit'],
     ],
   },
   {
@@ -1919,7 +1919,7 @@ export const newsItems = [
       ['/providers/openai/', 'OpenAI'],
       ['/providers/anthropic/', 'Anthropic'],
       ['/providers/google/', 'Google and Google DeepMind'],
-      ['/editorial/', 'AI Index editorial policy'],
+      ['/coverage/', 'AI Index coverage audit'],
     ],
   },
 ];

@@ -73,7 +73,7 @@ export const revisions = [
    detail:'Separated the Hy4.1 flash INT4 checkpoint, added source-backed model usage guides for both variants and both Hunyuan3D 2.1 components, and published three sourced AI News stories.',
    links:[['/providers/tencent/','Tencent Hunyuan'],['/news/','AI News'],['/coverage/','Coverage audit']]},
 
-  {date: verified, title: 'First editorial edition', detail: 'Established the task taxonomy, provider profiles, model catalog, tutorials and source policy.'},
+  {date: verified, title: 'First edition', detail: 'Established the task taxonomy, provider profiles, model catalog, tutorials and source policy.'},
   {
     date: verified,
     title: 'Coverage expanded to 30 providers',
@@ -123,6 +123,7 @@ export const revisions = [
     links: [['/benchmarks/systems/', 'Benchmark-listed systems'], ['/models/', 'Model catalog']],
   },
   {date:'2026-12-28',title:'OpenMOSS checkpoint inventory',detail:'Added 39 publisher-documented checkpoints with exact model cards, access terms, and three separately noted compatibility artifacts. Added model-specific tutorials and source-reported simulation benchmarks.',links:[['/providers/openmoss/','OpenMOSS'],['/coverage/','Coverage audit']]},
+  {date:'2026-12-28',title:'Reader suggestions by email',detail:'Replaced the policy page with a contact page for model suggestions and corrections. Public visitors cannot edit the encyclopedia.',links:[['/contact/','Contact']]},
 ];
 
 export const glossarySources = [
