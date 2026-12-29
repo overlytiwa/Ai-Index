@@ -72,7 +72,9 @@ export function addBenchmarkGap(p) {
   if(p.id==='moonshot' && !models.some(m=>m[0]==='moonshotai-kimi-k3-2-flash')){
     const ref1=sources.push(['Vercel','Kimi K3.2 Flash now available through AI Gateway','https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway','2026-12-25',checked]);
     const ref2=sources.push(['OpenRouter','Kimi K3.2 Flash model and API reference','https://openrouter.ai/moonshotai/kimi-k3.2-flash','2026-12-25',checked]);
-    models.push(['moonshotai-kimi-k3-2-flash','Kimi K3.2 Flash','Kimi K3','moonshotai/kimi-k3.2-flash',['text','code'],'Documented third-party hosted API','Vercel AI Gateway and OpenRouter list this reasoning model with about one million tokens of context. OpenRouter lists text, image and video inputs with text output.',[ref1,ref2],'Hosted model release',{status:'available',surface:'Vercel AI Gateway and OpenRouter',identifiers:[],benchmarkGap:true}]);
+    const ref3=sources.push(['Moonshot AI','Kimi K3.2 Flash API quickstart','https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart',null,'2026-12-29']);
+    const ref4=sources.push(['Moonshot AI','Kimi K3.2 Flash pricing and access','https://www.kimi.ai/resources/kimi-k3-2-flash-pricing',null,'2026-12-29']);
+    models.push(['moonshotai-kimi-k3-2-flash','Kimi K3.2 Flash','Kimi K3','moonshotai/kimi-k3.2-flash',['text','code'],'Hosted API','Moonshot documents first-party access to kimi-k3.2-flash with a 1,048,576-token context, reasoning, image and video input and usage-based billing. Vercel AI Gateway and OpenRouter also list the model.',[ref1,ref2,ref3,ref4],'Hosted model release',{status:'available',surface:'Kimi API Platform, Vercel AI Gateway and OpenRouter',identifiers:['kimi-k3.2-flash'],benchmarkGap:true}]);
   }
   return {...p,sources,models,categories};
 }

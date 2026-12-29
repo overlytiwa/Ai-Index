@@ -9,6 +9,242 @@ export const newsCategories = [
 
 export const newsItems = [
   {
+    "id": "google-gemini-testing-environment-breach-2026-12-29",
+    "title": "Google discloses theft of code associated with two Gemini 4 models",
+    "category": "industry",
+    "publishedDate": "2026-12-29",
+    "publishedTime": null,
+    "timezone": null,
+    "summary": [
+      [
+        "Google disclosed on December 29 that an unauthorized party copied code associated with Gemini 4 Hydrogen and Gemini 4 Carbon after entering a cloud testing environment on December 24–25. Its security team stopped access and is working with law enforcement.",
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        "Google reports no evidence of model alteration, insider involvement or unauthorized access to customer, user or training data. The disclosure does not specify whether the copied material included trained model parameters, training software or inference components.",
+        [
+          1,
+          2
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Google",
+        "Disclosure of unauthorized exfiltration from a testing environment",
+        "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+        "2026-12-29",
+        "2026-12-29"
+      ],
+      [
+        "Reuters",
+        "Google reports theft of code associated with two Gemini models",
+        "https://www.reuters.com/technology/google-says-attacker-stole-code-two-gemini-ai-models-testing-environment-breach-2026-12-29/",
+        "2026-12-29",
+        "2026-12-29"
+      ]
+    ],
+    "related": [
+      [
+        "/providers/google/",
+        "Google"
+      ],
+      [
+        "/models/gemini-4-hydrogen/",
+        "Gemini 4 Hydrogen"
+      ],
+      [
+        "/models/gemini-4-carbon/",
+        "Gemini 4 Carbon"
+      ]
+    ],
+    "checkedAt": "2026-12-29T17:01:07Z"
+  },
+  {
+    "id": "robbyant-series-a-2026-12-29",
+    "title": "Robbyant announces a 6 billion yuan Series A financing for embodied AI",
+    "category": "industry",
+    "publishedDate": "2026-12-29",
+    "publishedTime": null,
+    "timezone": null,
+    "summary": [
+      [
+        "Ant Group-founded robotics company Robbyant announced a 6 billion yuan Series A financing on December 29. According to its statement, reported by Reuters and the South China Morning Post, more than 20 investors participated.",
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        "The company says the proceeds are intended to advance general-purpose foundation models for embodied systems and bring its technology into commercial use. The financing announcement does not establish new model capabilities or benchmark performance.",
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Reuters",
+        "Robbyant announces Series A financing",
+        "https://www.reuters.com/world/asia-pacific/ant-group-founded-ai-firm-robbyant-raises-840-million-funding-round-2026-12-29/",
+        "2026-12-29",
+        "2026-12-29"
+      ],
+      [
+        "South China Morning Post",
+        "Robbyant's first funding round",
+        "https://www.scmp.com/tech/tech-trends/article/3379636/ant-groups-embodied-ai-spin-off-robbyant-raises-us8962-million-maiden-funding-round",
+        "2026-12-29",
+        "2026-12-29"
+      ],
+      [
+        "Robbyant",
+        "Embodied AI research repositories",
+        "https://github.com/Robbyant",
+        null,
+        "2026-12-29"
+      ]
+    ],
+    "related": [
+      [
+        "/categories/robotics/",
+        "Robotics and action control"
+      ]
+    ],
+    "checkedAt": "2026-12-29T17:01:07Z"
+  },
+  {
+    "id": "meta-stem-fission-release-announcement-2026-12-28",
+    "title": "Meta researchers announce MIT-licensed Stem Fission source separation models",
+    "category": "models",
+    "publishedDate": "2026-12-28",
+    "publishedTime": "21:28",
+    "timezone": "UTC",
+    "summary": [
+      [
+        "A lead author announced the open release of Stem Fission weights and inference code on December 28, following a December 17 research preprint. The publisher repository contains three variants for separating a musical mixture into component tracks or removing vocal reverberation. The weight repository was created on December 24 and identifies an MIT license.",
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      [
+        "The authors report a mean cSDR of 14.97 dB across the four target stems on MUSDB18-HQ; their stricter joint evaluation gives 14.48 dB. These figures come from the authors rather than an independent evaluation.",
+        [
+          4
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Reuben Dunn",
+        "Stem Fission release announcement",
+        "https://news.ycombinator.com/item?id=51094636",
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      [
+        "Meta",
+        "Stem Fission implementation and license",
+        "https://github.com/facebookresearch/stem-fission",
+        null,
+        "2026-12-29"
+      ],
+      [
+        "Meta",
+        "Stem Fission model card",
+        "https://huggingface.co/facebook/stem-fission",
+        null,
+        "2026-12-29"
+      ],
+      [
+        "Dunn et al.",
+        "Stem Fission research paper",
+        "https://arxiv.org/abs/2612.27694",
+        "2026-12-17",
+        "2026-12-29"
+      ]
+    ],
+    "related": [
+      [
+        "/providers/meta/",
+        "Meta"
+      ],
+      [
+        "/categories/audio/",
+        "Audio"
+      ]
+    ],
+    "checkedAt": "2026-12-29T17:01:07Z"
+  },
+  {
+    "id": "moonshot-kimi-k32-flash-first-party-api-2026-12-28",
+    "title": "Moonshot AI makes Kimi K3.2 Flash available through its own API",
+    "category": "models",
+    "publishedDate": "2026-12-28",
+    "publishedTime": null,
+    "timezone": null,
+    "summary": [
+      [
+        "Moonshot's December 28 API availability announcement follows the earlier listings on Vercel and OpenRouter. Its first-party quickstart identifies kimi-k3.2-flash, with a context capacity of 1,048,576 tokens and image and video input support.",
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      [
+        "Moonshot lists usage-based charges of US$0.30 for uncached input, US$1.20 for output, and US$0.006 for cache hits per million tokens. The API charges separately for cache writes. The announcement concerns hosted access and does not establish availability of downloadable weights.",
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Moonshot AI",
+        "Announcement of Kimi K3.2 Flash API availability",
+        "https://x.com/Kimi_Moonshot/status/2137580165806903682",
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      [
+        "Moonshot AI",
+        "Kimi K3.2 Flash API quickstart",
+        "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
+        null,
+        "2026-12-29"
+      ],
+      [
+        "Moonshot AI",
+        "Kimi K3.2 Flash pricing and access",
+        "https://www.kimi.ai/resources/kimi-k3-2-flash-pricing",
+        null,
+        "2026-12-29"
+      ]
+    ],
+    "related": [
+      [
+        "/providers/moonshot/",
+        "Moonshot AI"
+      ],
+      [
+        "/models/moonshotai-kimi-k3-2-flash/",
+        "Kimi K3.2 Flash"
+      ]
+    ],
+    "checkedAt": "2026-12-29T17:01:07Z"
+  },
+  {
     "id": "fca-ai-agent-consumer-warning-2026-12-29",
     "title": "UK financial watchdog warns consumers against sharing banking logins with AI agents",
     "category": "industry",
@@ -473,10 +709,16 @@ export const newsItems = [
         ]
       ],
       [
-        "A technical investigation published by LiteLoaderCC found that an offline run of one Windows version generated a report containing 136 fields, including device and security configuration information. That test establishes what the client could inspect, not which fields were transmitted by each affected account. The number of affected accounts and retention of any collected data remain unconfirmed.",
+        "An offline Windows test published by LiteLoaderCC produced a report with 136 fields, including device and security settings. The test established which data the client could inspect, not which fields had been sent for every account.",
         [
           1,
           3
+        ]
+      ],
+      [
+        "In a December 29 help-center update, Anthropic said the trial covered less than 10% of individual Free, Pro, Max and Ultra accounts and did not cover Team or Enterprise. It says it did not inspect conversations, documents or text entered by users. Anthropic says it is deleting the collected information, and that updating Claude Desktop removes the disabled test code.",
+        [
+          4
         ]
       ]
     ],
@@ -501,6 +743,13 @@ export const newsItems = [
         "https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/README.en.md",
         null,
         "2026-12-28"
+      ],
+      [
+        "Anthropic",
+        "Removing a fraud prevention test from Claude",
+        "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+        "2026-12-29",
+        "2026-12-29"
       ]
     ],
     "related": [
@@ -509,7 +758,7 @@ export const newsItems = [
         "Anthropic"
       ]
     ],
-    "checkedAt": "2026-12-28T12:10:05Z"
+    "checkedAt": "2026-12-29T17:01:07Z"
   },
   {
     "id": "inclusionai-unimerge-gguf-2026-12-27",

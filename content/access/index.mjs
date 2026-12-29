@@ -195,6 +195,10 @@ function extraSurfaces(m) {
   return [];
 }
 export function accessFor(m) {
+  if(m.id==='moonshotai-kimi-k3-2-flash') return [
+    row('paid','Kimi API Platform','US$0.30 uncached input, US$1.20 output and US$0.006 cache hits per million tokens. Cache writes: US$0.30 (5 minutes) or US$0.60 (1 hour) per million tokens.','1,048,576-token context window. Minimum account funding US$1; current free allocation and account-specific rate limits are not confirmed.','Hosted service terms',[source('Moonshot AI','Kimi K3.2 Flash API quickstart','https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart','2026-12-29'),source('Moonshot AI','Model pricing and access','https://www.kimi.ai/resources/kimi-k3-2-flash-pricing','2026-12-29')]),
+    row('unknown','OpenRouter and Vercel AI Gateway','Third-party hosting prices and access are separate from Kimi API billing.','Check the current provider and account limits.','Hosted service terms',m.refs.slice(0,2).map(i=>m.provider.sources[i-1]))
+  ];
   if(m.lifecycle.benchmarkGap) return [row('unknown',m.lifecycle.surface,'Current price not confirmed.','Current usage limits are not confirmed.','Not verified',m.refs.map(i=>m.provider.sources[i-1]))];
   const rows=[];
   const local=localOverride(m)||checkpoint(m);
