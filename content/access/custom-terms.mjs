@@ -1,4 +1,5 @@
 export const customTerms = {
+  "magi-model-community-license": ["limited", "No-charge non-commercial use only; any commercial use, including internal evaluation by a for-profit organization and hosted service operation, needs written permission. Model or outputs may not be used to train another model without permission.", "https://huggingface.co/sand-ai/MAGI-2/blob/main/LICENSE"],
   "deepseek": [
     "limited",
     "Royalty-free local use; model-use restrictions and redistribution terms apply.",

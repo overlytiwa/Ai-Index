@@ -9,6 +9,193 @@ export const newsCategories = [
 
 export const newsItems = [
   {
+    "id": "fca-ai-agent-consumer-warning-2026-12-29",
+    "title": "UK financial watchdog warns consumers against sharing banking logins with AI agents",
+    "category": "industry",
+    "publishedDate": "2026-12-29",
+    "publishedTime": "00:04",
+    "timezone": "UTC",
+    "checkedAt": "2026-12-29T08:02:08Z",
+    "summary": [
+      [
+        "The UK's Financial Conduct Authority warned users about handing banking login credentials to AI agents, Reuters reported on December 29. Approximately one in eight surveyed adults said they would allow an AI agent to invest £100 without approving each trade.",
+        [
+          1
+        ]
+      ],
+      [
+        "The FCA's consumer guidance explains that giving an agent access to an account carries risks distinct from asking it for information. It identifies regulated open banking as an alternative to disclosing passwords, and recommends checking permissions and material information independently.",
+        [
+          2,
+          3
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Reuters",
+        "UK watchdog on sharing bank details with AI agents",
+        "https://www.reuters.com/legal/litigation/uk-watchdog-tells-consumers-not-share-bank-details-with-ai-agents-2026-12-29/",
+        "2026-12-29",
+        "2026-12-29"
+      ],
+      [
+        "FCA",
+        "Consumer guidance for personal AI agents",
+        "https://www.fca.org.uk/consumers/using-personal-ai-agents",
+        null,
+        "2026-12-29"
+      ],
+      [
+        "FCA",
+        "Approach to agentic AI",
+        "https://www.fca.org.uk/firms/innovation/ai-approach/agentic-ai",
+        null,
+        "2026-12-29"
+      ]
+    ],
+    "related": [
+      [
+        "/categories/text/",
+        "Text and reasoning"
+      ]
+    ]
+  },
+  {
+    "id": "sand-ai-magi-2-weights-2026-12-28",
+    "title": "Sand.ai releases MAGI-2 audiovisual generation weights under a non-commercial license",
+    "category": "models",
+    "publishedDate": "2026-12-28",
+    "publishedTime": null,
+    "timezone": null,
+    "checkedAt": "2026-12-29T08:02:08Z",
+    "summary": [
+      [
+        "Sand.ai published the main MAGI-2 checkpoint and accompanying inference code, with the release reported December 28. The card describes a 482-billion-parameter mixture-of-experts model activating approximately 27 billion parameters for each token, generating synchronized video and sound. The full BF16 transformer weighs roughly 965 GB.",
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      [
+        "The new weight license allows no-charge non-commercial use but requires written agreement for commercial uses, including internal evaluation by for-profit organizations. The official BF16 runtime specifies eight GPUs of approximately 240 GB each, distinct from the earlier Apache-2.0 MAGI-2 Preview checkpoint.",
+        [
+          1,
+          2,
+          4
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Sand.ai",
+        "MAGI-2 model card",
+        "https://huggingface.co/sand-ai/MAGI-2",
+        null,
+        "2026-12-29"
+      ],
+      [
+        "Sand.ai",
+        "MAGI-2 inference code and license",
+        "https://github.com/SandAI-org/MAGI-2",
+        null,
+        "2026-12-29"
+      ],
+      [
+        "RuntimeWire",
+        "Report on December 28 weight release",
+        "https://runtimewire.com/article/sand-ai-magi-2-base-model-weights-license",
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      [
+        "Sand.ai",
+        "MAGI-2 Preview model card",
+        "https://huggingface.co/sand-ai/MAGI-2-preview",
+        null,
+        "2026-12-29"
+      ]
+    ],
+    "related": [
+      [
+        "/providers/sand-ai/",
+        "Sand.ai"
+      ],
+      [
+        "/models/sand-ai-magi-2/",
+        "MAGI-2"
+      ],
+      [
+        "/categories/video/",
+        "Video"
+      ]
+    ]
+  },
+  {
+    "id": "ant-digital-dt-ocr-2026-12-28",
+    "title": "Ant Digital Technologies publishes DT-OCR-1.0 document recognition weights",
+    "category": "models",
+    "publishedDate": "2026-12-28",
+    "publishedTime": null,
+    "timezone": null,
+    "checkedAt": "2026-12-29T08:02:08Z",
+    "summary": [
+      [
+        "Ant Digital Technologies published DT-OCR-1.0 in the inclusionAI registry on December 28. The 0.8B-class Qwen3.5-derived recognition checkpoint processes cropped text, equations and tables. A separate document pipeline detects the page layout and assembles structured outputs.",
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      [
+        "The publisher reports overall scores of 97.83 on OmniDocBench v1.6 and 94.07 on Real5-OmniDocBench. The two datasets are different, and the numbers are not independent replications. The model card identifies Apache 2.0 licensing and documents local Transformers and vLLM usage.",
+        [
+          1,
+          2
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Ant Digital Technologies",
+        "DT-OCR-1.0 model card",
+        "https://huggingface.co/inclusionAI/DT-OCR-1.0",
+        null,
+        "2026-12-29"
+      ],
+      [
+        "Ant Digital Technologies",
+        "Document recognition pipeline and instructions",
+        "https://github.com/ant-research/DT-OCR",
+        null,
+        "2026-12-29"
+      ],
+      [
+        "Hugging Face",
+        "DT-OCR-1.0 registry creation timestamp",
+        "https://huggingface.co/api/models/inclusionAI/DT-OCR-1.0",
+        null,
+        "2026-12-29"
+      ]
+    ],
+    "related": [
+      [
+        "/providers/inclusion-ai/",
+        "inclusionAI"
+      ],
+      [
+        "/models/inclusionai-dt-ocr-1-0/",
+        "DT-OCR-1.0"
+      ],
+      [
+        "/categories/documents/",
+        "Documents"
+      ]
+    ]
+  },
+  {
     "id": "zettabyte-self-service-gpu-cloud-2026-12-28",
     "title": "Zettabyte opens self-service GPU rentals for AI training and inference",
     "category": "industry",

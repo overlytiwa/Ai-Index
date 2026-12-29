@@ -1,3 +1,5 @@
+import dec29 from './registry-dec29.mjs';
+export {dec29 as recentRegistry};
 import openmoss from './registry-openmoss.mjs';
 import r0 from './registry-minimaxai.mjs';
 import r1 from './registry-prior-labs.mjs';
@@ -23,4 +25,4 @@ import r20 from './registry-stabilityai.mjs';
 import r21 from './registry-tencent.mjs';
 import r22 from './registry-zai-org.mjs';
 export const registryChecked = "2026-12-27";
-export const repositoryAccess = Object.assign({}, r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16, r17, r18, r19, r20, r21, r22, openmoss);
+export const repositoryAccess = Object.assign({}, r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16, r17, r18, r19, r20, r21, r22, openmoss, dec29);

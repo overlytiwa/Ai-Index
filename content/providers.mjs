@@ -1,3 +1,4 @@
+import {addDec29,sandProvider} from './inventory/dec29.mjs';
 import { openMossProvider } from './inventory/openmoss.mjs';
 import { addBenchmarkGap, benchmarkProviders } from './inventory/benchmark-gap.mjs';
 import { newProviders } from './inventory/new-providers.mjs';
@@ -10,4 +11,4 @@ import { expandedMedia } from './expanded-media.mjs';
 
 import { expandedSpecialists } from './expanded-specialists.mjs';
 
-export const providers = [...core, ...media, ...specialists, ...expandedModels, ...expandedMedia, ...expandedSpecialists, ...newProviders, openMossProvider].map(addInventory).map(addBenchmarkGap).concat(benchmarkProviders);
+export const providers = [...core, ...media, ...specialists, ...expandedModels, ...expandedMedia, ...expandedSpecialists, ...newProviders, openMossProvider,sandProvider].map(addInventory).map(addDec29).map(addBenchmarkGap).concat(benchmarkProviders);

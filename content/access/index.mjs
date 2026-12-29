@@ -1,4 +1,4 @@
-import { repositoryAccess, registryChecked } from './registry.mjs';
+import { repositoryAccess, registryChecked, recentRegistry } from './registry.mjs';
 import { customTerms } from './custom-terms.mjs';
 
 // Access describes the specific surface, not a blanket claim about a provider.
@@ -71,7 +71,7 @@ function checkpoint(m) {
   if(!url?.startsWith('https://huggingface.co/')) return null;
   const key = new URL(url).pathname.slice(1);
   const data=repositoryAccess[key];
-  const recordChecked=m.provider.id==='openmoss'?'2026-12-28':registryChecked;
+  const recordChecked=recentRegistry[key]?'2026-12-29':m.provider.id==='openmoss'?'2026-12-28':registryChecked;
   const card=source(m.provider.title,'Publisher model card and access terms',url,recordChecked);
   if(!data) return row('unknown','Checkpoint repository','Price and download access not confirmed.','Download requirements and license terms are not confirmed. '+noHosted,'Not verified',[card]);
   let [license,name,gate]=data;
@@ -140,6 +140,7 @@ function hosted(m) {
       return exact ? limited('Voyage API','First '+exact[0]+' tokens free per account; then '+exact[1]+' per million tokens.', 'One-time free allowance; it does not renew monthly. Batch calls are billed separately and do not use free balance. Check endpoint limits.',[src.voyage]) : row('unknown','Voyage API','Usage-based pricing; current free allowance for this exact identifier is not confirmed.','Free limits for this older model have not been confirmed.','Hosted service terms',[src.voyage]);
     }
     case 'deepgram': {
+      if(/^whisper-/.test(ident)) return row('unknown','Deepgram Whisper Cloud','Usage-based hosted billing; current price for this exact legacy option is not confirmed.','Documentation lists five concurrent PAYG requests or 15 on paid plans; processing time is capped at 20 minutes.','Hosted service terms',[src.deepgram,source('Deepgram','Whisper model options and concurrency','https://developers.deepgram.com/docs/model','2026-12-29')]);
       let rate=/flux.*multi/.test(ident)?'Flux multilingual PAYG US$0.0078/min.':/flux/.test(ident)?'Flux English PAYG US$0.0065/min (promotional rate).':/nova-2/.test(ident)?'Nova-2 existing-deployment streaming US$0.35/hour.':/nova-3/.test(ident)?'Nova-3 PAYG monolingual US$0.0048/min or multilingual US$0.0058/min (promotional rates).':'Usage billed by duration.';
       return limited('Deepgram speech API','US$200 in signup credits; pay-as-you-go after exhaustion.','One-time credit shared across eligible features; no expiry or card required to start. '+rate+' PAYG streaming STT: 150 concurrent connections; other plans differ.',[src.deepgram]);
     }
