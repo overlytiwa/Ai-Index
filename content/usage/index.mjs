@@ -7,6 +7,7 @@ import { researchWorkflows, researchRules } from './research.mjs';
 import { specialtyWorkflows, specialtyRules } from './specialty.mjs';
 
 import { openMossWorkflows, openMossRules } from './openmoss.mjs';
+import { dec30Workflows, dec30Rules } from './dec30.mjs';
 
 export const grades = {
   detailed:'Detailed workflow',
@@ -60,8 +61,9 @@ const rules = [
   ...specialtyRules,
   ...researchRules,
   ...workbenchRules,
+  ...dec30Rules,
 ];
-const recipes = {...dec29Workflows,...openMossWorkflows,...apiWorkflows,...newReleaseWorkflows,...tencentWorkflows,...specialtyWorkflows,...researchWorkflows,...workbenchWorkflows};
+const recipes = {...dec29Workflows,...openMossWorkflows,...apiWorkflows,...newReleaseWorkflows,...tencentWorkflows,...specialtyWorkflows,...researchWorkflows,...workbenchWorkflows,...dec30Workflows};
 for(const [key] of rules) {
   const recipe = recipes[key];
   if(!recipe || !recipe.title || !recipe.input || !recipe.output || !recipe.check || !recipe.limits ||
