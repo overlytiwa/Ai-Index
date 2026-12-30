@@ -2644,4 +2644,192 @@ export const newsItems = [
       ['/providers/microsoft/', 'Microsoft'],
     ],
   },
+  {
+    "id": "alibaba-qwen-image-3-5-2026-12-30",
+    "title": "Alibaba announces Qwen-Image-3.5 for generation and iterative editing",
+    "category": "models",
+    "publishedDate": "2026-12-30",
+    "publishedTime": null,
+    "timezone": null,
+    "checkedAt": "2026-12-30T12:05:18Z",
+    "summary": [
+      [
+        "The Qwen team introduced Qwen-Image-3.5 on December 30. It supports generating an image from text, generating from an input image, and successive edits; Alibaba says the new model follows instructions more closely and produces results faster than its predecessor.",
+        [
+          1
+        ]
+      ],
+      [
+        "The announcement describes using up to ten reference images together and demonstrates changes over many rounds of editing, including multilingual lettering. The demonstrations are from the publisher; they do not establish independent benchmark performance, downloadable weights, or a specific API identifier.",
+        [
+          1
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Qwen Team",
+        "Qwen-Image-3.5: From Generation to the 100th Edit",
+        "https://qwen.ai/blog?id=qwen-image-3.5",
+        "2026-12-30",
+        "2026-12-30"
+      ]
+    ],
+    "related": [
+      [
+        "/providers/alibaba/",
+        "Alibaba Cloud and Qwen"
+      ],
+      [
+        "/categories/image/",
+        "Image"
+      ]
+    ]
+  },
+  {
+    "id": "alibaba-qwen-audio-4-2026-12-30",
+    "title": "Reports describe Alibaba's Qwen-Audio-4 speech model family",
+    "category": "models",
+    "publishedDate": "2026-12-30",
+    "publishedTime": null,
+    "timezone": null,
+    "checkedAt": "2026-12-30T12:05:18Z",
+    "summary": [
+      [
+        "Securities Times and Yicai report that Alibaba introduced the Qwen-Audio-4 family on December 30. The three named systems cover interactive speech (Live), text-to-speech (TTS), and automatic speech recognition (ASR).",
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        "Securities Times and IT Home report that some post-training ran on Alibaba's own T-Head Zhenwu accelerator. IT Home also describes simultaneous speech interaction and multi-speaker transcription. These are reports of the release and capabilities; exact public endpoint identifiers, access regions and independently measured results are not established here.",
+        [
+          1,
+          3
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Securities Times",
+        "Alibaba releases the Qwen-Audio-4 speech model family (Chinese)",
+        "https://www.stcn.com/article/detail/4401369.html",
+        "2026-12-30",
+        "2026-12-30"
+      ],
+      [
+        "Yicai",
+        "Alibaba releases Qwen-Audio-4 (Chinese)",
+        "https://www.yicai.com/brief/103513307.html",
+        "2026-12-30",
+        "2026-12-30"
+      ],
+      [
+        "IT Home",
+        "Alibaba introduces Qwen-Audio-4 speech models (Chinese)",
+        "https://www.ithome.com/1/049/674.htm",
+        "2026-12-30",
+        "2026-12-30"
+      ]
+    ],
+    "related": [
+      [
+        "/providers/alibaba/",
+        "Alibaba Cloud and Qwen"
+      ],
+      [
+        "/categories/audio/",
+        "Audio"
+      ]
+    ]
+  },
+  {
+    "id": "huawei-2027-ai-compute-strategy-2026-12-30",
+    "title": "Huawei outlines AI infrastructure priorities for 2027",
+    "category": "industry",
+    "publishedDate": "2026-12-30",
+    "publishedTime": null,
+    "timezone": null,
+    "checkedAt": "2026-12-30T12:05:18Z",
+    "summary": [
+      [
+        "In his New Year message, Huawei rotating chairman Eric Xu identifies AI computing facilities, supply constraints and computing infrastructure as investment priorities for 2027. He also says Huawei plans to continue improving the compatibility of its Pangu models with its processors and releasing the family as open source.",
+        [
+          1
+        ]
+      ],
+      [
+        "Xu expects Huawei's 2026 revenue to exceed one trillion yuan and says Atlas 950 products have begun serving model developers and internet companies. The revenue figure is a company forecast, and the strategic statement does not establish new Pangu releases, audited financial results or achieved 2027 capacity.",
+        [
+          1
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Huawei",
+        "New Year message for 2027 from Eric Xu",
+        "https://www.huawei.com/en/special-release/new-year-message-2027",
+        "2026-12-30",
+        "2026-12-30"
+      ]
+    ],
+    "related": [
+      [
+        "/coverage/",
+        "AI Index coverage audit"
+      ],
+      [
+        "/providers/",
+        "Provider directory"
+      ]
+    ]
+  },
+  {
+    "id": "google-nvidia-ai-chip-output-reuters-2026-12-29",
+    "title": "Reuters reports expectations of comparable Google and NVIDIA chip production in 2027",
+    "category": "industry",
+    "publishedDate": "2026-12-29",
+    "publishedTime": null,
+    "timezone": null,
+    "checkedAt": "2026-12-30T12:05:18Z",
+    "summary": [
+      [
+        "Reuters reports that Google expects its chip production volume at outside manufacturers in 2027 to be around the same as NVIDIA's, citing two people familiar with Google's plans. A separate source told Reuters that Meta agreed to lease most of the 2027 Google TPU capacity held by Crux AI, a Google and Blackstone venture.",
+        [
+          1
+        ]
+      ],
+      [
+        "Google and Crux AI declined comment; NVIDIA and Meta did not respond to Reuters' requests, while TSMC declined to discuss individual customers. These reported expectations refer to manufacturing volumes and do not establish equivalent computing performance, revenue or confirmed deliveries.",
+        [
+          1
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Reuters",
+        "Nvidia's grip on AI market loosens as Huang's troubles persist",
+        "https://www.reuters.com/world/nvidias-grip-ai-market-loosens-huangs-troubles-persist-2026-12-29/",
+        "2026-12-29",
+        "2026-12-30"
+      ]
+    ],
+    "related": [
+      [
+        "/providers/google/",
+        "Google and Google DeepMind"
+      ],
+      [
+        "/providers/nvidia/",
+        "NVIDIA"
+      ],
+      [
+        "/providers/meta/",
+        "Meta"
+      ]
+    ]
+  },
 ];
