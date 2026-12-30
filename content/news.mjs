@@ -2623,4 +2623,25 @@ export const newsItems = [
       ['/coverage/', 'AI Index coverage audit'],
     ],
   },
+  {
+    id: 'us-house-ai-executives-hearing-2026-12-29',
+    title: 'House committee schedules AI company leaders for February hearing',
+    category: 'industry',
+    publishedDate: '2026-12-29', publishedTime: '16:13:56', timezone: 'UTC',
+    checkedAt: '2026-12-30T08:10:00Z',
+    summary: [
+      ['Reuters reports that Elon Musk, Sam Altman, Dario Amodei, Sundar Pichai and Mark Zuckerberg are scheduled to testify before the House Energy and Commerce Committee on February 9. The committee’s incoming chair said the hearing will address federal AI safeguards.', [1]],
+      ['A separate Senate committee chair said he plans to invite the company leaders, including Microsoft CEO Satya Nadella, to discuss AI’s potential effects on jobs, privacy and public health. The reported invitations are planned hearings, not enacted policy or completed testimony.', [1]],
+    ],
+    sources: [
+      ['Reuters', 'Musk, Altman among AI bosses to face US Congress as Democrats seek regulation', 'https://www.reuters.com/world/us-house-panel-sets-february-hearing-with-leading-ai-executives-2026-12-29/', '2026-12-29', '2026-12-30'],
+    ],
+    related: [
+      ['/providers/openai/', 'OpenAI'],
+      ['/providers/anthropic/', 'Anthropic'],
+      ['/providers/google/', 'Google and Google DeepMind'],
+      ['/providers/meta/', 'Meta'],
+      ['/providers/microsoft/', 'Microsoft'],
+    ],
+  },
 ];

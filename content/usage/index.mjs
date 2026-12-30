@@ -52,6 +52,7 @@ const rules = [
   ['openaiEmbedding',m=>active(m) && m.provider.id==='openai' && /^text-embedding-3-(?:small|large)$/.test(modelName(m))],
   ['geminiText',m=>active(m) && m.provider.id==='google' && has(['gemini-4-carbon','gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash-lite','gemini-3.1-flash-lite','gemini-2.5-flash-lite'],modelName(m))],
   ['deepseekChat',m=>!retired(m) && m.provider.id==='deepseek' && has(['deepseek-v4-pro','deepseek-v4-flash'],modelName(m))],
+  ['kimiK32Flash',m=>active(m) && m.provider.id==='moonshot' && has(['moonshotai/kimi-k3.2-flash','kimi-k3.2-flash'],modelName(m))],
   ...dec29Rules,
   ...openMossRules,
   ...newReleaseRules,
@@ -124,7 +125,6 @@ function missingGuide(model) {
 }
 
 export function usageFor(model) {
-  if(model.lifecycle.benchmarkGap) return missingGuide(model);
   const key = rules.find(([,matches])=>matches(model))?.[0];
   if (key) {
     const recipe = recipes[key];
@@ -137,6 +137,7 @@ export function usageFor(model) {
       example:recipe.example && {...recipe.example,text:recipe.example.text.replaceAll('@model',model.identifier)},
     };
   }
+  if(model.lifecycle.benchmarkGap) return missingGuide(model);
   return model.lifecycle.recordUrl && !retired(model) ? checkpointGuide(model) : missingGuide(model);
 }
 

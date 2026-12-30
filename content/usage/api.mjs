@@ -134,4 +134,20 @@ export const apiWorkflows = {
     check:'The expected identifier is K19. Verify the returned value and distinguish API errors from extraction mistakes.',
     limits:'Check the changelog for changes to model aliases, thinking modes, and access. Checkpoint deployment is a separate workflow.',
   },
+  kimiK32Flash:{
+    title:'Use Kimi K3.2 Flash through the first-party API',
+    sources:[ref('Moonshot AI','Kimi K3.2 Flash API quickstart','https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart'),ref('Moonshot AI','Kimi API model catalogue and pricing','https://platform.kimi.ai/docs/pricing')],
+    input:'Text messages, image content supplied through the documented image representation, or video supplied through the documented file workflow.',
+    output:'A chat completion, with optional streaming and reasoning fields according to the API reference.',
+    prerequisites:'A Moonshot AI API account with access to Kimi K3.2 Flash, a Kimi API key stored as MOONSHOT_API_KEY, and the OpenAI Python SDK.',
+    steps:[
+      ['Configure the first-party endpoint','Create a Moonshot client with base URL https://api.moonshot.ai/v1 and load the key from the environment. Do not send the credential in source code.'],
+      ['Choose the documented model identifier','Use kimi-k3.2-flash from Moonshot’s quickstart. Keep this API ID distinct from third-party routing identifiers and from the checkpoint or marketing name.'],
+      ['Send one bounded request','Start with a short fixture whose answer is known. Set reasoning_effort only to a value listed in the first-party guide; inspect the response and usage fields.'],
+      ['Add modalities or tools separately','For images, follow the guide’s supported payload route; it says public image URLs are not accepted. Use its file upload workflow for video and verify tool schemas before enabling actions.'],
+    ],
+    example:{label:'Python chat completion using Moonshot’s OpenAI-compatible API',code:true,text:'import os\nfrom openai import OpenAI\n\nclient = OpenAI(\n    api_key=os.environ["MOONSHOT_API_KEY"],\n    base_url="https://api.moonshot.ai/v1",\n)\nresult = client.chat.completions.create(\n    model="kimi-k3.2-flash",\n    messages=[{"role":"user", "content":"From this note, extract the due date: Submit by 17 April. Return the date only."}],\n)\nprint(result.choices[0].message.content)'},
+    check:'The answer should preserve 17 April without inventing a year. Check the response status, finish reason, token usage and any reasoning effort returned by the API.',
+    limits:'Context capacity, pricing, rate limits, available reasoning settings and supported modalities can change. The example is text-only and does not verify tool execution or multimedia inputs.',
+  },
 };

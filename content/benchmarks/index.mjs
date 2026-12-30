@@ -38,4 +38,5 @@ import b34 from './special.mjs';
 import b35 from './swe.mjs';
 import b36 from './openmoss.mjs';
 import dec29 from './dec29.mjs';
-export const benchmarks = reconcileBenchmarkModels([...b0,...b1,...b2,...b3,...b4,...b5,...b6,...b7,...b8,...b9,...b10,...b11,...b12,...b13,...b14,...b15,...b16,...b17,...b18,...b19,...b20,...b21,...b22,...b23,...b24,...b25,...b26,...b27,...b28,...b29,...b30,...b31,...b32,...b33,...b34,...b35,...b36,...dec29],providers);
+import dec30 from './dec30.mjs';
+export const benchmarks = reconcileBenchmarkModels([...b0,...b1,...b2,...b3,...b4,...b5,...b6,...b7,...b8,...b9,...b10,...b11,...b12,...b13,...b14,...b15,...b16,...b17,...b18,...b19,...b20,...b21,...b22,...b23,...b24,...b25,...b26,...b27,...b28,...b29,...b30,...b31,...b32,...b33,...b34,...b35,...b36,...dec29,...dec30],providers);
