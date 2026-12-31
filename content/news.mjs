@@ -8,6 +8,8 @@ export const newsCategories = [
 ];
 
 export const newsItems = [
+  {"id":"xcel-nrg-ai-data-center-power-agreements-2026-12-31","title":"Xcel Energy and NRG disclose long-term power agreements for AI data centers","category":"industry","publishedDate":"2026-12-31","publishedTime":"11:36","timezone":"UTC","checkedAt":"2026-12-31T17:00:37Z","summary":[["Xcel Energy disclosed a 20-year electricity supply contract with an unnamed hyperscale data center customer. Its December 31 filing describes about US$8 billion of additional investment to support 4.4 GW of new generating resources, including 3 GW owned by Xcel and 1.4 GW purchased through power agreements.",[1,2]],["Xcel expects to request regulatory approval in 2027. The contract assigns incremental service costs to the customer and includes credit protections; the planned generation is not yet operating. Separately, Reuters reported on December 30 that NRG agreed to provide about 1 GW to an unnamed cloud and AI customer in Texas under a 15-year contract, supporting a proposed US$3.2 billion power project.",[1,3]]],"sources":[["Xcel Energy / SEC EDGAR","Form 8-K, Item 7.01","https://www.sec.gov/Archives/edgar/data/72903/000007290326000195/xel-20261230.htm","2026-12-31","2026-12-31"],["Reuters","Xcel Energy signs AI data-center power deal with hyperscaler, to invest $8 billion","https://www.reuters.com/markets/commodities/xcel-energy-signs-ai-data-center-power-deal-with-hyperscaler-invest-8-billion-2026-12-31/","2026-12-31","2026-12-31"],["Reuters","NRG Energy to build $3.2 billion Texas plant under 15-year AI hyperscaler deal","https://www.reuters.com/business/energy/nrg-invest-32-billion-texas-gas-plant-ai-data-center-deal-2026-12-30/","2026-12-30","2026-12-31"]],"related":[["/providers/","Provider directory"],["/categories/text/","Text and reasoning"]]},
+  {"id":"ap-frontline-ai-scam-compound-investigation-2026-12-31","title":"AP and FRONTLINE investigate chatbot use and safety failures in scam compounds","category":"industry","publishedDate":"2026-12-31","publishedTime":"13:00","timezone":"UTC","checkedAt":"2026-12-31T17:00:37Z","summary":[["A joint Associated Press and FRONTLINE investigation published December 31 examined chat records and computer evidence from a worker held in a Cambodian scam compound. The reporters described how general-purpose AI systems were misused for fraud-related tasks, as well as how the worker sought advice from ChatGPT to escape forced labor.",[1,2]],["The investigation identified inaccurate claims about assistance organizations in earlier ChatGPT responses. OpenAI told reporters that it has worked to reduce overly confident responses and disrupt scam-related activity; Google said its policies prohibit using Gemini for fraud and that it continues to test safeguards. This reported case illustrates limitations of chatbot safety and factual reliability, rather than establishing the prevalence of such failures across all models.",[1,2]]],"sources":[["Associated Press / FRONTLINE","A scam center was about to sell him for $15,000. He asked ChatGPT for help","https://apnews.com/article/518b7dad9009e992d5f9df55733250d1","2026-12-31","2026-12-31"],["Associated Press / FRONTLINE","We got a copy of a scammer's computer drive. This is what it revealed","https://apnews.com/article/b1d2677a2f4d23a78653bc71b4aebb95","2026-12-31","2026-12-31"]],"related":[["/providers/openai/","OpenAI"],["/providers/google/","Google"]]},
 {"id": "china-telecom-xing41-flash-weights-2026-12-30", "title": "China Telecom publishes Xing4.1-Flash model weights", "category": "models", "publishedDate": "2026-12-30", "publishedTime": null, "timezone": null, "checkedAt": "2026-12-31T12:06:31Z", "summary": [["China Telecom's XingChen-AGI team opened the Xing4.1-Flash repository on December 30. The model card, updated December 31, documents a sparse mixture-of-experts model with 285 billion total parameters, 17 billion active per token and a configured context length of one million tokens. The publisher says it trained the system on 8,192 Ascend 910C accelerators using MindSpore.", [1, 2]], ["The release provides converted PyTorch weights under Apache 2.0 and describes support for Transformers, SGLang and vLLM. The publisher reports results on coding and agent evaluations; those figures are not independent measurements, and the downloadable weights require substantial compute to run.", [1, 2, 3]]], "sources": [["XingChen-AGI", "Xing4.1-Flash model card", "https://huggingface.co/XingChen-AGI/Xing4.1-Flash", null, "2026-12-31"], ["Hugging Face", "Xing4.1-Flash repository metadata", "https://huggingface.co/api/models/XingChen-AGI/Xing4.1-Flash", null, "2026-12-31"], ["Pandaily", "China Telecom releases Xing4.1-Flash weights", "https://pandaily.com/china-telecom-xing4-1-flash-285b-ascend-open-weight-release", "2026-12-31", "2026-12-31"]], "related": [["/categories/text/", "Text and reasoning"], ["/categories/code/", "Code"]]},
 {"id": "lablup-mir-diffusion-previews-2026-12-30", "title": "Lablup announces two MIR diffusion language model research previews", "category": "models", "publishedDate": "2026-12-30", "publishedTime": null, "timezone": null, "checkedAt": "2026-12-31T12:06:31Z", "summary": [["Lablup announced MIR-11B-base-preview and MIR-11B-preview on December 30. Both repositories were created December 28. The approximately 11.9-billion-parameter model was pretrained from initialization on about 288 billion tokens using 64 NVIDIA B200 GPUs; the instruction-tuned preview received additional supervised and preference training.", [1, 2, 3, 4]], ["MIR can draft multiple text tokens in diffusion mode and verify them in autoregressive mode using the same model. Lablup reports a 3.4-fold code-completion and 1.8-fold conversation speedup versus its own autoregressive mode in single-request NVFP4 tests on half of a B200 GPU. These are publisher measurements, not evidence of equivalent gains under concurrent traffic.", [1, 2]], ["Both model cards list Apache 2.0 and require accepting the repository access conditions before downloading. The company identifies them as early research previews rather than a mature production release.", [1, 3, 4]]], "sources": [["Lablup", "MIR release announcement", "https://www.lablup.com/press/2026-12-lablup-mir-diffusion-language-model", "2026-12-30", "2026-12-31"], ["Lablup", "MIR architecture and performance", "https://www.lablup.com/mir", null, "2026-12-31"], ["Lablup", "MIR-11B-base-preview model card", "https://huggingface.co/lablup/MIR-11B-base-preview", null, "2026-12-31"], ["Lablup", "MIR-11B-preview model card", "https://huggingface.co/lablup/MIR-11B-preview", null, "2026-12-31"]], "related": [["/categories/text/", "Text and reasoning"], ["/providers/nvidia/", "NVIDIA"]]},
 {"id": "domyn-italy-eu-ai-gigafactory-bid-2026-12-30", "title": "Reuters reports Italian AI gigafactory bid led by Domyn", "category": "industry", "publishedDate": "2026-12-30", "publishedTime": "20:32", "timezone": "UTC", "checkedAt": "2026-12-31T12:06:31Z", "summary": [["Reuters reported on December 30, citing a person familiar with the matter, that AI company Domyn submitted Italy's bid for an EU AI gigafactory. The European Commission spokesperson told Reuters that five industrial consortium proposals had been received from Germany, Italy, Spain and Portugal. A bid is not a selection or a completed facility.", [1]], ["The submission concerns the Commission's July 30 tender for up to seven large-scale AI computing facilities. The initiative envisages up to €10 billion in public funding and at least €20 billion in private investment, intended to support training, inference and fine-tuning of advanced models.", [1, 2]]], "sources": [["Reuters", "Domyn leads Italy's bid to host EU AI gigafactory", "https://www.reuters.com/legal/litigation/domyn-leads-italys-bid-host-eu-ai-gigafactory-2026-12-30/", "2026-12-30", "2026-12-31"], ["European Commission", "EU launches AI Gigafactories call", "https://digital-strategy.ec.europa.eu/en/news/eu-launches-ai-gigafactories-call-boost-europes-computing-capacity-and-unlock-more-eu30-billion", "2026-07-30", "2026-12-31"]], "related": [["/categories/text/", "Text and reasoning"], ["/providers/", "Provider directory"]]},
@@ -2700,64 +2702,7 @@ export const newsItems = [
       ]
     ]
   },
-  {
-    "id": "alibaba-qwen-audio-4-2026-12-30",
-    "title": "Reports describe Alibaba's Qwen-Audio-4 speech model family",
-    "category": "models",
-    "publishedDate": "2026-12-30",
-    "publishedTime": null,
-    "timezone": null,
-    "checkedAt": "2026-12-30T12:05:18Z",
-    "summary": [
-      [
-        "Securities Times and Yicai report that Alibaba introduced the Qwen-Audio-4 family on December 30. The three named systems cover interactive speech (Live), text-to-speech (TTS), and automatic speech recognition (ASR).",
-        [
-          1,
-          2
-        ]
-      ],
-      [
-        "Securities Times and IT Home report that some post-training ran on Alibaba's own T-Head Zhenwu accelerator. IT Home also describes simultaneous speech interaction and multi-speaker transcription. These are reports of the release and capabilities; exact public endpoint identifiers, access regions and independently measured results are not established here.",
-        [
-          1,
-          3
-        ]
-      ]
-    ],
-    "sources": [
-      [
-        "Securities Times",
-        "Alibaba releases the Qwen-Audio-4 speech model family (Chinese)",
-        "https://www.stcn.com/article/detail/4401369.html",
-        "2026-12-30",
-        "2026-12-30"
-      ],
-      [
-        "Yicai",
-        "Alibaba releases Qwen-Audio-4 (Chinese)",
-        "https://www.yicai.com/brief/103513307.html",
-        "2026-12-30",
-        "2026-12-30"
-      ],
-      [
-        "IT Home",
-        "Alibaba introduces Qwen-Audio-4 speech models (Chinese)",
-        "https://www.ithome.com/1/049/674.htm",
-        "2026-12-30",
-        "2026-12-30"
-      ]
-    ],
-    "related": [
-      [
-        "/providers/alibaba/",
-        "Alibaba Cloud and Qwen"
-      ],
-      [
-        "/categories/audio/",
-        "Audio"
-      ]
-    ]
-  },
+  {"id":"alibaba-qwen-audio-4-2026-12-30","title":"Alibaba documents Qwen-Audio-4 speech models and public evaluations","category":"models","publishedDate":"2026-12-30","publishedTime":null,"timezone":null,"checkedAt":"2026-12-31T17:00:37Z","summary":[["Chinese press reports on December 30 described the Qwen-Audio-4 family. Alibaba Cloud's release changelog now confirms four hosted model identifiers dated December 30: qwen-audio-4-live, qwen-audio-4-asr, qwen-audio-4-asr-streaming and qwen-audio-4-tts. Live supports simultaneous conversation and task delegation; ASR and its streaming variant serve transcription, while TTS synthesizes speech.",[1,2,4,5]],["Securities Times and IT Home reported that some post-training used Alibaba's T-Head Zhenwu accelerator. The official documentation lists regional availability; availability differs between endpoints and does not imply a downloadable checkpoint.",[1,3,4,5]],["On December 31, independent evaluator Artificial Analysis listed Qwen-Audio-4-ASR first on its non-streaming word error rate index at 1.58%, and Qwen-Audio-4-TTS at 1370 Elo (95% interval 1352–1388) in the Provider Voice preference arena. The latter's rank range is 1–2. These are dated snapshots of distinct tests, not universal superiority across languages, voices or streaming settings.",[6,7]]],"sources":[["Securities Times","Alibaba releases the Qwen-Audio-4 speech model family (Chinese)","https://www.stcn.com/article/detail/4401369.html","2026-12-30","2026-12-30"],["Yicai","Alibaba releases Qwen-Audio-4 (Chinese)","https://www.yicai.com/brief/103513307.html","2026-12-30","2026-12-30"],["IT Home","Alibaba introduces Qwen-Audio-4 speech models (Chinese)","https://www.ithome.com/1/049/674.htm","2026-12-30","2026-12-30"],["Alibaba Cloud","Model release changelog","https://docs.qwencloud.com/changelog/models","2026-12-30","2026-12-31"],["Alibaba Cloud","Qwen-Audio-Live developer guide","https://docs.qwencloud.com/developer-guides/speech/qwen-audio-live",null,"2026-12-31"],["Artificial Analysis","Non-streaming speech-to-text leaderboard","https://artificialanalysis.ai/speech-to-text/non-streaming",null,"2026-12-31"],["Artificial Analysis","Provider Voice Arena leaderboard","https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice/",null,"2026-12-31"]],"related":[["/providers/alibaba/","Alibaba Cloud and Qwen"],["/categories/audio/","Audio"],["/models/qwen-audio-4-live/","Qwen-Audio-4-Live"],["/models/qwen-audio-4-asr/","Qwen-Audio-4-ASR"],["/models/qwen-audio-4-tts/","Qwen-Audio-4-TTS"],["/models/qwen-audio-4-asr-streaming/","Qwen-Audio-4-ASR-Streaming"]]},
   {
     "id": "huawei-2027-ai-compute-strategy-2026-12-30",
     "title": "Huawei outlines AI infrastructure priorities for 2027",
