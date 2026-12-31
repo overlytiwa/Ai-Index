@@ -1,4 +1,5 @@
-import { repositoryAccess, registryChecked, recentRegistry } from './registry.mjs';
+import {december31Prices} from './dec31.mjs';
+import { repositoryAccess, registryChecked, recentRegistry, december31Registry } from './registry.mjs';
 import { customTerms } from './custom-terms.mjs';
 
 // Access describes the specific surface, not a blanket claim about a provider.
@@ -71,7 +72,7 @@ function checkpoint(m) {
   if(!url?.startsWith('https://huggingface.co/')) return null;
   const key = new URL(url).pathname.slice(1);
   const data=repositoryAccess[key];
-  const recordChecked=recentRegistry[key]?'2026-12-29':m.provider.id==='openmoss'?'2026-12-28':registryChecked;
+  const recordChecked=december31Registry[key]?'2026-12-31':recentRegistry[key]?'2026-12-29':m.provider.id==='openmoss'?'2026-12-28':registryChecked;
   const card=source(m.provider.title,'Publisher model card and access terms',url,recordChecked);
   if(!data) return row('unknown','Checkpoint repository','Price and download access not confirmed.','Download requirements and license terms are not confirmed. '+noHosted,'Not verified',[card]);
   let [license,name,gate]=data;
@@ -195,6 +196,11 @@ function extraSurfaces(m) {
   return [];
 }
 export function accessFor(m) {
+  const newPrice=december31Prices[m.id];
+  if(newPrice) return [row(m.provider.id==='fortytwo'?'paid':'limited',newPrice.surface,newPrice.price,newPrice.limits,'Hosted service terms',newPrice.sources)];
+  if(m.id==='grok-5-beta') return [row('unknown','Selected beta testers','Current public price not confirmed.','Limited beta access; no public usage allocation or API identifier confirmed.','Hosted terms not confirmed',m.refs.map(i=>m.provider.sources[i-1]))];
+  if(m.id==='xiaomi-robotics-2') return [row('unknown','Research announcement','Weights and API are forthcoming; no current price confirmed.','Access and usage limits are not yet confirmed.','License not yet confirmed',m.refs.map(i=>m.provider.sources[i-1]))];
+
   if(m.id==='moonshotai-kimi-k3-2-flash') return [
     row('paid','Kimi API Platform','US$0.30 uncached input, US$1.20 output and US$0.006 cache hits per million tokens. Cache writes: US$0.30 (5 minutes) or US$0.60 (1 hour) per million tokens.','1,048,576-token context window. Minimum account funding US$1; current free allocation and account-specific rate limits are not confirmed.','Hosted service terms',[source('Moonshot AI','Kimi K3.2 Flash API quickstart','https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart','2026-12-29'),source('Moonshot AI','Model pricing and access','https://www.kimi.ai/resources/kimi-k3-2-flash-pricing','2026-12-29')]),
     row('unknown','OpenRouter and Vercel AI Gateway','Third-party hosting prices and access are separate from Kimi API billing.','Check the current provider and account limits.','Hosted service terms',m.refs.slice(0,2).map(i=>m.provider.sources[i-1]))

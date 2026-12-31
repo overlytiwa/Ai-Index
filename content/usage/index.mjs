@@ -1,3 +1,4 @@
+import {dec31Workflows,dec31Rules} from './dec31.mjs';
 import {dec29Workflows,dec29Rules} from './dec29.mjs';
 import { newReleaseWorkflows, newReleaseRules } from './new-releases.mjs';
 import { tencentWorkflows, tencentRules } from './tencent.mjs';
@@ -61,9 +62,10 @@ const rules = [
   ...specialtyRules,
   ...researchRules,
   ...workbenchRules,
+  ...dec31Rules,
   ...dec30Rules,
 ];
-const recipes = {...dec29Workflows,...openMossWorkflows,...apiWorkflows,...newReleaseWorkflows,...tencentWorkflows,...specialtyWorkflows,...researchWorkflows,...workbenchWorkflows,...dec30Workflows};
+const recipes = {...dec29Workflows,...openMossWorkflows,...apiWorkflows,...newReleaseWorkflows,...tencentWorkflows,...specialtyWorkflows,...researchWorkflows,...workbenchWorkflows,...dec30Workflows,...dec31Workflows};
 for(const [key] of rules) {
   const recipe = recipes[key];
   if(!recipe || !recipe.title || !recipe.input || !recipe.output || !recipe.check || !recipe.limits ||

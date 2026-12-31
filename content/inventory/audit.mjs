@@ -152,4 +152,11 @@ rows.push(
  ['robbyant','Reviewed four VLD-WAM task-specific checkpoint directories and company research page',['https://huggingface.co/Robbyant-Research/VLD-WAM','https://technology.robbyant.com/'],'Audit remaining embodied model research and checkpoint releases; verify exact robot and simulator compatibility from each card.'],
  ['reflection','Reviewed Beam 1.0 model card, API access guide and publisher benchmark claims',['https://reflection.ai/beam-model-card','https://developers.reflection.ai/introduction'],'Audit subsequent Beam revisions, endpoint aliases and complete deployment-specific benchmark methods.']
 );
+rows.push(
+ ['lastkv','Reviewed four LastKV publisher checkpoint repositories and implementation overview',['https://zefancai.com/en/blog/lastkv/','https://github.com/Zefan-Cai/LastKV'],'Verify subsequent releases, each runtime and independently reproduced results.'],
+ ['fortytwo','Reviewed Laser Blue hosted model catalog, pricing and evaluation overview',['https://docs.fortytwo.network/docs/models','https://docs.fortytwo.network/docs/pricing','https://laser.fortytwo.network/'],'Audit future Laser model versions and independent evaluation results.'],
+ ['openbmb','Reviewed 21 distinct OpenBMB model artifacts using the publisher card and exact registry metadata',['https://huggingface.co/openbmb','https://huggingface.co/openbmb/MiniCPM-o-5_5','https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B'],'Older MiniCPM releases, training stages, hosted API and exact benchmark configurations remain to be audited.'],
+ ['inclusion-ai','Reviewed LLaDA3.0-Air-Preview, Uni-Merge Embodied and SingGuard-RSI-4B publisher cards',['https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview','https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-Embodied-9in1','https://huggingface.co/inclusionAI/SingGuard-RSI-4B'],'Review older models and independently replicated benchmarks.'],
+ ['alibaba','Reviewed December 30 Model Studio release notes and regional prices',['https://www.alibabacloud.com/help/en/model-studio/newly-released-models','https://www.alibabacloud.com/help/en/model-studio/model-pricing'],'Verify legacy endpoint lifecycle dates, regional quotas and newly posted model releases.']
+);
 export const audits = {...Object.fromEntries(rows.map(([id,scope,urls,gap]) => [id,{scope,urls,gap}])),...benchmarkProviderAudits};
