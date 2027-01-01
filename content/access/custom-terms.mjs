@@ -1,4 +1,5 @@
 export const customTerms = {
+  "river-open-model-license": ["limited", "No-charge commercial and non-commercial use, modification and redistribution subject to license and notice requirements. Distributed derivatives must retain River in the model name under the stated terms.", "https://huggingface.co/riverai-org/River-1-Base/raw/main/LICENSE"],
   "magi-model-community-license": ["limited", "No-charge non-commercial use only; any commercial use, including internal evaluation by a for-profit organization and hosted service operation, needs written permission. Model or outputs may not be used to train another model without permission.", "https://huggingface.co/sand-ai/MAGI-2/blob/main/LICENSE"],
   "deepseek": [
     "limited",

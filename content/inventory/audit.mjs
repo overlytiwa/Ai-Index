@@ -159,4 +159,12 @@ rows.push(
  ['inclusion-ai','Reviewed LLaDA3.0-Air-Preview, Uni-Merge Embodied and SingGuard-RSI-4B publisher cards',['https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview','https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-Embodied-9in1','https://huggingface.co/inclusionAI/SingGuard-RSI-4B'],'Review older models and independently replicated benchmarks.'],
  ['alibaba','Reviewed December 30 Model Studio release notes and regional prices',['https://www.alibabacloud.com/help/en/model-studio/newly-released-models','https://www.alibabacloud.com/help/en/model-studio/model-pricing'],'Verify legacy endpoint lifecycle dates, regional quotas and newly posted model releases.']
 );
+rows.push(
+ ['xingchen-agi','Reviewed eight named XingChen language, OCR, speech and decision checkpoints',['https://huggingface.co/XingChen-AGI','https://huggingface.co/XingChen-AGI/Xing4.1-Flash'],'Review remaining historical models and hosted region-specific pricing.'],
+ ['agnes-ai','Reviewed seven named Agnes language and multimodal checkpoints',['https://huggingface.co/Agnes-AI','https://huggingface.co/Agnes-AI/Agnes-3.1-Flash','https://huggingface.co/Agnes-AI/Agnes-3.1-Pro'],'Check remaining specialist models and hosted access separately; do not count adapters as full releases.'],
+ ['lablup','Reviewed both MIR research preview model cards',['https://huggingface.co/lablup/MIR-11B-preview','https://huggingface.co/lablup/MIR-11B-base-preview'],'Reproduce benchmark results across quantified decoding configurations; review serving and subsequent checkpoints.'],
+ ['river-ai','Reviewed River-1-Base model card, release announcement and license',['https://river.ai/river-1-base','https://huggingface.co/riverai-org/River-1-Base','https://huggingface.co/riverai-org/River-1-Base/raw/main/LICENSE'],'Verify additional model releases, post-trained variants and independently reproduced results.'],
+ ['openbmb','Reviewed MiniCPM5 1B base, SFT and final checkpoints',['https://huggingface.co/openbmb/MiniCPM5-1B','https://huggingface.co/openbmb/MiniCPM5-1B-SFT','https://huggingface.co/openbmb/MiniCPM5-1B-Base'],'Continue historical checkpoint and serving-format review.'],
+ ['inclusion-ai','Reviewed the ten-specialist Uni-Merge Qwen3.8 27B checkpoint',['https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1'],'Check separate model and quantized deployment terms, and independent results.']
+);
 export const audits = {...Object.fromEntries(rows.map(([id,scope,urls,gap]) => [id,{scope,urls,gap}])),...benchmarkProviderAudits};
