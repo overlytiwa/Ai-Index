@@ -53,7 +53,10 @@ const src = {
   tripoBilling: source('Tripo','Separate product and API billing','https://www.tripo3d.ai/help/api-plugins/tripo-studiotripo-api'),
   ideo: source('Ideogram','API billing setup','https://developer.ideogram.ai/v2/ideogram-api/api-setup'),
   ideoModels: source('Ideogram','API models and pricing','https://developer.ideogram.ai/ideogram-api/models'),
-  luma: source('Luma AI','Video modification limits and prices','https://docs.lumalabs.ai/docs/modify-video'),
+  luma: source('Luma AI','Luma Agents pricing','https://docs.agents.lumalabs.ai/guides/pricing/','2027-01-02'),
+  lumaMigration: source('Luma AI','Legacy Ray migration','https://docs.agents.lumalabs.ai/guides/videos/migration/','2027-01-02'),
+  lumaUni: source('Luma AI','Uni training disclosure','https://lumalabs.ai/legal/training-content-summary-uni','2027-01-02'),
+  lumaModels: source('Luma AI','Luma Agents model catalog','https://docs.agents.lumalabs.ai/guides/model/','2027-01-02'),
   minimax: source('MiniMax','Paid API service terms','https://platform.minimax.io/protocol/paid-agreement'),
   aws: source('AWS','Bedrock pricing','https://aws.amazon.com/bedrock/pricing/'),
   nova: source('AWS','Nova usage pricing','https://aws.amazon.com/nova/pricing/'),
@@ -160,7 +163,9 @@ function hosted(m) {
     case 'tripo-ai': return paid('Tripo developer API','Prepaid balance; billed per task in USD.','Cost varies with model, geometry and texture options; Studio credits do not cover developer API costs.',[src.tripo,src.tripoBilling]);
     case 'ideogram': return paid('Ideogram developer API','Prepaid account or subscription credits; exact request price varies by model and quality.','Minimum top-up US$10; rate limits apply. Dry-run pricing can quote a request. Free app access and local weights, where available, are separate.',[src.ideo,src.ideoModels]);
     case 'luma':
-      if(ident==='ray-2'||ident==='ray-flash-2') return paid('Luma Dream Machine API',ident==='ray-2'?'Modify Video: US$0.01582/million pixels.':'Modify Video: US$0.00544/million pixels.','Modify Video input maximum '+(ident==='ray-2'?'10':'15')+' seconds, 100 MB; generation and other endpoints may have different charges and limits.',[src.luma]);
+      if(id==='ray-3-2') return paid('Luma Agents API','Standard video generation: 20/60 credits at 360p, 50/150 at 540p, 100/300 at 720p, 400/1200 at 1080p (5s/10s). Editing, extension, reframing and HDR/EXR have distinct rates.','Credit-to-dollar value depends on plan or contract. HDR generation is 5s at 720p or 1080p only; current account-specific rate limits are not confirmed.',[src.luma,src.lumaModels]);
+      if(id==='uni-1-1'||id==='uni-1-max') return paid('Luma Agents API',id==='uni-1-1'?'14 credits for text-to-image; 15 for image edit; 15–23 for 1–9 references.':'34 credits for text-to-image; 35 for image edit; 35–43 for 1–9 references.','2048-pixel output; up to 9 references for generation, 8 for editing. Credit-to-dollar value depends on account plan or contract; current usage limits are not confirmed.',[src.luma,src.lumaModels,src.lumaUni]);
+      if(m.lifecycle.status==='deprecated') return row('unknown','Legacy Dream Machine API','Current price not confirmed.','Account-specific cutoff under Luma migration notice. Legacy requests may work during notice period; not supported on new Agents API. Current usage limits are not confirmed.','Hosted service terms',[src.lumaMigration]);
       return null;
     case 'minimax': return paid('MiniMax API','Pay-as-you-go or model-eligible subscription quota.','Limits depend on model and plan; standard API key charges actual usage. Historic exact Hailuo model price and eligibility not verified.',[src.minimax]);
     case 'xai': return id==='grok-1'?null:paid('Grok developer API','Usage-based pricing for the selected token, audio, image or video endpoint.','Limits depend on model and account; API charges are separate from consumer app allowances.',[src.grok]);

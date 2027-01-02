@@ -96,11 +96,6 @@ export const additional = {
       ['Kling 4.0','Kling 4.0','available'],
     ]),
   ],
-  luma:[
-    batch(source('Luma AI','Dream Machine video API','https://docs.lumalabs.ai/docs/video-generation'),['video'],'Dream Machine API','Luma Ray',[
-      ['ray-2','Ray 2','available'],['ray-flash-2','Ray 2 Flash','available'],
-    ]),
-  ],
   suno:[
     batch(source('Suno','Model lineup','https://help.suno.com/en/articles/13924737'),['audio'],'Suno application; plan dependent','Suno v6',[
       ['v6','Suno v6','available'],['v6.1','Suno v6.1','available'],
