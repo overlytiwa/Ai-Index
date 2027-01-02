@@ -1,3 +1,4 @@
+import {jan2Workflows,jan2Rules} from './jan2.mjs';
 import {jan1Workflows,jan1Rules} from './jan1.mjs';
 import {dec31Workflows,dec31Rules} from './dec31.mjs';
 import {dec29Workflows,dec29Rules} from './dec29.mjs';
@@ -47,6 +48,7 @@ const retired = model => model.lifecycle.status === 'retired';
 const active = model => has(['available','deprecated'],model.lifecycle.status);
 
 const rules = [
+  ...jan2Rules,
   ...jan1Rules,
   ['oldResponses',m=>retired(m) && m.provider.id==='openai' && has(['gpt-5','gpt-5-mini','gpt-5-nano','gpt-5-pro'],modelName(m))],
   ['oldChat',m=>retired(m) && m.provider.id==='openai' && /^gpt-(?:3\.5-turbo(?:-\d{4}|-16k-\d{4})?|4(?:-\d{4}|-32k(?:-\d{4})?|-turbo|-turbo-preview|-vision-preview|-\d{4}-vision-preview|-\d{4}-preview)?)$/.test(modelName(m))],
@@ -67,7 +69,7 @@ const rules = [
   ...dec31Rules,
   ...dec30Rules,
 ];
-const recipes = {...dec29Workflows,...openMossWorkflows,...apiWorkflows,...newReleaseWorkflows,...tencentWorkflows,...specialtyWorkflows,...researchWorkflows,...workbenchWorkflows,...dec30Workflows,...dec31Workflows,...jan1Workflows};
+const recipes = {...dec29Workflows,...openMossWorkflows,...apiWorkflows,...newReleaseWorkflows,...tencentWorkflows,...specialtyWorkflows,...researchWorkflows,...workbenchWorkflows,...dec30Workflows,...dec31Workflows,...jan1Workflows,...jan2Workflows};
 for(const [key] of rules) {
   const recipe = recipes[key];
   if(!recipe || !recipe.title || !recipe.input || !recipe.output || !recipe.check || !recipe.limits ||

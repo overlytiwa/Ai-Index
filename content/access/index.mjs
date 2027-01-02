@@ -1,6 +1,7 @@
+import {jan2Prices} from './jan2.mjs';
 import {jan1Prices} from './jan1.mjs';
 import {december31Prices} from './dec31.mjs';
-import { repositoryAccess, registryChecked, recentRegistry, december31Registry, january1Registry } from './registry.mjs';
+import { repositoryAccess, registryChecked, recentRegistry, december31Registry, january1Registry, january2Registry } from './registry.mjs';
 import { customTerms } from './custom-terms.mjs';
 
 // Access describes the specific surface, not a blanket claim about a provider.
@@ -73,7 +74,7 @@ function checkpoint(m) {
   if(!url?.startsWith('https://huggingface.co/')) return null;
   const key = new URL(url).pathname.slice(1);
   const data=repositoryAccess[key];
-  const recordChecked=january1Registry[key]?'2027-01-01':december31Registry[key]?'2026-12-31':recentRegistry[key]?'2026-12-29':m.provider.id==='openmoss'?'2026-12-28':registryChecked;
+  const recordChecked=january2Registry[key]?'2027-01-02':january1Registry[key]?'2027-01-01':december31Registry[key]?'2026-12-31':recentRegistry[key]?'2026-12-29':m.provider.id==='openmoss'?'2026-12-28':registryChecked;
   const card=source(m.provider.title,'Publisher model card and access terms',url,recordChecked);
   if(!data) return row('unknown','Checkpoint repository','Price and download access not confirmed.','Download requirements and license terms are not confirmed. '+noHosted,'Not verified',[card]);
   let [license,name,gate]=data;
@@ -197,6 +198,7 @@ function extraSurfaces(m) {
   return [];
 }
 export function accessFor(m) {
+  if(jan2Prices[m.id]) { const p=jan2Prices[m.id]; return [row(p.type,p.surface,p.price,p.limits,"Hosted service terms",p.sources)]; }
   if(jan1Prices[m.id]) { const p=jan1Prices[m.id]; return [row(p.type,p.surface,p.price,p.limits,"Hosted service terms",p.sources)]; }
   const newPrice=december31Prices[m.id];
   if(newPrice) return [row(m.provider.id==='fortytwo'?'paid':'limited',newPrice.surface,newPrice.price,newPrice.limits,'Hosted service terms',newPrice.sources)];

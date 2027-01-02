@@ -167,4 +167,12 @@ rows.push(
  ['openbmb','Reviewed MiniCPM5 1B base, SFT and final checkpoints',['https://huggingface.co/openbmb/MiniCPM5-1B','https://huggingface.co/openbmb/MiniCPM5-1B-SFT','https://huggingface.co/openbmb/MiniCPM5-1B-Base'],'Continue historical checkpoint and serving-format review.'],
  ['inclusion-ai','Reviewed the ten-specialist Uni-Merge Qwen3.8 27B checkpoint',['https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1'],'Check separate model and quantized deployment terms, and independent results.']
 );
-export const audits = {...Object.fromEntries(rows.map(([id,scope,urls,gap]) => [id,{scope,urls,gap}])),...benchmarkProviderAudits};
+const jan2Audits=[
+ ['apodex','Verified current Flash endpoint, two historical service records and five distinct named checkpoints',['https://platform.apodex.ai/docs/models','https://www.apodex.com/flash','https://huggingface.co/apodex/models'],'Verify quantized deployment formats without counting them as independent training releases, older hosted aliases and exact account limits.'],
+ ['arcee-ai','Reviewed Neo and twenty-one named model checkpoints; reconciled two Trinity entries',['https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base','https://huggingface.co/arcee-ai/models'],'Audit remaining earlier merges and variants; track upcoming Neo post-training releases and hosted availability.'],
+ ['openmoss','Added twenty-two earlier VideoGym, EasyWAM, scientific, video and MOVA checkpoint records',['https://huggingface.co/OpenMOSS-Team/models','https://github.com/OpenMOSS/EasyWAM','https://github.com/OpenMOSS/MOVA'],'Verify remaining legacy checkpoints, license conditions and independent runtime evaluations.'],
+ ['allen-ai','Added thirteen MolmoWeb2, SPECTER3 and RoboTracker checkpoints',['https://huggingface.co/allenai/models','https://github.com/allenai/molmoweb','https://github.com/allenai/robotrack'],'Audit remaining older research families, variants and hosted interfaces.'],
+ ['nvidia','Reviewed new GR00T2 RoboDojo publisher checkpoint',['https://huggingface.co/nvidia/gr00t2-robodojo','https://github.com/NVIDIA/Isaac-GR00T'],'Verify subsequent GR00T2 variants and independent simulation results.'],
+ ['xai','Reconciled selected Grok 5 beta API identifier, price and publisher max-reasoning evaluation',['https://docs.grok.com/developers/grok-5-beta','https://docs.grok.com/developers/pricing','https://spacexsi.com/news/grok-5'],'Verify future public access, exact account limits and independent benchmark results.'],
+];
+export const audits = {...Object.fromEntries(rows.map(([id,scope,urls,gap]) => [id,{scope,urls,gap}])),...benchmarkProviderAudits,...Object.fromEntries(jan2Audits.map(([id,scope,urls,gap])=>[id,{scope,urls,gap}]))};
